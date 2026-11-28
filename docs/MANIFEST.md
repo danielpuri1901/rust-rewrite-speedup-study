@@ -6,3 +6,10 @@ Daniel approved CLI and SDK downloads for this run on 2026-11-28.
 
 | date | what | source | size | why |
 |------|------|--------|------|-----|
+| 2026-11-28 | `rustup` (toolchain manager) | Homebrew | about 10 MB | installs the Rust toolchain for the `rust` arms |
+| 2026-11-28 | Rust stable toolchain, minimal profile (`rustc`, `cargo`, `rust-std`) | official Rust distribution through `rustup` | about 400 MB (estimate) | builds the `rust` arms |
+| 2026-11-28 | CPython 3.13 | `uv python install` (python-build-standalone) | about 80 MB (estimate) | runtime for `original`, `py-opt`, `rust`, `py-twin` and the referee |
+| 2026-11-28 | PyPy 3.11 | `uv python install` (official PyPy build) | about 150 MB (estimate) | runtime for the `pypy` arm |
+| 2026-11-28 | `maturin`, `pytest`, `pyperf` and their dependencies | PyPI through `uv` | about 30 MB (estimate) | builds PyO3 wheels, runs upstream tests, times workloads |
+| 2026-11-28 | `top-pypi-packages` download ranking (JSON) | `hugovk/top-pypi-packages` on GitHub, named by the design | about 1 MB | input to the library selection rule |
+| 2026-11-28 | PyPI JSON metadata for ranked packages, and sdists of shortlisted candidates | PyPI | under 50 MB in total (estimate) | wheel tags, license, dependencies and line counts for the selection rule |
