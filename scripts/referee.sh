@@ -8,7 +8,7 @@ tag=$(sed -n 's/^tag: //p' "$root/oracle.lock")
 commit=$(sed -n 's/^commit: //p' "$root/oracle.lock")
 remote=$(sed -n 's/^remote: //p' "$root/oracle.lock")
 clone="$HOME/.cache/rust-rewrite-study/referee/$tag"
-[ -d "$clone/.git" ] || git clone -q --branch "$tag" "$remote" "$clone"
+[ -d "$clone/.git" ] || git -c advice.detachedHead=false clone -q --branch "$tag" "$remote" "$clone"
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 out="$root/runs/logs/$1-$2-$(date -u +%Y%m%dT%H%M%SZ)"
 status=0
