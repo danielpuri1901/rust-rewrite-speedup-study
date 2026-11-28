@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "docstring-parser",
+ "arm": "py-twin",
+ "commit": "e666de17d8ddbcae7c0af2589f949edd4bad6f38",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "2028545160758449411",
+   "3217726989592481902",
+   "1067166571254273367"
+  ],
+  "timing": "5046810519279731297"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 254,
+  "fuzz_cases": 18000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "google_parse-S": 2.8783732176407284e-05,
+   "google_parse-M": 0.0004840667306780233,
+   "google_parse-L": 0.007647437501873355,
+   "numpydoc_parse-S": 5.9101928684412997e-05,
+   "numpydoc_parse-M": 0.0006930519220986753,
+   "numpydoc_parse-L": 0.010385640678578056,
+   "rest_parse_compose-S": 2.607614132443814e-05,
+   "rest_parse_compose-M": 0.00040674788715477916,
+   "rest_parse_compose-L": 0.0065729244306567125
+  },
+  "original_seconds": {
+   "google_parse-S": 1.973070276051203e-05,
+   "google_parse-M": 0.00021526082446143846,
+   "google_parse-L": 0.0034036835968436208,
+   "numpydoc_parse-S": 3.844714376555203e-05,
+   "numpydoc_parse-M": 0.0003724296873315325,
+   "numpydoc_parse-L": 0.005754639310907805,
+   "rest_parse_compose-S": 1.869076537275305e-05,
+   "rest_parse_compose-M": 0.00029098551362949365,
+   "rest_parse_compose-L": 0.0048067330608319025
+  },
+  "candidate_wall": {
+   "google_parse-S": 3.087035419885069e-05,
+   "google_parse-M": 0.0004922262780213107,
+   "google_parse-L": 0.007746202501002699,
+   "numpydoc_parse-S": 5.8512441709171984e-05,
+   "numpydoc_parse-M": 0.000653109999295945,
+   "numpydoc_parse-L": 0.011388374590314925,
+   "rest_parse_compose-S": 2.7817916590720415e-05,
+   "rest_parse_compose-M": 0.0004161386105697602,
+   "rest_parse_compose-L": 0.006792328329756856
+  },
+  "original_wall": {
+   "google_parse-S": 2.0715745794586838e-05,
+   "google_parse-M": 0.00021427811061342558,
+   "google_parse-L": 0.0033458245801739396,
+   "numpydoc_parse-S": 3.938480840297416e-05,
+   "numpydoc_parse-M": 0.0003815420279279351,
+   "numpydoc_parse-L": 0.005801816659513861,
+   "rest_parse_compose-S": 1.9644770806189625e-05,
+   "rest_parse_compose-M": 0.00030056913864488403,
+   "rest_parse_compose-L": 0.004746154579333961
+  },
+  "first_call": {
+   "candidate": {
+    "google_parse-S": 0.0002223330084234476,
+    "numpydoc_parse-S": 0.0005125409225001931,
+    "rest_parse_compose-S": 0.0011030009482055902
+   },
+   "original": {
+    "google_parse-S": 0.0010437068995088339,
+    "numpydoc_parse-S": 0.0007977489149197936,
+    "rest_parse_compose-S": 0.000175457913428545
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.048,
+   "original": 0.0447
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "4cea28696f50"
+}

@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | jmespath complete; docstring-parser passes the wider oracle in all arms
+- What: the referee passed `jmespath-py-twin` (verdict `2b64bf5388cc`, 18 minutes), so all five main libraries have three arms. `docstring-parser-py-twin` attempt 2 passed `referee-v7` (verdict `4cea28696f50`, 4 minutes). `docstring-parser` and `sortedcontainers` now pass the wider oracle in all arms. `hyperframe-rust` attempt 2 (started 19:04 UTC) and `hyperframe-py-opt` attempt 2 (started 19:11 UTC) are running.
+- Why: the twin's second attempt was a copy job plus new counterparts for the changed Rust functions, which is what the twin arm is for. The `jmespath` twin's implementer found that the rust arm's model of the recursion limit depends on the caller's depth; that is in `docs/HELD.md`, because the `jmespath` oracle was not widened in this run.
+- Next: verdicts for the two `hyperframe` second attempts, then the `hyperframe` twin's second attempt. Hard stop 20:45 UTC, then the benchmark block.
+
 ## [2026-11-28] fix | docstring-parser rust arm fixed on attempt 2; hyperframe rust attempt 2 started
 - What: `docstring-parser-rust` attempt 2 passed `referee-v7` (verdict `9cd11bca70b1`, 19 minutes, 0 hard on 18,000 cases) and replaced the arm on `main`. Its Python layer grew from 357 to about 416 statement lines (limit 466). `hyperframe-rust` attempt 2 started at 19:04 UTC (40 minute box).
 - Why: the fix shows what exact parity costs a port. Lone surrogates are mapped to a private-use block at the boundary. Where a parser has custom titles that are not plain words, or its sections dict was edited, Python runs the original's compiled pattern and Rust only builds the result objects. The common case stays in Rust.
