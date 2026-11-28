@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "docstring-parser",
+ "arm": "rust",
+ "commit": "5b0ed235a040edac4b8dcd5a37a65bed51eaa710",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "7480461219218741560",
+   "4524696102442474252",
+   "2814247275739322175"
+  ],
+  "timing": "1019374375278014657"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 254,
+  "fuzz_cases": 18000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "google_parse-S": 5.108810423593013e-06,
+   "google_parse-M": 6.121280910065252e-05,
+   "google_parse-L": 0.0010783307343444903,
+   "numpydoc_parse-S": 7.884661314960795e-06,
+   "numpydoc_parse-M": 7.195922847813563e-05,
+   "numpydoc_parse-L": 0.0011757923202821985,
+   "rest_parse_compose-S": 6.623357172941269e-06,
+   "rest_parse_compose-M": 9.709710690231077e-05,
+   "rest_parse_compose-L": 0.0016312174539052648
+  },
+  "original_seconds": {
+   "google_parse-S": 1.9860198975152343e-05,
+   "google_parse-M": 0.00021054614080640022,
+   "google_parse-L": 0.0032881406223168597,
+   "numpydoc_parse-S": 3.848934937877857e-05,
+   "numpydoc_parse-M": 0.0003723318691299937,
+   "numpydoc_parse-L": 0.005861977842869237,
+   "rest_parse_compose-S": 1.9010487903869944e-05,
+   "rest_parse_compose-M": 0.0002875514335300977,
+   "rest_parse_compose-L": 0.00471028124957229
+  },
+  "candidate_wall": {
+   "google_parse-S": 6.105225009378046e-06,
+   "google_parse-M": 6.633363858175775e-05,
+   "google_parse-L": 0.0011499820800963789,
+   "numpydoc_parse-S": 8.907112386077642e-06,
+   "numpydoc_parse-M": 8.016488933935761e-05,
+   "numpydoc_parse-L": 0.0012502370891161263,
+   "rest_parse_compose-S": 7.60119998594746e-06,
+   "rest_parse_compose-M": 0.00010576516669243573,
+   "rest_parse_compose-L": 0.0017225062509533017
+  },
+  "original_wall": {
+   "google_parse-S": 2.0684258395340295e-05,
+   "google_parse-M": 0.00021414502795475226,
+   "google_parse-L": 0.003428967079380527,
+   "numpydoc_parse-S": 3.933130418881774e-05,
+   "numpydoc_parse-M": 0.00038805975004409753,
+   "numpydoc_parse-L": 0.005788731659995392,
+   "rest_parse_compose-S": 1.9835325004532932e-05,
+   "rest_parse_compose-M": 0.00029835719460000594,
+   "rest_parse_compose-L": 0.004797421660041437
+  },
+  "first_call": {
+   "candidate": {
+    "google_parse-S": 0.00034087488893419504,
+    "numpydoc_parse-S": 0.0001278329873457551,
+    "rest_parse_compose-S": -0.00011370796710252762
+   },
+   "original": {
+    "google_parse-S": 0.000632417039014399,
+    "numpydoc_parse-S": 0.0010950840078294277,
+    "rest_parse_compose-S": -0.00029795884620398283
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0399,
+   "original": 0.0413
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "9cd11bca70b1"
+}
