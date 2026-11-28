@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "sortedcontainers"
+version = "2.4.0"
+requires-python = ">=3.8"
+
+[tool.maturin]
+python-source = "python"
+module-name = "sortedcontainers._core"
+features = ["pyo3/extension-module"]
