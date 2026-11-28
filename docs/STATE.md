@@ -7,8 +7,8 @@ Measure how much of an agent-made Rust port's speedup is the language, across se
 Done for the first run means: at least three main libraries accepted in all arms, benchmark jobs recorded, results tables computed by script, and a draft write-up held for Daniel.
 
 ## Run clock
-Run start: not started. The orchestrator writes the start time here (`date -u`) as its first action.
-Wall clock cap: 12 hours after the start time.
+Run start: Sat Nov 28 12:37:40 UTC 2026.
+Wall clock cap: 12 hours after the start time, so Sun Nov 29 00:37:40 UTC 2026.
 Daniel is not in the loop. Do not wait for him.
 
 ## In progress
