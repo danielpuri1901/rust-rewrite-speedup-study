@@ -1,0 +1,4 @@
+repository: https://github.com/jmespath/jmespath.py
+commit: 6ff419a8b171d055a9bfc6904605bceb8b7a80ef
+tag: 1.1.0
+vendored: 2026-11-28, files LICENSE README.rst setup.py setup.cfg MANIFEST.in jmespath tests bin, unchanged

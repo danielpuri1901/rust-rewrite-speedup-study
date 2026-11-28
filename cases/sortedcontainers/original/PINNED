@@ -1,0 +1,4 @@
+repository: https://github.com/grantjenks/python-sortedcontainers
+commit: a1f52d6713dd2c2713a881d4f4d86ed68ff71cab
+tag: v2.4.0
+vendored: 2026-11-28, files LICENSE README.rst setup.py MANIFEST.in sortedcontainers tests, unchanged

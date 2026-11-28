@@ -1,0 +1,4 @@
+repository: https://github.com/python-hyper/h11
+commit: 1c5b07581f058886c8bdd87adababd7d959dc7ca
+tag: v0.16.0
+vendored: 2026-11-28, files LICENSE.txt README.rst pyproject.toml setup.py MANIFEST.in h11, unchanged

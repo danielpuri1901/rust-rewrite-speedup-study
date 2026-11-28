@@ -1,0 +1,4 @@
+repository: https://github.com/rr-/docstring_parser
+commit: 87dca55a7b5bdc854ad1d190f1c461015ba5f008
+tag: 0.18.0
+vendored: 2026-11-28, files LICENSE.md README.md pyproject.toml docstring_parser, unchanged
