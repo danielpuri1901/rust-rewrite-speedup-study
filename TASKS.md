@@ -26,5 +26,5 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | docstring-parser-arms | M3 | three arms of `docstring-parser` | done |
 | sortedcontainers-arms | M3 | three arms of `sortedcontainers` | done |
 | hyperframe-arms | M3 | oracle (helper running), then three arms | running |
-| jmespath-arms | M3 | oracle, then three arms | todo |
+| jmespath-arms | M3 | oracle, then three arms | running |
 | bench-all | M3 | three quiet laptop benchmark runs per library with accepted arms | todo |
