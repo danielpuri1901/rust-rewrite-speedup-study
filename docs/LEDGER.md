@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | sortedcontainers passes the wider oracle in all arms
+- What: the re-judgment of `sortedcontainers` `py-opt` (verdict `4e5af8a569c5`) and `py-twin` (verdict `9f376b8d97f2`) passed with 0 hard and 0 soft on 4,800 fuzz programs. With the rust arm's second attempt, all three arms of `sortedcontainers` pass the wider oracle. The three `docstring-parser` arms are being judged again in the background.
+- Why: the two pure-Python arms use Python integers, so slice arguments near the machine limit never overflowed there. Only the rust arm had the bug.
+- Next: results of the `docstring-parser` re-judgment, then second attempts as slots free up.
+
 ## [2026-11-28] fix | wider oracles locked; first re-judgments and the first second attempt
 - What: the referee is at `referee-v7` (wider generators for `hyperframe`, `sortedcontainers` and `docstring-parser`). Both `jmespath` blind arms are accepted and merged (`rust` `cb3f17df0181`, `py-opt` `53c3013bc872`). Under the wider oracle the first accepted commits of `sortedcontainers` `rust` (252 hard divergences) and of `hyperframe` `rust` (1059), `py-opt` (237) and `py-twin` (789) fail. `sortedcontainers-rust` attempt 2 passed after 7 minutes (verdict `49e38aaa5ec7`) and replaced the arm on `main`. `docstring-parser-rust` attempt 2 and `jmespath-py-twin` are running.
 - Why: the sweep's findings are now cases in the generators, so the referee itself reports them and gives each second attempt a smallest diverging case. The `sortedcontainers` fix was one line: a slice step near the integer limit wrapped an index addition; a saturating add ends the loop as the original does. The `hyperframe` failures are larger: the rust arm put base classes from the extension into the class hierarchy, cannot be pickled, and reads memoryviews by bytes where the original counts items.

@@ -21,7 +21,7 @@ First-attempt verdicts: 17 of 17 passed (pilot under `referee-v1`, main librarie
 | `mdurl` (pilot) | pass `25981d44908e` | pass `f4ada327b903` | pass `33422be04367` |
 | `h11` | pass `2ed86fd652d6` | pass `fe32d5199050` | pass `5423f14e5ae8` |
 | `docstring-parser` | v4 pass; fails the wider oracle in the fast check (110 hard); attempt 2 running | v4 pass; fast check passes under v7; full re-verdict owed | v4 pass; fails the wider oracle in the fast check (47 hard); needs attempt 2 after the rust fix |
-| `sortedcontainers` | attempt 2 pass `49e38aaa5ec7` (attempt 1 fails v6 with 252 hard) | v4 pass; re-verdict under v6 in the background run | v4 pass; re-verdict under v6 in the background run |
+| `sortedcontainers` | attempt 2 pass `49e38aaa5ec7` (attempt 1 fails v6 with 252 hard) | pass again under the wider oracle `4e5af8a569c5` | pass again under the wider oracle `9f376b8d97f2` |
 | `hyperframe` | fails v6 (1059 hard); needs attempt 2 | fails v6 (237 hard); needs attempt 2 | fails v6 (789 hard); needs attempt 2 after the rust fix |
 | `jmespath` | pass `cb3f17df0181` | pass `53c3013bc872` | attempt 1 running |
 
@@ -29,7 +29,7 @@ First-attempt verdicts: 17 of 17 passed (pilot under `referee-v1`, main librarie
 
 ## In progress
 - `impl-docstring-parser-rust-2` (40 minute box, started 18:44 UTC) and `impl-jmespath-py-twin-1` (30 minute box, started 18:48 UTC).
-- A background run re-judges `sortedcontainers` `py-opt` and `py-twin` under the wider oracle (expected pass). Still owed: full re-verdicts of the three `docstring-parser` arms under `referee-v7` (commits `460593ec7b`, `b2323577af`, `dc9b4071a6`).
+- A background run re-judges the three `docstring-parser` arms under `referee-v7` (commits `460593ec7b`, `b2323577af`, `dc9b4071a6`); write an attempt row for each result with `rejudged_under`.
 - Queue for the two implementer slots, in this order: `hyperframe-rust` attempt 2, `hyperframe-py-opt` attempt 2, `docstring-parser-py-twin` attempt 2 (after its rust fix is merged), `hyperframe-py-twin` attempt 2 (after its rust fix is merged). Briefs: as for `sortedcontainers-rust` attempt 2 in the ledger, with the finding classes from `runs/redteam/<library>/README.md` and the smallest divergence from the failing verdict.
 - HARD STOP for second attempts: 20:45 UTC. After that no implementer runs. An arm that is not fixed is benchmarked in its `referee-v4` form and reported as "accepted under v4, fails under the wider oracle" with its known divergences.
 
