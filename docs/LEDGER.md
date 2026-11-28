@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | docstring-parser complete: second main library has all arms
+- What: the referee passed `docstring-parser-py-twin` (verdict `5bec019ae228`, 9 minutes, 0 hard and 0 soft). `docstring-parser` now has `rust`, `py-opt` and `py-twin` accepted, all on the first attempt. `sortedcontainers-py-opt` started at 16:48 UTC next to `sortedcontainers-rust` (started 16:26 UTC).
+- Why: as with `h11`, the twin is the rust arm's Python layer plus a `_core.py` that mirrors `lib.rs`. Its implementer saw it 1.4 to 2.3 times slower than the original, so the design factor is again likely below 1.
+- Next: verdicts for the two `sortedcontainers` arms; then its twin; then `hyperframe` and `jmespath`; the quiet benchmark block.
+
 ## [2026-11-28] feat | docstring-parser: both blind arms accepted and merged; twin started
 - What: the referee passed `docstring-parser-py-opt` (verdict `cbcc9498c683`, 37 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `docstring-parser-py-twin` started at 16:36 UTC. The referee has a tag `referee-v5` with one change to the benchmark command only.
 - Why: the `py-opt` implementer found that the original's output depends on the Python version, because `inspect.cleandoc` changed in 3.13. The `pypy` arm runs the original on PyPy 3.11, so its outputs can differ from CPython 3.13 for a reason that has nothing to do with a wrong arm. In `referee-v5` the benchmark records such a digest difference of the `pypy` arm as a note. Verdict code is the same as in `referee-v4`, so `oracle.lock` stays on `referee-v4` and benchmark runs use the `referee-v5` clone.

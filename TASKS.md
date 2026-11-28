@@ -23,7 +23,7 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | h11-py-opt | M3 | `py-opt` arm of `h11`, 60 minute box | done |
 | h11-rust | M3 | `rust` arm of `h11`, hybrid, 60 minute box | done |
 | h11-py-twin | M3 | `py-twin` arm of `h11`, after both blind arms are final | done |
-| docstring-parser-arms | M3 | three arms of `docstring-parser` | running |
+| docstring-parser-arms | M3 | three arms of `docstring-parser` | done |
 | sortedcontainers-arms | M3 | three arms of `sortedcontainers` | running |
 | hyperframe-arms | M3 | oracle (helper running), then three arms | todo |
 | jmespath-arms | M3 | oracle, then three arms | todo |

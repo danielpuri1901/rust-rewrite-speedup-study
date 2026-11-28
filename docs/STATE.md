@@ -13,17 +13,16 @@ Stopped once at 13:50 UTC by the disk kill rule; restarted at 14:03 UTC with 19 
 Timing runs on this laptop (fallback): the GitHub Actions account has no credits (Daniel, 2026-11-28).
 Daniel is not in the loop. Do not wait for him.
 
-## Accepted by the referee (8 arms; main libraries complete: 1 of 5)
+## Accepted by the referee (9 arms; main libraries complete: 2 of 5)
 - `mdurl` (pilot, judged under `referee-v1`): `rust` `25981d44908e`, `py-opt` `f4ada327b903`, `py-twin` `33422be04367`. All first attempt.
 - `h11` (main 1, complete): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python) and `py-opt` `fe32d5199050` under `referee-v3`, `py-twin` `5423f14e5ae8` under `referee-v4`. All first attempt.
-- `docstring-parser` (main 2): `rust` `b131827afa15` (hybrid, 357 statement lines in Python), `py-opt` `cbcc9498c683`, both first attempt under `referee-v4`.
+- `docstring-parser` (main 2, complete): `rust` `b131827afa15` (hybrid, 357 statement lines in Python), `py-opt` `cbcc9498c683`, `py-twin` `5bec019ae228`, all first attempt under `referee-v4`.
 All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `runs/verdicts/`; rows in `runs/attempts.jsonl`.
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `impl-docstring-parser-py-twin-1` started 16:36 UTC, 30 minute box, attempt 1.
-- `impl-sortedcontainers-rust-1` started 16:26 UTC, 60 minute box, attempt 1, hybrid limit 695 statement lines. `sortedcontainers-py-opt` has not started; start it when a slot is free and keep both off `main` until both are final.
-- Next in the queue: `sortedcontainers-py-opt` (when the twin's slot is free), then `sortedcontainers-py-twin`, `hyperframe`, `jmespath`.
+- `impl-sortedcontainers-rust-1` started 16:26 UTC, 60 minute box, attempt 1, hybrid limit 695 statement lines. `impl-sortedcontainers-py-opt-1` started 16:48 UTC, 60 minute box, attempt 1. Keep both off `main` until both are final.
+- Next in the queue: `sortedcontainers-py-twin` after both blind arms are merged, then `hyperframe` and `jmespath` (both arms each, then the twin).
 - Benchmarks run from the `referee-v5` clone (`git clone --branch referee-v5` into `~/.cache/rust-rewrite-study/referee/referee-v5`): it records a different output of the `pypy` arm as a note. Verdicts stay on `referee-v4`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
