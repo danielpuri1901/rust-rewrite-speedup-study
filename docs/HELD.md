@@ -5,6 +5,11 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-28] `jmespath`: the rust arm's recursion limit depends on how deep the caller is
+- What: the original raises `RecursionError` when an expression nests deeper than the interpreter's frame limit allows. The accepted `rust` arm, and the twin that mirrors it, model that limit with a frame counter that assumes a fixed caller depth. The twin's implementer reports cases near the limit where the original succeeds and the arms raise: `'a' + '|b' * 497` called from one function level, and 496 nested parentheses called from module level. The referee's generators call at one fixed depth, so its verdicts pass.
+- Draft: add to `oracle/jmespath/fuzz.py` cases that call `search` and `compile` through 0 to 20 extra Python frames with nesting within 30 levels of the limit; rerun the three verdicts. The orchestrator did not reproduce the two cases itself.
+- Why held: found after the fix window was planned; the `jmespath` oracle was not widened in this run. The write-up lists it as a known gap.
+
 ## [2026-11-28] Red-team sweep of four main libraries: one finding on an undeclared type
 - What: the sweep found divergences on declared types in `docstring-parser`, `sortedcontainers` and `hyperframe`; those are handled inside the run (decision of 2026-11-28 on widening three oracles). One more finding stays here: `h11` `py-opt` leaves the connection in state `ERROR` after `send(Data(data="abc"))` with a `str`, where the original stays in `SEND_BODY`. `Data.data` is declared as bytes-like, so this is outside the parity scope.
 - Draft: `runs/redteam/h11/README.md` and its script.
