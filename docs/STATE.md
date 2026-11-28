@@ -24,7 +24,7 @@ Referee now: `referee-v3` at the commit in `oracle.lock` (oracles for `mdurl`, `
 - M2 is closed except for the official pilot benchmark: research gate done (novelty narrowed), red-team sweep done (findings in `docs/HELD.md`), retro written in `docs/LEDGER.md`. No rerun of the pilot.
 - M3: `impl-h11-py-opt-1` and `impl-h11-rust-1` started 15:04 UTC, 60 minute boxes, attempt 1. The rust brief allows a hybrid with at most 411 statement lines in Python.
 - The benchmark smoke run for `mdurl` passed (6 arms, 9 benchmarks, 0 problems, 7 minutes, under load, not a result). Staged arms: `$TMPDIR/bench-arms-mdurl` with `SOURCE.json`; restage from `main` if the folder is gone.
-- The `hyperframe` oracle is verified at referee commit `40aa2dc`, after the tag. Helper `oracle-jmespath` writes `oracle/jmespath/` (uncommitted until checked). Tag `referee-v4` when it is checked and no verdict is pending, then update `oracle.lock`.
+- The `hyperframe` oracle is verified at referee commit `40aa2dc`, after the tag. The `jmespath` oracle is verified (50 of 50 mutants). The tag `referee-v4` holds all six oracles; `oracle.lock` still points at `referee-v3` and moves to `referee-v4` as soon as the two `h11` verdicts are done (the `h11` oracle files are the same in both tags).
 - Public workload samples exist for `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`.
 
 ## Next
