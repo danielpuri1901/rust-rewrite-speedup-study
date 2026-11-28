@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] fix | docstring-parser judged again: py-opt passes, rust and py-twin fail
+- What: under `referee-v7` the first accepted commits of `docstring-parser` give: `py-opt` pass (verdict `1f7917353c2f`), `rust` fail with 1,301 hard divergences in 18,000 cases (verdict `7477d1c88ac1`), `py-twin` fail with 566 (verdict `e4d307b19205`). Attempt rows are written with `rejudged_under`.
+- Why: `py-opt` kept the original's regular expressions and string handling, so lone surrogates, case folding, regex titles and stale section patterns behave as in the original. The rust arm replaced them with hand-written matching and the `regex` crate, and the twin copied that design, so both lost those edge behaviors. This is the clearest case so far of a redesign that is faster and subtly different.
+- Next: verdict for `docstring-parser-rust` attempt 2 when it returns; then the twin's second attempt, which must mirror the fixed rust arm.
+
 ## [2026-11-28] feat | sortedcontainers passes the wider oracle in all arms
 - What: the re-judgment of `sortedcontainers` `py-opt` (verdict `4e5af8a569c5`) and `py-twin` (verdict `9f376b8d97f2`) passed with 0 hard and 0 soft on 4,800 fuzz programs. With the rust arm's second attempt, all three arms of `sortedcontainers` pass the wider oracle. The three `docstring-parser` arms are being judged again in the background.
 - Why: the two pure-Python arms use Python integers, so slice arguments near the machine limit never overflowed there. Only the rust arm had the bug.
