@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | all 18 arms pass referee-v7; benchmark block started
+- What: `hyperframe-py-twin` attempt 2 passed `referee-v7` (verdict `a75b215a6cee`, 8 minutes). Every arm of the pilot and of the five main libraries now passes the current referee: 18 arms, of which 6 needed a second attempt after the oracles were widened. The benchmark block started at 19:33 UTC with no implementer running: three runs per library through `scripts/bench-library.sh`, in the order `mdurl`, `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`, `jmespath`.
+- Why: the second attempts finished 75 minutes before the hard stop, so no arm had to be benchmarked in a form that fails the wider oracle. The benchmarked trees are the ones on `main` at commit `a413cac`; each manifest records the tree hash of every arm.
+- Next: when the block ends, `python3 scripts/analyze.py`, check every manifest for problems and notes, then the write-up in `docs/writeup/`, `docs/HELD.md`, the final state.
+
 ## [2026-11-28] fix | hyperframe rust and py-opt fixed on attempt 2; the last twin is in work
 - What: `hyperframe-py-opt` attempt 2 passed `referee-v7` (verdict `b89663ada102`, 6 minutes) and `hyperframe-rust` attempt 2 passed (verdict `3fe673805df7`, 14 minutes). Both replaced their arms on `main`. `hyperframe-py-twin` attempt 2 started at 19:23 UTC; it is the only arm that does not pass the current referee. `scripts/bench-library.sh` stages the arms of one library from `main` and runs the benchmark three times.
 - Why: the rust fix removed the extension base classes, so the class hierarchy and pickling are the original's again, and it limits the Rust fast path to contiguous byte buffers. The implementer measured 1.27 to 1.5 times after the fix, against 1.4 to 1.6 before: parity cost a little speed. The `py-opt` fix limits one `struct` shortcut to buffers where it is valid.
