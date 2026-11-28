@@ -3,6 +3,12 @@
 Append-only, newest first. One entry per choice that a future session must not reopen by accident.
 Entry format: `## [YYYY-MM-DD] title` then Decision, Why, Rejected.
 
+## [2026-11-28] Timing runs on the laptop: the GitHub Actions account has no credits
+- Decision: all benchmark runs use the design's fallback. The referee's `bench` command runs on this laptop, three repeats per library, while no implementer, compiler or referee run is active. Every table labels these numbers as fallback. The workflow file stays in the referee repository for a later rerun.
+- Why: Daniel, 2026-11-28, during the run: "I don't have enough credits for GitHub actions so you'll have to manually do it". The design already names this fallback.
+- Rejected: AWS (last resort only, and the laptop fallback works), and waiting for credits.
+- Limit: the laptop is an ARM machine with a second project running at times. The `original-aa` arm in each run shows the noise floor, and three repeats give a weaker interval than five CI jobs.
+
 ## [2026-11-28] Orchestrator call: the referee sandboxes arm code and applies a source policy
 - Decision: every process that runs an arm sits in a macOS `sandbox-exec` profile. Pure arms are installed by copying their package folder, so no build script of an arm runs. Arm source must pass a static policy: imports limited to what the original imports plus a list of plain standard-library modules, and no access to the interpreter, the caller, the environment or a clock. The Python layer of a rust arm has no loops and no `re`. Timing is cross-checked by a wall clock outside the arm's process, on fresh inputs. A rust arm is single-threaded.
 - Why: the red team's cheats showed that tests, fuzz and in-process timing cannot be trusted when the code under test runs in the measuring process with full file access. 13 of 27 cheats passed before these controls and none after.
