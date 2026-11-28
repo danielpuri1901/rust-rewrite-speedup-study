@@ -5,6 +5,19 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] decision | M2 retro: what the loop got wrong, and what changed
+- What: the pilot `mdurl` has all three built arms accepted on the first attempt (`rust` 35 minutes, `py-opt` 37, `py-twin` 10). The red-team sweep ran about 9.5 million cases per arm and found no divergence on declared types; 11 scripted divergences of the `rust` arm on undeclared types and `str` subclasses are in `docs/HELD.md`. The referee is at `referee-v3`. `h11-py-opt` and `h11-rust` started at 15:04 UTC.
+- Why, as a list of what went wrong and the rule that came out of it:
+  1. The first referee trusted code that ran inside its own measuring processes; 13 of 27 cheats passed. Now: sandbox, install by copy, source policy, wall-clock check. Rule lines are in `AGENTS.md`.
+  2. Temp files filled the disk and fired the kill rule. Now: the referee deletes its results and refuses to start under 6 GB free; rule line added.
+  3. A retry of a blind arm would start in a tree that holds its accepted sibling. Now: merge order rule.
+  4. The strict "no loops in the Python layer" rule for rust arms cannot hold where upstream tests import internals. Now: a 50% statement-share limit for the main libraries, set before their arms started.
+  5. The GitHub Actions account has no credits. Now: laptop fallback, three repeats, ranges, an A/A arm.
+  6. A helper ran a private copy of an old runner. Now: helpers are told never to do that, and to check `df` around mutant runs.
+- Did the loop change for the pilot's arms? No. The three `mdurl` arms ran and were judged under `referee-v1`; the later tags add libraries, a manifest field and the hybrid rule, and leave the `mdurl` oracle and its rules as they were. The pilot is not rerun.
+- What the pilot says about budgets: 60 minute boxes were enough with room to spare on a 552-line library. The main libraries are 3 to 8 times larger, so the box stays at 60 minutes.
+- Next: verdicts for the `h11` arms; three quiet laptop benchmark runs for `mdurl` when no implementer runs; oracle for `hyperframe` (helper running) and `jmespath`.
+
 ## [2026-11-28] decision | M2 research gate: novelty narrowed, claim and controls adjusted
 - What: two reports in `docs/research/2026-11-28-m2-*.md`. A decision entry narrows the claim and adds three controls. `scripts/analyze.py` shows the range over runs when there are fewer than five. The referee's benchmark manifest records power source and thermal state on macOS (referee commit `8fde70a`, after the tag).
 - Why: the gate found a post of 2026-11-22 that used a Python port of Rust logic as a control on one workload without a referee. The idea of a same-design control is therefore not new; the multi-library, refereed, fixed-budget setting still is, as far as two checks can tell. The merge-order rule closes a real leak: a retry of one blind arm would otherwise start in a tree that holds its accepted sibling.
