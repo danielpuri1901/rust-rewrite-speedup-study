@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | sortedcontainers complete: three main libraries have all arms
+- What: the referee passed `sortedcontainers-py-twin` (verdict `76e8c5540e47`, 9 minutes, 0 hard and 0 soft). `h11`, `docstring-parser` and `sortedcontainers` now have `rust`, `py-opt` and `py-twin` accepted, 12 arms in total with the pilot, every one on the first attempt. `hyperframe-py-opt` started at 17:26 UTC next to `hyperframe-rust` (started 17:03 UTC).
+- Why: three complete main libraries is the design's minimum for a result, so from here the benchmark block is what stands between the run and a result. The twin again runs slower than the original (2.8 to 5 times in the implementer's numbers), because the Rust design replaces C `bisect` with hand-written bisection, which is cheap in Rust and expensive in Python.
+- Next: `hyperframe` arms and twin, `jmespath` arms and twin, then the quiet benchmark block for all six libraries, the M3 research gate and M4.
+
 ## [2026-11-28] feat | sortedcontainers: both blind arms accepted and merged; twin started
 - What: the referee passed `sortedcontainers-py-opt` (verdict `47698477ac3a`, 23 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `sortedcontainers-py-twin` started at 17:14 UTC. `hyperframe-rust` has run since 17:03 UTC.
 - Why: this library was tuned by its author, and the implementer of `py-opt` measured between 0.99 and 1.13 times, which is inside the noise band of the laptop. With the rust arm at 1.05 to 1.9 times, `sortedcontainers` is the case where neither path buys much. The benchmark will say whether any factor clears the A/A band.
