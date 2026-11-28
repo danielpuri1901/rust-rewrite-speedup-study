@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | sortedcontainers: both blind arms accepted and merged; twin started
+- What: the referee passed `sortedcontainers-py-opt` (verdict `47698477ac3a`, 23 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `sortedcontainers-py-twin` started at 17:14 UTC. `hyperframe-rust` has run since 17:03 UTC.
+- Why: this library was tuned by its author, and the implementer of `py-opt` measured between 0.99 and 1.13 times, which is inside the noise band of the laptop. With the rust arm at 1.05 to 1.9 times, `sortedcontainers` is the case where neither path buys much. The benchmark will say whether any factor clears the A/A band.
+- Next: verdict for the twin; `hyperframe-py-opt` when the twin's slot is free; then `jmespath`.
+
 ## [2026-11-28] feat | sortedcontainers rust arm passed and held; hyperframe rust started
 - What: the referee passed `sortedcontainers-rust` on commit `c8655c7` (verdict `94c7e5095983`, 35 minutes, 297 tests, 4,800 fuzz programs, 0 hard and 0 soft). It stays on branch `worktree-agent-a7d5d565d239330ba` until `sortedcontainers-py-opt` is final. `hyperframe-rust` started at 17:03 UTC with a hybrid limit of 220 statement lines (50% of 440).
 - Why: this is the library where the port has to drive live Python lists and compare arbitrary Python objects, and it shows: the implementer measured only 1.05 to 1.9 times, and the arm keeps 666 of 1391 statement lines in Python (limit 695). A small total speedup is a valid result for the study; it says where a rewrite does not pay.
