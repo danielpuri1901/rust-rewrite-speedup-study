@@ -1,0 +1,193 @@
+{
+ "pass": false,
+ "mode": "full",
+ "library": "sortedcontainers",
+ "arm": "rust",
+ "commit": "c8655c731ced8b65d28edc07221d6743e8fcf525",
+ "referee": {
+  "tag": "referee-v6",
+  "commit": "fa896c49a249752484604729bea94e83a9a2748e"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "3217738185398134394",
+   "7944997617325688395",
+   "5851810271732187177"
+  ],
+  "timing": "610116954381042614"
+ },
+ "cases_per_seed": 800,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 297,
+  "fuzz_cases": 4800,
+  "hard": 252,
+  "soft": 0
+ },
+ "failed_checks": [
+  {
+   "check": "fuzz",
+   "detail": "252 hard divergences"
+  }
+ ],
+ "first_divergence": {
+  "seed": "7944997617325688395",
+  "index": 430,
+  "case": [
+   "list",
+   [
+    [
+     "str",
+     "'huge'"
+    ],
+    [
+     "str",
+     "'[\"SDvalues\",9,null,[[\"gets\",[\"s\",1,9,9223372036854775807]],[\"islice\",8,0,true],[\"geti\",9223372036854775806]]]'"
+    ]
+   ]
+  ],
+  "expected": [
+   "ok",
+   [
+    "list",
+    [
+     [
+      "str",
+      "'[\"list\",[-1]]'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'[\"list\",[]]'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'!IndexError'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'checked'"
+     ]
+    ]
+   ]
+  ],
+  "got": [
+   "ok",
+   [
+    "list",
+    [
+     [
+      "str",
+      "'!IndexError'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'[\"list\",[]]'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'!IndexError'"
+     ],
+     [
+      "str",
+      "'[9,[0,-1,-2,-3,-4,-5,-6,-7,-8]]'"
+     ],
+     [
+      "str",
+      "'checked'"
+     ]
+    ]
+   ]
+  ]
+ },
+ "timing": {
+  "candidate_seconds": {
+   "sortedlist_mixed-S": 2.663713573269888e-05,
+   "sortedlist_mixed-M": 0.0009651142581788008,
+   "sortedlist_mixed-L": 0.046098687511403114,
+   "sorteddict_mixed-S": 3.9747131353351506e-05,
+   "sorteddict_mixed-M": 0.0014201848898665048,
+   "sorteddict_mixed-L": 0.06607314600842074,
+   "sortedset_algebra-S": 6.135296632692189e-05,
+   "sortedset_algebra-M": 0.0013623509057651972,
+   "sortedset_algebra-L": 0.05350629147142172
+  },
+  "original_seconds": {
+   "sortedlist_mixed-S": 3.3919291240636085e-05,
+   "sortedlist_mixed-M": 0.0015857089856581297,
+   "sortedlist_mixed-L": 0.08772295847302303,
+   "sorteddict_mixed-S": 5.1431355473141593e-05,
+   "sorteddict_mixed-M": 0.0018684557344386121,
+   "sorteddict_mixed-L": 0.08607154147466645,
+   "sortedset_algebra-S": 6.233506297803615e-05,
+   "sortedset_algebra-M": 0.001525340492662508,
+   "sortedset_algebra-L": 0.06476033350918442
+  },
+  "candidate_wall": {
+   "sortedlist_mixed-S": 2.501898973423522e-05,
+   "sortedlist_mixed-M": 0.0008858786677010357,
+   "sortedlist_mixed-L": 0.04362300016994899,
+   "sorteddict_mixed-S": 3.964443749282509e-05,
+   "sorteddict_mixed-M": 0.001376224999781698,
+   "sorteddict_mixed-L": 0.06516457634279504,
+   "sortedset_algebra-S": 6.153593225462828e-05,
+   "sortedset_algebra-M": 0.0013241860005073249,
+   "sortedset_algebra-L": 0.05462211116294687
+  },
+  "original_wall": {
+   "sortedlist_mixed-S": 3.3064874995034185e-05,
+   "sortedlist_mixed-M": 0.0015093511678278446,
+   "sortedlist_mixed-L": 0.08319056932426368,
+   "sorteddict_mixed-S": 5.350569800066296e-05,
+   "sorteddict_mixed-M": 0.0018417733358219266,
+   "sorteddict_mixed-L": 0.09275694433987762,
+   "sortedset_algebra-S": 6.534874474164098e-05,
+   "sortedset_algebra-M": 0.0014051224999129773,
+   "sortedset_algebra-L": 0.06204442367500936
+  },
+  "first_call": {
+   "candidate": {
+    "sortedlist_mixed-S": -0.00034141598735004663,
+    "sorteddict_mixed-S": 0.0008622071472927928,
+    "sortedset_algebra-S": -0.0004908749833703041
+   },
+   "original": {
+    "sortedlist_mixed-S": 0.000279000960290432,
+    "sorteddict_mixed-S": -0.0006200000643730164,
+    "sortedset_algebra-S": 0.0003487509675323963
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0343,
+   "original": 0.0366
+  }
+ },
+ "failing_checks": 252,
+ "fingerprint": "4be56fd4adbb",
+ "id": "e64aff251411"
+}
