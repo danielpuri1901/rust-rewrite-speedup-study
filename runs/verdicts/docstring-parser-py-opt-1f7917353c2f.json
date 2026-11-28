@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "docstring-parser",
+ "arm": "py-opt",
+ "commit": "b2323577af5ab7decc715f033ace82c7327a3377",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "2563129110131706173",
+   "2552943664669973609",
+   "4373370802437487319"
+  ],
+  "timing": "4914585612926164450"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 254,
+  "fuzz_cases": 18000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "google_parse-S": 9.86582183770679e-06,
+   "google_parse-M": 8.38563437355333e-05,
+   "google_parse-L": 0.0013638824921144987,
+   "numpydoc_parse-S": 1.561590065080054e-05,
+   "numpydoc_parse-M": 0.00010050187211163575,
+   "numpydoc_parse-L": 0.0015944433525874047,
+   "rest_parse_compose-S": 7.478164675944754e-06,
+   "rest_parse_compose-M": 9.203843217164831e-05,
+   "rest_parse_compose-L": 0.0015623499366483884
+  },
+  "original_seconds": {
+   "google_parse-S": 2.0094762092526253e-05,
+   "google_parse-M": 0.000210194742294334,
+   "google_parse-L": 0.003317871094623115,
+   "numpydoc_parse-S": 3.9316213133133715e-05,
+   "numpydoc_parse-M": 0.00037109895902176504,
+   "numpydoc_parse-L": 0.005745496091549285,
+   "rest_parse_compose-S": 1.980384314492767e-05,
+   "rest_parse_compose-M": 0.0003083302403865673,
+   "rest_parse_compose-L": 0.004919848939607618
+  },
+  "candidate_wall": {
+   "google_parse-S": 1.0321091697551311e-05,
+   "google_parse-M": 9.096461130927007e-05,
+   "google_parse-L": 0.001443536669248715,
+   "numpydoc_parse-S": 1.6856937506236135e-05,
+   "numpydoc_parse-M": 0.00010748583264648914,
+   "numpydoc_parse-L": 0.001566976250614971,
+   "rest_parse_compose-S": 8.10036661569029e-06,
+   "rest_parse_compose-M": 9.768408327363432e-05,
+   "rest_parse_compose-L": 0.0016211979207582771
+  },
+  "original_wall": {
+   "google_parse-S": 2.0692416606470944e-05,
+   "google_parse-M": 0.00021408405465384324,
+   "google_parse-L": 0.0034558316599577667,
+   "numpydoc_parse-S": 4.025870410259813e-05,
+   "numpydoc_parse-M": 0.00038072805595584216,
+   "numpydoc_parse-L": 0.00578817833098583,
+   "rest_parse_compose-S": 1.9738712499383837e-05,
+   "rest_parse_compose-M": 0.00030564511132737,
+   "rest_parse_compose-L": 0.004916934580542147
+  },
+  "first_call": {
+   "candidate": {
+    "google_parse-S": 0.00036675005685538054,
+    "numpydoc_parse-S": 0.000979584059678018,
+    "rest_parse_compose-S": 0.00035808293614536524
+   },
+   "original": {
+    "google_parse-S": 0.0003540420439094305,
+    "numpydoc_parse-S": -1.7042038962244987e-05,
+    "rest_parse_compose-S": -0.00019754096865653992
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0474,
+   "original": 0.0421
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "1f7917353c2f"
+}

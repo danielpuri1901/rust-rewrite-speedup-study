@@ -1,0 +1,191 @@
+{
+ "pass": false,
+ "mode": "full",
+ "library": "docstring-parser",
+ "arm": "rust",
+ "commit": "460593ec7be973b11eed5f97150864d7d555db17",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "1997769180195907105",
+   "4346882936165860128",
+   "5013475344750974123"
+  ],
+  "timing": "5305281045771444443"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 254,
+  "fuzz_cases": 18000,
+  "hard": 1301,
+  "soft": 0
+ },
+ "failed_checks": [
+  {
+   "check": "fuzz",
+   "detail": "1301 hard divergences"
+  }
+ ],
+ "first_divergence": {
+  "seed": "1997769180195907105",
+  "index": 1012,
+  "case": [
+   "list",
+   [
+    [
+     "str",
+     "'parse'"
+    ],
+    [
+     "str",
+     "'REST'"
+    ],
+    [
+     "str",
+     "'\\n\\udbff'"
+    ]
+   ]
+  ],
+  "expected": [
+   "ok",
+   [
+    "Docstring",
+    [
+     "Docstring"
+    ],
+    [
+     [
+      "str",
+      "'\\udbff'"
+     ],
+     [
+      "NoneType",
+      "None"
+     ],
+     [
+      "bool",
+      "False"
+     ],
+     [
+      "bool",
+      "False"
+     ],
+     [
+      "enum",
+      "DocstringStyle",
+      "REST",
+      "1"
+     ],
+     [
+      "str",
+      "'\\udbff'"
+     ]
+    ],
+    [
+     "list",
+     []
+    ],
+    [
+     [
+      "list",
+      []
+     ],
+     [
+      "list",
+      []
+     ],
+     null,
+     [
+      "list",
+      []
+     ],
+     null,
+     [
+      "list",
+      []
+     ]
+    ]
+   ]
+  ],
+  "got": [
+   "exc",
+   "UnicodeEncodeError",
+   "'utf-8' codec can't encode character '\\udbff' in position 1: surrogates not allowed"
+  ]
+ },
+ "timing": {
+  "candidate_seconds": {
+   "google_parse-S": 5.2556661067626465e-06,
+   "google_parse-M": 6.268764201422528e-05,
+   "google_parse-L": 0.0010954850231428281,
+   "numpydoc_parse-S": 8.160728455663957e-06,
+   "numpydoc_parse-M": 7.819932028496623e-05,
+   "numpydoc_parse-L": 0.0012802304618162452,
+   "rest_parse_compose-S": 7.205673213661612e-06,
+   "rest_parse_compose-M": 0.00010179276466715237,
+   "rest_parse_compose-L": 0.0017803443897719262
+  },
+  "original_seconds": {
+   "google_parse-S": 2.085986326960665e-05,
+   "google_parse-M": 0.00021456355875670852,
+   "google_parse-L": 0.003453648434515344,
+   "numpydoc_parse-S": 3.891586277404713e-05,
+   "numpydoc_parse-M": 0.00038285620121314423,
+   "numpydoc_parse-L": 0.006149451812234474,
+   "rest_parse_compose-S": 2.0067464234330146e-05,
+   "rest_parse_compose-M": 0.00031369848443318915,
+   "rest_parse_compose-L": 0.005193967470404459
+  },
+  "candidate_wall": {
+   "google_parse-S": 6.419270904734731e-06,
+   "google_parse-M": 7.468997275767227e-05,
+   "google_parse-L": 0.0012294029199983925,
+   "numpydoc_parse-S": 9.908529103267937e-06,
+   "numpydoc_parse-M": 8.340505541612704e-05,
+   "numpydoc_parse-L": 0.0013822750002145767,
+   "rest_parse_compose-S": 8.667124982457608e-06,
+   "rest_parse_compose-M": 0.00011363411128210525,
+   "rest_parse_compose-L": 0.0018606883299071343
+  },
+  "original_wall": {
+   "google_parse-S": 2.2302816703449936e-05,
+   "google_parse-M": 0.0002293181666949143,
+   "google_parse-L": 0.0036621274997014554,
+   "numpydoc_parse-S": 4.280162911163643e-05,
+   "numpydoc_parse-M": 0.0004138824166730046,
+   "numpydoc_parse-L": 0.0064201995893381535,
+   "rest_parse_compose-S": 2.1869762404821814e-05,
+   "rest_parse_compose-M": 0.0003212950272330393,
+   "rest_parse_compose-L": 0.005342441679676995
+  },
+  "first_call": {
+   "candidate": {
+    "google_parse-S": -0.00040466594509780407,
+    "numpydoc_parse-S": 0.0016260410193353891,
+    "rest_parse_compose-S": 0.00023308407980948687
+   },
+   "original": {
+    "google_parse-S": 0.001830084016546607,
+    "numpydoc_parse-S": 0.0017892499454319477,
+    "rest_parse_compose-S": 0.0005504159489646554
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0438,
+   "original": 0.0454
+  }
+ },
+ "failing_checks": 1301,
+ "fingerprint": "33e7e540a010",
+ "id": "7477d1c88ac1"
+}
