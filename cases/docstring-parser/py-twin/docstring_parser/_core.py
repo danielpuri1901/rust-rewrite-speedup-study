@@ -25,6 +25,19 @@ class Cls:
 
 CLS = None
 
+# ---------- lone surrogates ----------
+# Rust maps lone surrogates to a private block at the boundary. A Python str
+# holds them as they are, so the twin never raises UnicodeEncodeError and
+# common._call never reaches these two.
+
+
+def sur(base):
+    return False
+
+
+def unsur(obj, base):
+    return obj
+
 # ---------- Python string semantics ----------
 
 
@@ -33,7 +46,10 @@ def is_space(c):
 
 
 def is_word(c):
-    return c.isalnum() or c == "_"
+    # Rust: ASCII test, else the Unicode 15.1 class; CPython 3.13 isalnum is that table.
+    if c.isascii():
+        return c.isalnum() or c == "_"
+    return c.isalnum()
 
 
 def strip(s):
@@ -270,7 +286,9 @@ EXAMPLES_KW = ("example", "examples")
 _google_typed_arg = re.compile(
     r"^[\s\x1c-\x1f]*(.+?)[\s\x1c-\x1f]*\([\s\x1c-\x1f]*(.*[^\s\x1c-\x1f]+)[\s\x1c-\x1f]*\)"
 )
-_rest_deprecation = re.compile(r"(?i)^(v?((?:\d+)(?:\.[0-9a-z\.]+))) (.+)")
+_rest_deprecation = re.compile(
+    r"^([vV]?((?:\d+)(?:\.[0-9a-zA-Z\.İıſK]+))) (.+)"
+)
 _epy_param = re.compile(
     r"(param|keyword|type)([\s\x1c-\x1f]+[_A-z][_A-z0-9]*\??):"
 )
@@ -467,40 +485,49 @@ def google_impl(text, secs, colon):
         else:
             chunks.append([m[2], val])
     for si, chunk in chunks:
-        sec = secs[si]
-        ilen = len(chunk)
-        k = 0
-        for c in chunk:
-            if not is_space(c):
-                ilen = k
-                break
-            k += 1
-        indent = chunk[:ilen]
-        if sec[2] == 0 or sec[2] == 2:
-            part = cleandoc(chunk)
-            metas.append(g_build_meta(part, sec))
-            continue
-        cm = []
-        last = 0
-        for p in line_starts(chunk):
-            if p < last:
-                continue
-            if chunk.startswith(indent, p):
-                q = p + len(indent)
-                c = first_char(chunk, q)
-                if c is not None and not is_space(c):
-                    cm.append((p, q))
-                    last = q
-        if not cm:
-            raise CLS.perr(
-                'No specification for "' + sec[0] + '": "' + chunk + '"'
-            )
-        ncm = len(cm)
-        for j in range(ncm):
-            end = cm[j + 1][0] if j + 1 < ncm else len(chunk)
-            part = chunk[cm[j][1] : end].strip("\n")
-            metas.append(g_build_meta(part, sec))
+        g_chunk(secs[si], chunk, metas)
     return d, metas
+
+
+def g_chunk(sec, chunk, metas):
+    ilen = len(chunk)
+    k = 0
+    for c in chunk:
+        if not is_space(c):
+            ilen = k
+            break
+        k += 1
+    indent = chunk[:ilen]
+    if sec[2] == 0 or sec[2] == 2:
+        part = cleandoc(chunk)
+        metas.append(g_build_meta(part, sec))
+        return
+    cm = []
+    last = 0
+    for p in line_starts(chunk):
+        if p < last:
+            continue
+        if chunk.startswith(indent, p):
+            q = p + len(indent)
+            c = first_char(chunk, q)
+            if c is not None and not is_space(c):
+                cm.append((p, q))
+                last = q
+    if not cm:
+        raise CLS.perr('No specification for "' + sec[0] + '": "' + chunk + '"')
+    ncm = len(cm)
+    for j in range(ncm):
+        end = cm[j + 1][0] if j + 1 < ncm else len(chunk)
+        part = chunk[cm[j][1] : end].strip("\n")
+        metas.append(g_build_meta(part, sec))
+
+
+def google_finish(desc, chunks):
+    d = split_desc(desc)
+    metas = []
+    for title, key, ty, chunk in chunks:
+        g_chunk((title, key, ty), chunk, metas)
+    return build_doc(1, d, metas)
 
 
 def google_parse(text, sections, colon):
@@ -805,21 +832,31 @@ def numpy_parse(text, sections):
                 break
             i += 1
     desc_end = matches[0][0] if matches else n
-    d = split_desc(text[:desc_end])
-    metas = []
+    items = []
     nm = len(matches)
     for j in range(nm):
         start = matches[j][1]
         si = matches[j][2]
         end = matches[j + 1][0] if j + 1 < nm else n
         s = sections[si]
-        body = text[start:end]
-        if s[2] < 0:
-            for item in s[4].parse(body):
+        items.append((s[2], s[1], s[4], text[start:end]))
+    return np_finish(text[:desc_end], items)
+
+
+def np_finish(desc, items):
+    d = split_desc(desc)
+    metas = []
+    for kind, key, obj, body in items:
+        if kind < 0:
+            for item in obj.parse(body):
                 metas.append([M_OBJ, item])
         else:
-            metas.extend(np_section(s[2], s[1], body))
+            metas.extend(np_section(kind, key, body))
     return build_doc(2, d, metas)
+
+
+def numpy_finish(desc, items):
+    return np_finish(desc, items)
 
 
 # ---------- ReST ----------

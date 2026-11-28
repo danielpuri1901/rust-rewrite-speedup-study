@@ -7,9 +7,12 @@ The Python layer (`__init__.py`, `attrdoc.py`, `common.py`, `epydoc.py`, `google
 
 - `struct Cls`, `static CLS`, `fn cls`: class `Cls` (with `__slots__`) and module global `CLS`.
 - `enum E`, `type R`, `fn to_py`: no type; `E::Parse` is `raise CLS.perr(msg)`, `E::Index` is the `IndexError` of `args[0]`, `E::Py` is a normal Python exception.
+- `static BASE`, `static HIT`, `fn in_block`, `fn pstr`: no counterpart (see below).
+- `fn sur`: `sur` (returns `False`). `fn unsur`: `unsur` (returns its argument).
 - `fn repr`: builtin `repr`.
 - `fn is_space`: `is_space` (`str.isspace`).
-- `fn is_word`: `is_word`.
+- `fn is_word`: `is_word` (ASCII test, else `str.isalnum`).
+- `re!` pattern `word_class`: `str.isalnum` (CPython 3.13 uses the Unicode 15.1 tables that the Rust class pins with `\p{Age=V15_1}`).
 - `fn strip`: `strip`.
 - `fn clean_str`: `clean_str`.
 - `fn expandtabs`: `expandtabs` (hand loop, same as Rust).
@@ -38,6 +41,8 @@ The Python layer (`__init__.py`, `attrdoc.py`, `common.py`, `epydoc.py`, `google
 - `fn g_multi`: `g_multi`.
 - `fn g_build_meta`: `g_build_meta`.
 - `fn google_impl`: `google_impl`.
+- `fn g_chunk`: `g_chunk` (the `GSection` is a `(title, key, type)` tuple).
+- `fn google_finish`: `google_finish`.
 - `fn google_parse`: `google_parse`.
 - `fn np_header`: `np_header`.
 - `fn param_key`: `param_key`.
@@ -47,6 +52,8 @@ The Python layer (`__init__.py`, `attrdoc.py`, `common.py`, `epydoc.py`, `google
 - `fn np_section`: `np_section`.
 - `fn numpy_section`: `numpy_section`.
 - `fn numpy_parse`: `numpy_parse`.
+- `fn np_finish`: `np_finish`.
+- `fn numpy_finish`: `numpy_finish`.
 - `fn rest_build`: `rest_build`.
 - `fn lead_chunks`: `lead_chunks`.
 - `fn desc_fix`: `desc_fix`.
@@ -70,6 +77,8 @@ The Python layer (`__init__.py`, `attrdoc.py`, `common.py`, `epydoc.py`, `google
 
 ## Where the twin differs and why
 
+- Lone surrogates: the Rust arm maps them to a free private-use block when strings cross into Rust (`common._call`, `BASE`, `HIT`, `pstr`, `ostr`, `sur`, `unsur`) and maps them back in the results. A Rust string cannot hold a surrogate; a Python string can. The twin keeps plain Python strings, so this mapping has no Python counterpart. `common._call` is copied unchanged: its first call never raises `UnicodeEncodeError` in the twin, so `sur` and `unsur` are stubs that the twin never reaches.
+- `_rest_deprecation` keeps the Rust pattern with explicit classes (`[vV]`, `[0-9a-zA-Z.İıſK]`) and no `(?i)`. The Rust `\d` with `\p{Age=V15_1}` is Python's `\d` on CPython 3.13.
 - `attr_text(obj, name)` reads an attribute by a name passed in. The source policy forbids `getattr` with a computed name, so each caller reads the attribute with a literal name and passes the value to `text_of`.
 - Byte offsets become string indices. Python strings index by code point, so the Rust `char_indices` tables in `default_in_desc` are not needed: `chars[i]` is `v[i]` and `off(i)` is `i`.
 - `numpy_parse` compares the first character of a title with the character at the line start; Rust compares first bytes. Both are only a filter before `np_header`, so the result is the same.

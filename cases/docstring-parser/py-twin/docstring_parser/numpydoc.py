@@ -18,6 +18,8 @@ from .common import (
     DocstringRaises,
     DocstringReturns,
     RenderingStyle,
+    _call,
+    _snap,
 )
 
 KV_REGEX = re.compile(r"^[^\s].*$", flags=re.M)
@@ -77,7 +79,7 @@ class Section:
         :param text: section body text. Should be cleaned with
                      ``inspect.cleandoc`` before parsing.
         """
-        yield from _core.numpy_section(self._kind, self.key, text)
+        yield from _call(_core.numpy_section, self._kind, self.key, text)
 
 
 class _KVSection(Section):
@@ -216,6 +218,14 @@ class NumpydocParser:
             r"|".join(s.title_pattern for s in self.sections.values()),
             flags=re.M,
         )
+        pats = (Section.title_pattern, _SphinxSection.title_pattern)
+        self._fast = _snap(
+            self.sections,
+            [
+                t if s.title == t and type(s).title_pattern in pats else ""
+                for t, s in self.sections.items()
+            ],
+        )
 
     def add_section(self, section: Section):
         """Add or replace a section.
@@ -231,7 +241,24 @@ class NumpydocParser:
 
         :returns: parsed docstring
         """
-        return _core.numpy_parse(text or None, _spec(self.sections))
+        if not text or self._fast == self.sections:
+            return _call(_core.numpy_parse, text or None, _spec(self.sections))
+        text = inspect.cleandoc(text)
+        match = self.titles_re.search(text)
+        start = match.start() if match else len(text)
+        meta = text[start:]
+        items = []
+        for match, nxt in _pairwise(self.titles_re.finditer(meta)):
+            sec = self.sections[next(g for g in match.groups() if g is not None)]
+            items.append(
+                (
+                    sec._kind if type(sec).parse is Section.parse else -1,
+                    sec.key,
+                    sec,
+                    meta[match.end() : nxt.start() if nxt is not None else None],
+                )
+            )
+        return _call(_core.numpy_finish, text[:start], items)
 
 
 def _spec(sections):
@@ -254,7 +281,7 @@ def parse(text: T.Optional[str]) -> Docstring:
     """
     if DEFAULT_SECTIONS != _DEFAULT[0]:
         return NumpydocParser().parse(text)
-    return _core.numpy_parse(text or None, _DEFAULT[1])
+    return _call(_core.numpy_parse, text or None, _DEFAULT[1])
 
 
 _DEFAULT = (
@@ -276,4 +303,4 @@ def compose(
     :param indent: the characters used as indentation in the docstring string
     :returns: docstring text
     """
-    return _core.numpy_compose(docstring, indent)
+    return _call(_core.numpy_compose, docstring, indent)
