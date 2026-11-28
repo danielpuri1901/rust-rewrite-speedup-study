@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | sortedcontainers rust arm passed and held; hyperframe rust started
+- What: the referee passed `sortedcontainers-rust` on commit `c8655c7` (verdict `94c7e5095983`, 35 minutes, 297 tests, 4,800 fuzz programs, 0 hard and 0 soft). It stays on branch `worktree-agent-a7d5d565d239330ba` until `sortedcontainers-py-opt` is final. `hyperframe-rust` started at 17:03 UTC with a hybrid limit of 220 statement lines (50% of 440).
+- Why: this is the library where the port has to drive live Python lists and compare arbitrary Python objects, and it shows: the implementer measured only 1.05 to 1.9 times, and the arm keeps 666 of 1391 statement lines in Python (limit 695). A small total speedup is a valid result for the study; it says where a rewrite does not pay.
+- Next: verdict for `sortedcontainers-py-opt`, merge both, start the twin; `hyperframe-py-opt` when a slot is free; `jmespath` after that (limit 488).
+
 ## [2026-11-28] feat | docstring-parser complete: second main library has all arms
 - What: the referee passed `docstring-parser-py-twin` (verdict `5bec019ae228`, 9 minutes, 0 hard and 0 soft). `docstring-parser` now has `rust`, `py-opt` and `py-twin` accepted, all on the first attempt. `sortedcontainers-py-opt` started at 16:48 UTC next to `sortedcontainers-rust` (started 16:26 UTC).
 - Why: as with `h11`, the twin is the rust arm's Python layer plus a `_core.py` that mirrors `lib.rs`. Its implementer saw it 1.4 to 2.3 times slower than the original, so the design factor is again likely below 1.

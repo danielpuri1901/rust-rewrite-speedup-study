@@ -21,8 +21,10 @@ All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `ru
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `impl-sortedcontainers-rust-1` started 16:26 UTC, 60 minute box, attempt 1, hybrid limit 695 statement lines. `impl-sortedcontainers-py-opt-1` started 16:48 UTC, 60 minute box, attempt 1. Keep both off `main` until both are final.
-- Next in the queue: `sortedcontainers-py-twin` after both blind arms are merged, then `hyperframe` and `jmespath` (both arms each, then the twin).
+- `sortedcontainers-rust`: PASSED, verdict `94c7e5095983`, commit `c8655c7` on branch `worktree-agent-a7d5d565d239330ba` (hybrid, 666 statement lines in Python). Not merged yet: merge it together with `sortedcontainers-py-opt` when that arm is accepted or blocked; the attempt row is already written.
+- `impl-sortedcontainers-py-opt-1` started 16:48 UTC, 60 minute box, attempt 1.
+- `impl-hyperframe-rust-1` started 17:03 UTC, 60 minute box, attempt 1, hybrid limit 220 statement lines. `hyperframe-py-opt` has not started.
+- Next in the queue: `sortedcontainers-py-twin` after both blind arms are merged, `hyperframe-py-opt`, then `jmespath` (hybrid limit 488 statement lines), each followed by its twin.
 - Benchmarks run from the `referee-v5` clone (`git clone --branch referee-v5` into `~/.cache/rust-rewrite-study/referee/referee-v5`): it records a different output of the `pypy` arm as a note. Verdicts stay on `referee-v4`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
