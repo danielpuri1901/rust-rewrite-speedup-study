@@ -75,7 +75,17 @@ Never continue silently.
 
 ## Commands
 
-The orchestrator fills this section when the referee exists.
+- `scripts/fast-check.sh <library> <arm>` fast check for implementers, run from the root of a worktree. It runs the upstream tests and the public fuzz seeds against the working tree. A pass here is not an acceptance.
+- `scripts/referee.sh <library> <arm> <commit>` full verdict, orchestrator only. It clones the referee at the tag in `oracle.lock`, draws fresh seeds, and copies `verdict.json` to `runs/verdicts/`.
+- Cheats, mutants and the benchmark runner: see the `README.md` of the referee repository.
+- Rust: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"` and `export CARGO_TARGET_DIR="$HOME/.cache/rust-rewrite-study/target/<library>"`.
+- Python environments: `uv venv --python 3.13` and `uv pip install`. Never the system Python for arm code.
+
+## Rules added during the run
+
+- A `rust` arm is single-threaded: no `std::thread`, `rayon` or `tokio`. Parallel speed is not the language (M1 research gate).
+- No arm keeps a cache of results keyed on the input across calls. The referee rejects a repeated call that is much faster than a fresh one.
+- In shell heredocs written by an agent, a `\uXXXX` escape may arrive already decoded. Build unusual characters with `chr()`.
 
 <!-- repo-memory:start -->
 ## Repo memory

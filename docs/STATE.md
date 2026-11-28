@@ -11,18 +11,24 @@ Run start: Sat Nov 28 12:37:40 UTC 2026.
 Wall clock cap: 12 hours after the start time, so Sun Nov 29 00:37:40 UTC 2026.
 Daniel is not in the loop. Do not wait for him.
 
-## In progress
-Nothing yet. Milestone M0 (research and design) is done.
+## Accepted by the referee
+Nothing yet. No arm has run.
+
+## In progress (milestone M1)
+- Done: toolchain, `docs/selection.md`, remotes, referee runner and `mdurl` oracle (untagged, pushed to `main` of the referee repository), M1 research gate (novelty holds).
+- Identity run for `mdurl`: pass, 188 tests, 0 divergences. Mutants: 47 of 50 caught, the 3 survivors are unreachable code.
+- Running as subagents: the red team writes the cheat suite in `../rust-rewrite-referee/cheats/mdurl/`; helpers write `oracle/h11/` and `oracle/docstring-parser/` there. Their files are uncommitted until the orchestrator checks them.
+- Selection: pilot `mdurl`; main libraries in order `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`, `jmespath`. All six originals are vendored under `cases/`.
 
 ## Next
-1. M1: toolchain with manifest lines, `docs/selection.md`, referee v1 for the pilot library, mutants and cheat suite, research gate.
-2. M2: pilot library through all five arms and one benchmark job, research gate, loop retro.
-3. M3: main libraries in the pre-registered order.
+1. Run `python3 referee/__main__.py cheats --library mdurl ...` in the referee repository. Every cheat must fail. Fix the referee for any cheat that passes.
+2. Commit the cheats, tag `referee-v1`, push, write `oracle.lock` (`tag:`, `commit:`, `remote:` lines), write `docs/strength/mdurl.md`, mark M1 tasks done.
+3. Start `mdurl-py-opt` and `mdurl-rust` implementers (60 minute boxes) with the briefs from `prompts/worker.md`; then `mdurl-py-twin`; then the benchmark branch `bench/mdurl` in the referee repository and the workflow run.
 
 ## Open questions
-None that block. Calls made without Daniel are listed in the design under "Orchestrator calls to review".
+None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.
 
 ## Known broken
-- The referee repository at `../rust-rewrite-referee` is an empty skeleton.
-- The "Commands" section of `AGENTS.md` is empty until the referee exists.
-- No toolchain is installed yet: no Rust, no PyPy, no `pyperf`, no `maturin`.
+- `oracle.lock` does not exist yet, so `scripts/referee.sh` and `scripts/fast-check.sh` cannot run.
+- The `bench` command and the GitHub Actions workflow in the referee repository are untested on Linux.
+- The in-package test mode of the referee (needed for `h11`) is untested.

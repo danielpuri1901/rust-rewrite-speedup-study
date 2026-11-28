@@ -1,0 +1,14 @@
+{
+ "summary": {
+  "main_libraries_with_results": 0
+ },
+ "libraries": {
+  "mdurl": null,
+  "h11": null,
+  "docstring-parser": null,
+  "sortedcontainers": null,
+  "hyperframe": null,
+  "jmespath": null
+ },
+ "attempts": {}
+}
