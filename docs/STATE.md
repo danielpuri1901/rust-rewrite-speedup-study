@@ -31,7 +31,7 @@ No arm yet. Milestone M1 is done: `referee-v1` at `97231c2` is locked in `oracle
 None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.
 
 ## Known broken
-- `scripts/referee.sh` and `scripts/fast-check.sh` cannot run until `oracle.lock` exists.
-- The `bench` command ran once on macOS with three arms, before the rewrite. The GitHub Actions workflow has never run.
-- The rust path of the referee was tried once with a scratch arm (sandboxed build works, about 20 seconds). No real rust arm has gone through it.
-- Laptop timing checks are noisy when the other session's project runs. The wall-clock check allows a factor of 2.
+- The `bench` command ran once on macOS with three arms, before the referee rewrite. It has not run on the rewritten runner, and never with a rust arm.
+- No real rust arm has gone through the sandboxed build yet; a scratch arm built in about 20 seconds.
+- Laptop timing is noisy when the other session's project runs. The wall-clock check allows a factor of 2, and each benchmark run carries an `original-aa` arm as the noise floor.
+- The GitHub Actions workflow in the referee repository has never run, and will not run without credits.

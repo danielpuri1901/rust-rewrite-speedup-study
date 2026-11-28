@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | M1 done: referee-v1 locked, pilot arms started
+- What: after the restart the full cheat run rejected 28 of 28 and the mutant run caught 47 of 50 with 3 equivalent survivors. The referee was tagged `referee-v1` (`97231c2`) and locked in `oracle.lock`. `docs/strength/mdurl.md` reports identity, mutants and cheats. The wrappers `scripts/referee.sh` and `scripts/fast-check.sh` run from a clone of the tag. Two implementers started on `mdurl`: `py-opt` and `rust`.
+- Why: the design allows no arm before the referee is proven on the original, on mutants and on cheats. Daniel said during the run that the GitHub Actions account has no credits, so timing moves to the design's laptop fallback with three repeats; the decision entry names the limits.
+- Next: referee verdict on each implementer's commit, then `mdurl-py-twin`, then three laptop benchmark runs and the first results row.
+
 ## [2026-11-28] fix | kill rule fired: disk full from leaked referee temp files; run stopped
 - What: free disk fell to 0 GB at about 13:44 UTC. The run stopped under rule 8. Before that, the red team wrote 27 cheats for `mdurl` and 13 passed the first referee. The referee was rewritten (sandbox, install by copy, source policy, wall-clock timing check) and then rejected all 27, plus one added by the orchestrator. The `docstring-parser` oracle was written and passed identity and mutants (47 of 50 by fuzz, survivors equivalent). The `h11` oracle is unfinished.
 - Why: the first runner wrote each fuzz result to a `mkstemp` file and never deleted it. After the generators got long inputs, one result was about 90 MB. Mutant runs write two per mutant, and a helper ran mutants for `h11` from a private copy of the old runner at the same time as the orchestrator's own runs. Together they wrote about 15 GB. The fix: results go to a folder that the caller deletes, the referee refuses to start under 6 GB free, long fuzz inputs are shorter, and `AGENTS.md` has a rule line. All temp files of this run were deleted; 17 GB are free again.
