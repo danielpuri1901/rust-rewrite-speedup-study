@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "docstring-parser",
+ "arm": "py-opt",
+ "commit": "b2323577af5ab7decc715f033ace82c7327a3377",
+ "referee": {
+  "tag": "referee-v4",
+  "commit": "825d3a553b669b3e641365a816027520958febde"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "7853425932859708456",
+   "2527698883513724200",
+   "1377882781712763329"
+  ],
+  "timing": "362232194072253971"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 254,
+  "fuzz_cases": 18000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "google_parse-S": 9.47086334690539e-06,
+   "google_parse-M": 0.00010536757366708116,
+   "google_parse-L": 0.001335607093096769,
+   "numpydoc_parse-S": 1.5089365604126215e-05,
+   "numpydoc_parse-M": 9.828389505628365e-05,
+   "numpydoc_parse-L": 0.0015921028734737774,
+   "rest_parse_compose-S": 7.272771178179482e-06,
+   "rest_parse_compose-M": 8.961621091430061e-05,
+   "rest_parse_compose-L": 0.0016200892023334745
+  },
+  "original_seconds": {
+   "google_parse-S": 2.0209910147173105e-05,
+   "google_parse-M": 0.00021910555096837925,
+   "google_parse-L": 0.003313695313408971,
+   "numpydoc_parse-S": 3.8599568824793096e-05,
+   "numpydoc_parse-M": 0.00039161433983281313,
+   "numpydoc_parse-L": 0.00609472912401543,
+   "rest_parse_compose-S": 1.994755029954831e-05,
+   "rest_parse_compose-M": 0.00029934724784652644,
+   "rest_parse_compose-L": 0.004844067752856063
+  },
+  "candidate_wall": {
+   "google_parse-S": 1.0324091603979468e-05,
+   "google_parse-M": 8.624000071237485e-05,
+   "google_parse-L": 0.0013401683396659792,
+   "numpydoc_parse-S": 1.6294049995485694e-05,
+   "numpydoc_parse-M": 0.00010375155601650476,
+   "numpydoc_parse-L": 0.0015339375007897616,
+   "rest_parse_compose-S": 7.988129195291549e-06,
+   "rest_parse_compose-M": 9.448016675499579e-05,
+   "rest_parse_compose-L": 0.0015449416602496058
+  },
+  "original_wall": {
+   "google_parse-S": 2.0565045916009693e-05,
+   "google_parse-M": 0.00021618480592345199,
+   "google_parse-L": 0.003298848338890821,
+   "numpydoc_parse-S": 3.942875829525292e-05,
+   "numpydoc_parse-M": 0.000383567167368407,
+   "numpydoc_parse-L": 0.005933838749770075,
+   "rest_parse_compose-S": 2.1139245794620363e-05,
+   "rest_parse_compose-M": 0.0002934818333790948,
+   "rest_parse_compose-L": 0.004832137079210952
+  },
+  "first_call": {
+   "candidate": {
+    "google_parse-S": 0.00040337489917874336,
+    "numpydoc_parse-S": 0.0015909180510789156,
+    "rest_parse_compose-S": 4.670803900808096e-05
+   },
+   "original": {
+    "google_parse-S": 0.0012304580304771662,
+    "numpydoc_parse-S": 0.0005443328991532326,
+    "rest_parse_compose-S": 0.0018359159585088491
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0466,
+   "original": 0.0412
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "cbcc9498c683"
+}
