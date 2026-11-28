@@ -20,7 +20,7 @@ All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `ru
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `impl-h11-py-twin-1` (30 minute box) and `impl-docstring-parser-rust-1` (60 minute box, hybrid limit 466 statement lines) started 15:47 UTC, attempt 1.
+- `impl-h11-py-twin-1` (30 minute box) and `impl-docstring-parser-rust-1` (60 minute box, hybrid limit 466 statement lines) started 15:44 UTC, attempt 1.
 - Next in the queue: `docstring-parser-py-opt` (start it when the twin's slot is free; keep it off `main` until its sibling is final), then `sortedcontainers`, `hyperframe`, `jmespath`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
