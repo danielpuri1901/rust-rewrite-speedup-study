@@ -575,7 +575,7 @@ fn get_slice_i<'py>(slf: &Bound<'py, PyAny>, lists: &Bound<'py, PyList>, start: 
     let mut i = start;
     while (step > 0 && i < stop) || (step < 0 && i > stop) {
         out.append(get_i_checked(slf, lists, i, len)?)?;
-        i += step;
+        i = i.saturating_add(step);
     }
     Ok(out)
 }
@@ -1053,7 +1053,7 @@ fn __delitem__(slf: &Bound<'_, PyAny>, index: &Bound<'_, PyAny>) -> R<()> {
         let mut i = start;
         while (step > 0 && i < stop) || (step < 0 && i > stop) {
             idxs.push(i);
-            i += step;
+            i = i.saturating_add(step);
         }
         if step > 0 {
             idxs.reverse();
