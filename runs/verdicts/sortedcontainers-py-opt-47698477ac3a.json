@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "sortedcontainers",
+ "arm": "py-opt",
+ "commit": "81310f39d5c7215085b4d57e59c241927567c0f2",
+ "referee": {
+  "tag": "referee-v4",
+  "commit": "825d3a553b669b3e641365a816027520958febde"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "4500969728696687612",
+   "6772585526046116878",
+   "7765696373035710898"
+  ],
+  "timing": "4680136362486172837"
+ },
+ "cases_per_seed": 800,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 297,
+  "fuzz_cases": 4800,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "sortedlist_mixed-S": 3.111946602984972e-05,
+   "sortedlist_mixed-M": 0.001456040359698818,
+   "sortedlist_mixed-L": 0.0777915624785237,
+   "sorteddict_mixed-S": 5.009057565530384e-05,
+   "sorteddict_mixed-M": 0.0018363561248406768,
+   "sorteddict_mixed-L": 0.08872837491799146,
+   "sortedset_algebra-S": 5.79559526840967e-05,
+   "sortedset_algebra-M": 0.0014279817733040545,
+   "sortedset_algebra-L": 0.05908802099293098
+  },
+  "original_seconds": {
+   "sortedlist_mixed-S": 3.199437475132072e-05,
+   "sortedlist_mixed-M": 0.0014813261723247706,
+   "sortedlist_mixed-L": 0.08619318751152605,
+   "sorteddict_mixed-S": 5.382619190186233e-05,
+   "sorteddict_mixed-M": 0.001880733716461691,
+   "sorteddict_mixed-L": 0.0861566659878008,
+   "sortedset_algebra-S": 6.508723970455321e-05,
+   "sortedset_algebra-M": 0.001424038735422073,
+   "sortedset_algebra-L": 0.060628041508607566
+  },
+  "candidate_wall": {
+   "sortedlist_mixed-S": 3.111963535775431e-05,
+   "sortedlist_mixed-M": 0.0014629956684075295,
+   "sortedlist_mixed-L": 0.07967743733509754,
+   "sorteddict_mixed-S": 5.069751561677549e-05,
+   "sorteddict_mixed-M": 0.0018467271681874991,
+   "sorteddict_mixed-L": 0.08694425015710294,
+   "sortedset_algebra-S": 5.977729162259493e-05,
+   "sortedset_algebra-M": 0.0014281518319621681,
+   "sortedset_algebra-L": 0.060604465329864375
+  },
+  "original_wall": {
+   "sortedlist_mixed-S": 3.2576874989899804e-05,
+   "sortedlist_mixed-M": 0.0015176616678945721,
+   "sortedlist_mixed-L": 0.08737998614863803,
+   "sorteddict_mixed-S": 5.232646861986723e-05,
+   "sorteddict_mixed-M": 0.0018717913320288062,
+   "sorteddict_mixed-L": 0.08724516682559624,
+   "sortedset_algebra-S": 6.536311989475507e-05,
+   "sortedset_algebra-M": 0.0014384563360363245,
+   "sortedset_algebra-L": 0.0633061666546079
+  },
+  "first_call": {
+   "candidate": {
+    "sortedlist_mixed-S": 0.00024879095144569874,
+    "sorteddict_mixed-S": 0.00011987506877630949,
+    "sortedset_algebra-S": 0.00043358304537832737
+   },
+   "original": {
+    "sortedlist_mixed-S": 2.0709005184471607e-05,
+    "sorteddict_mixed-S": -0.00011262414045631886,
+    "sortedset_algebra-S": -0.00104274891782552
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0392,
+   "original": 0.0361
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "47698477ac3a"
+}
