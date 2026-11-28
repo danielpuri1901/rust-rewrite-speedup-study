@@ -10,16 +10,129 @@
   "hyperframe": null,
   "jmespath": null
  },
+ "hybrid": {
+  "mdurl": {
+   "original_statements": 297,
+   "rust_python_statements": 34,
+   "share": 0.11447811447811448
+  },
+  "h11": {
+   "original_statements": 822,
+   "rust_python_statements": 260,
+   "share": 0.31630170316301703
+  },
+  "docstring-parser": {
+   "original_statements": 933,
+   "rust_python_statements": 357,
+   "share": 0.38263665594855306
+  },
+  "sortedcontainers": {
+   "original_statements": 1391,
+   "rust_python_statements": 666,
+   "share": 0.4787922358015816
+  },
+  "hyperframe": {
+   "original_statements": 440,
+   "rust_python_statements": 205,
+   "share": 0.4659090909090909
+  }
+ },
  "attempts": {
   "mdurl/rust": {
    "attempts": 1,
    "minutes": 35,
-   "accepted": true
+   "accepted": true,
+   "verdict_id": "25981d44908e"
   },
   "mdurl/py-opt": {
    "attempts": 1,
    "minutes": 37,
-   "accepted": true
+   "accepted": true,
+   "verdict_id": "f4ada327b903"
+  },
+  "mdurl/py-twin": {
+   "attempts": 1,
+   "minutes": 10,
+   "accepted": true,
+   "verdict_id": "33422be04367"
+  },
+  "h11/rust": {
+   "attempts": 1,
+   "minutes": 36,
+   "accepted": true,
+   "verdict_id": "2ed86fd652d6"
+  },
+  "h11/py-opt": {
+   "attempts": 1,
+   "minutes": 37,
+   "accepted": true,
+   "verdict_id": "fe32d5199050"
+  },
+  "h11/py-twin": {
+   "attempts": 1,
+   "minutes": 9,
+   "accepted": true,
+   "verdict_id": "5423f14e5ae8"
+  },
+  "docstring-parser/rust": {
+   "attempts": 1,
+   "minutes": 39,
+   "accepted": true,
+   "verdict_id": "b131827afa15"
+  },
+  "docstring-parser/py-opt": {
+   "attempts": 1,
+   "minutes": 37,
+   "accepted": true,
+   "verdict_id": "cbcc9498c683"
+  },
+  "docstring-parser/py-twin": {
+   "attempts": 1,
+   "minutes": 9,
+   "accepted": true,
+   "verdict_id": "5bec019ae228"
+  },
+  "sortedcontainers/rust": {
+   "attempts": 1,
+   "minutes": 35,
+   "accepted": true,
+   "verdict_id": "94c7e5095983"
+  },
+  "sortedcontainers/py-opt": {
+   "attempts": 1,
+   "minutes": 23,
+   "accepted": true,
+   "verdict_id": "47698477ac3a"
+  },
+  "sortedcontainers/py-twin": {
+   "attempts": 1,
+   "minutes": 9,
+   "accepted": true,
+   "verdict_id": "76e8c5540e47"
+  },
+  "hyperframe/rust": {
+   "attempts": 1,
+   "minutes": 34,
+   "accepted": true,
+   "verdict_id": "25adaaf8a3c3"
+  },
+  "hyperframe/py-opt": {
+   "attempts": 1,
+   "minutes": 22,
+   "accepted": true,
+   "verdict_id": "408de22a044f"
+  },
+  "hyperframe/py-twin": {
+   "attempts": 1,
+   "minutes": 14,
+   "accepted": true,
+   "verdict_id": "e0c12231185c"
+  },
+  "jmespath/rust": {
+   "attempts": 1,
+   "minutes": 31,
+   "accepted": true,
+   "verdict_id": "cb3f17df0181"
   }
  }
 }
