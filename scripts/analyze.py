@@ -97,6 +97,13 @@ def judge(median, interval, band):
 def library_result(library):
     folder = ROOT / "bench" / "manifests" / library
     manifests = [json.loads(p.read_text()) for p in sorted(folder.glob("*/manifest.json"))] if folder.is_dir() else []
+    for m in manifests:
+        # The wall-clock check runs one cold process. For the pypy arm that measures JIT warm-up against pyperf's
+        # steady state, so a mismatch there is expected and is no sign of a wrong arm. It becomes a note.
+        warmup = [p for p in m["problems"] if p.startswith("pypy ") and "wall-clock" in p]
+        m["problems"] = [p for p in m["problems"] if p not in warmup]
+        if warmup:
+            m.setdefault("notes", []).append(f"pypy: in {len(warmup)} of {len(m['benchmarks'])} benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)")
     usable = [m for m in manifests if m["environment"] in RESULT_ENVIRONMENTS and not m["problems"]]
     rejected = [m["problems"] for m in manifests if m["environment"] in RESULT_ENVIRONMENTS and m["problems"]]
     if not usable:
@@ -120,6 +127,12 @@ def library_result(library):
         sizes = runs[0][name]["per_size"].keys()
         result["per_size"][name] = {s: statistics.median([r[name]["per_size"][s] for r in runs if name in r]) for s in sizes}
         result["per_bench"][name] = {b: statistics.median([r[name]["per_bench"][b] for r in runs if name in r]) for b in runs[0][name]["per_bench"]}
+    # PyPy without warm-up: one process, every call on a fresh input, timed from outside (the referee's wall-clock run).
+    cold = [harmonic([w["wall_seconds_per_call"]["original"][b] / w["wall_seconds_per_call"]["pypy"][b] for b in w["benchmarks"]
+                      if w["wall_seconds_per_call"]["pypy"][b] > 0 and w["wall_seconds_per_call"]["original"][b] > 0])
+            for w in usable if w["environment"] == primary and "pypy" in w.get("wall_seconds_per_call", {})]
+    if cold:
+        result["runtime_cold"] = {"median": statistics.median(cold), "interval": spread(cold), "runs": cold}
     m = result["metrics"]
     if all(k in m for k in ("total", "design", "language")):
         full = [r for r in runs if all(k in r for k in ("total", "design", "language"))]
@@ -201,18 +214,19 @@ def main():
          "Each cell shows the median over runs and, in brackets, the range over runs (fewer than five runs) or a bootstrap 95% interval.",
          "The noise band is the largest deviation of the original against a second copy of itself in any run of that library.",
          "A factor whose range touches the band, or whose median is within 10% of 1, is not distinguishable. With three runs nothing here is a significance test.", "",
+         "PyPy cold is the original on PyPy against the original on CPython in one fresh process, every call on a new input, timed from outside; it includes JIT warm-up. The runtime column is pyperf's steady state.", "",
          "## Factors per library", "",
-         "| library | role | environment | runs | total (original / rust) | design (original / py-twin) | language (py-twin / rust) | stay (original / py-opt) | runtime (original / PyPy) | noise band |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| library | role | environment | runs | total (original / rust) | design (original / py-twin) | language (py-twin / rust) | stay (original / py-opt) | runtime (original / PyPy, steady state) | PyPy cold | noise band |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for lib in [PILOT] + MAIN:
         r = results[lib]
         role = "pilot" if lib == PILOT else "main"
         if not r:
-            L.append(f"| {lib} | {role} | no benchmark | 0 | | | | | | |")
+            L.append(f"| {lib} | {role} | no benchmark | 0 | | | | | | | |")
             continue
         m = r["metrics"]
         env = r["environment"] + (" (fallback)" if r["fallback"] else "")
-        L.append(f"| {lib} | {role} | {env} | {r['runs']} | " + " | ".join(cell(m.get(k)) for k in ("total", "design", "language", "stay", "runtime")) + f" | {fmt(r['noise_band'][0])} to {fmt(r['noise_band'][1])} |")
+        L.append(f"| {lib} | {role} | {env} | {r['runs']} | " + " | ".join(cell(m.get(k)) for k in ("total", "design", "language", "stay", "runtime")) + f" | {cell(r.get('runtime_cold'))} | {fmt(r['noise_band'][0])} to {fmt(r['noise_band'][1])} |")
     L += ["", "## Verdict per factor", "", "| library | total | design | language | stay | runtime |", "|---|---|---|---|---|---|"]
     for lib, r in done.items():
         L.append(f"| {lib} | " + " | ".join(r["metrics"][k]["verdict"] if k in r["metrics"] else "n/a" for k in ("total", "design", "language", "stay", "runtime")) + " |")

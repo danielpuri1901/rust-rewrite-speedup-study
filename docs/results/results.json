@@ -1,14 +1,1407 @@
 {
  "summary": {
-  "main_libraries_with_results": 0
+  "main_libraries_with_results": 5,
+  "median_language_share": 2.0010540571745636,
+  "language_share_meaningful_in": 0,
+  "geomean_total": {
+   "value": 2.6454168688277417,
+   "interval": [
+    1.5878584046503201,
+    4.407339086018525
+   ]
+  },
+  "geomean_design": {
+   "value": 0.45078079147758254,
+   "interval": [
+    0.29629473314665017,
+    0.6858148297377291
+   ]
+  },
+  "geomean_language": {
+   "value": 5.423222984996408,
+   "interval": [
+    3.6404231014335595,
+    7.657978421793988
+   ]
+  },
+  "geomean_stay": {
+   "value": 1.8728456231925688,
+   "interval": [
+    1.3376196316354492,
+    2.5493364014401503
+   ]
+  },
+  "geomean_runtime": {
+   "value": 2.1628939984725326,
+   "interval": [
+    1.5294015923809128,
+    3.514431681383909
+   ]
+  },
+  "predictions": {
+   "1 median language share at least 0.7": true,
+   "2 stay factor under 2 for most libraries": false,
+   "3 PyPy beats py-opt on most libraries": false,
+   "4 rust speedup at S under half of the speedup at L, for most libraries": false
+  }
  },
  "libraries": {
-  "mdurl": null,
-  "h11": null,
-  "docstring-parser": null,
-  "sortedcontainers": null,
-  "hyperframe": null,
-  "jmespath": null
+  "mdurl": {
+   "library": "mdurl",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [],
+   "metrics": {
+    "total": {
+     "median": 14.938945592289112,
+     "interval": [
+      14.911269016487253,
+      15.09912114060081
+     ],
+     "runs": [
+      15.09912114060081,
+      14.938945592289112,
+      14.911269016487253
+     ],
+     "log2": 3.90100641955682,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.5410112524641865,
+     "interval": [
+      0.5409088430985161,
+      0.5421133463571085
+     ],
+     "runs": [
+      0.5421133463571085,
+      0.5409088430985161,
+      0.5410112524641865
+     ],
+     "log2": -0.8862694939860025,
+     "verdict": "slower"
+    },
+    "language": {
+     "median": 30.368308860920987,
+     "interval": [
+      30.263581495583445,
+      30.550601611425442
+     ],
+     "runs": [
+      30.550601611425442,
+      30.263581495583445,
+      30.368308860920987
+     ],
+     "log2": 4.924494665365248,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 3.9970775775404928,
+     "interval": [
+      3.9351457453399292,
+      4.079962610783182
+     ],
+     "runs": [
+      4.079962610783182,
+      3.9351457453399292,
+      3.9970775775404928
+     ],
+     "log2": 1.998945573670753,
+     "verdict": "faster"
+    },
+    "runtime": {
+     "median": 0.7129287233929228,
+     "interval": [
+      0.7066836929647042,
+      0.7144622094698587
+     ],
+     "runs": [
+      0.7144622094698587,
+      0.7066836929647042,
+      0.7129287233929228
+     ],
+     "log2": -0.4881702475979153,
+     "verdict": "slower"
+    },
+    "noise": {
+     "median": 0.9966479919474805,
+     "interval": [
+      0.9896077401494896,
+      1.001719282754604
+     ],
+     "runs": [
+      1.001719282754604,
+      0.9896077401494896,
+      0.9966479919474805
+     ],
+     "log2": -0.004844048582562557,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 19.601898441034436,
+     "M": 15.171635870884707,
+     "S": 12.068544414076436
+    },
+    "design": {
+     "L": 0.53629579116786,
+     "M": 0.5517924079451434,
+     "S": 0.536497605696064
+    },
+    "language": {
+     "L": 38.117042575378505,
+     "M": 31.83535761137526,
+     "S": 24.416583564998856
+    },
+    "stay": {
+     "L": 10.47299821399186,
+     "M": 5.9876435183373475,
+     "S": 2.0418343860866686
+    },
+    "runtime": {
+     "L": 0.35527467829620774,
+     "M": 0.9612353278007042,
+     "S": 2.814301976349128
+    },
+    "noise": {
+     "L": 0.9969259023802146,
+     "M": 0.9964535664375133,
+     "S": 1.00382560130878
+    }
+   },
+   "per_bench": {
+    "total": {
+     "encode-S": 33.225646202371486,
+     "encode-M": 53.24990582477852,
+     "encode-L": 65.53396170746579,
+     "decode-S": 20.53468694680911,
+     "decode-M": 28.957337995047016,
+     "decode-L": 28.0590403008185,
+     "parse_format-S": 5.872316704557529,
+     "parse_format-M": 6.955637873508016,
+     "parse_format-L": 9.787042779319341
+    },
+    "design": {
+     "encode-S": 1.032763276303721,
+     "encode-M": 1.1437550633584108,
+     "encode-L": 1.3050381586261321,
+     "decode-S": 0.8911995267254824,
+     "decode-M": 0.8775356230896597,
+     "decode-L": 0.8757424705898199,
+     "parse_format-S": 0.28370805461630677,
+     "parse_format-M": 0.2921393603678278,
+     "parse_format-L": 0.2715032677867192
+    },
+    "language": {
+     "encode-S": 31.845533240087825,
+     "encode-M": 46.69815818772494,
+     "encode-L": 50.35030964005324,
+     "decode-S": 23.36523867286663,
+     "decode-M": 32.92107838617601,
+     "decode-L": 32.08925337609762,
+     "parse_format-S": 20.65176487344003,
+     "parse_format-M": 23.80931437910417,
+     "parse_format-L": 35.97212806150893
+    },
+    "stay": {
+     "encode-S": 4.279773192725002,
+     "encode-M": 10.904282155600946,
+     "encode-L": 15.288697760220366,
+     "decode-S": 1.551557888751397,
+     "decode-M": 6.314320607799335,
+     "decode-L": 8.810460199255319,
+     "parse_format-S": 1.690519679652463,
+     "parse_format-M": 3.9791000913109236,
+     "parse_format-L": 9.265774471479457
+    },
+    "runtime": {
+     "encode-S": 3.556716430842687,
+     "encode-M": 3.0124468621803473,
+     "encode-L": 0.24873576697901256,
+     "decode-S": 1.8217314314301336,
+     "decode-M": 1.6177888982734312,
+     "decode-L": 1.3414986048839823,
+     "parse_format-S": 4.0240282268192615,
+     "parse_format-M": 0.4750427800869256,
+     "parse_format-L": 0.27071211729702765
+    },
+    "noise": {
+     "encode-S": 1.0052371914097333,
+     "encode-M": 1.0011495012384939,
+     "encode-L": 0.9926583879966907,
+     "decode-S": 0.9997943296563326,
+     "decode-M": 0.9993639685199771,
+     "decode-L": 0.9980799148122937,
+     "parse_format-S": 1.0005181524026623,
+     "parse_format-M": 0.9927778236794542,
+     "parse_format-L": 1.0000689631591175
+    }
+   },
+   "noise_band": [
+    0.9896077401494896,
+    1.0105013930559401
+   ],
+   "runtime_cold": {
+    "median": 0.6596205298992176,
+    "interval": [
+     0.6506862433992139,
+     0.6626916496595143
+    ],
+    "runs": [
+     0.6596205298992176,
+     0.6626916496595143,
+     0.6506862433992139
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 1.2610876007125846,
+    "interval": [
+     1.2596103855261394,
+     1.2632314935621878
+    ],
+    "runs": [
+     1.2596103855261394,
+     1.2610876007125846,
+     1.2632314935621878
+    ],
+    "meaningful": false
+   }
+  },
+  "h11": {
+   "library": "h11",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [
+    "pypy: in 4 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)"
+   ],
+   "metrics": {
+    "total": {
+     "median": 3.03308699828291,
+     "interval": [
+      3.0036349375413613,
+      3.038241140504908
+     ],
+     "runs": [
+      3.038241140504908,
+      3.0036349375413613,
+      3.03308699828291
+     ],
+     "log2": 1.6007868794956372,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.25109097725911095,
+     "interval": [
+      0.2507295723818632,
+      0.2520076532735306
+     ],
+     "runs": [
+      0.2520076532735306,
+      0.2507295723818632,
+      0.25109097725911095
+     ],
+     "log2": -1.993717907366805,
+     "verdict": "slower"
+    },
+    "language": {
+     "median": 9.210382553156023,
+     "interval": [
+      9.137208985725996,
+      9.223823995179055
+     ],
+     "runs": [
+      9.223823995179055,
+      9.137208985725996,
+      9.210382553156023
+     ],
+     "log2": 3.2032610798865537,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 2.069123335470464,
+     "interval": [
+      2.068448547193381,
+      2.0695170044702103
+     ],
+     "runs": [
+      2.068448547193381,
+      2.0695170044702103,
+      2.069123335470464
+     ],
+     "log2": 1.0490196433459873,
+     "verdict": "faster"
+    },
+    "runtime": {
+     "median": 1.6457916799367769,
+     "interval": [
+      1.634123197209687,
+      1.6485128007065057
+     ],
+     "runs": [
+      1.6485128007065057,
+      1.634123197209687,
+      1.6457916799367769
+     ],
+     "log2": 0.7187817347010557,
+     "verdict": "faster"
+    },
+    "noise": {
+     "median": 0.9994331707385312,
+     "interval": [
+      0.9969223695329418,
+      1.0009832159905738
+     ],
+     "runs": [
+      1.0009832159905738,
+      0.9994331707385312,
+      0.9969223695329418
+     ],
+     "log2": -0.0008179936178185782,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 3.2073814461511967,
+     "M": 3.1395426919814753,
+     "S": 2.76782593592249
+    },
+    "design": {
+     "L": 0.24280013621849295,
+     "M": 0.25054196357186437,
+     "S": 0.2612802603437387
+    },
+    "language": {
+     "L": 8.6826226934726,
+     "M": 9.166389294380563,
+     "S": 9.838438992807875
+    },
+    "stay": {
+     "L": 2.3701292056292274,
+     "M": 2.204756741480349,
+     "S": 1.7360191125998337
+    },
+    "runtime": {
+     "L": 1.365412608427313,
+     "M": 1.7962705371077343,
+     "S": 1.869491336177563
+    },
+    "noise": {
+     "L": 1.0003664082111208,
+     "M": 1.000557385594569,
+     "S": 1.0020275040399647
+    }
+   },
+   "per_bench": {
+    "total": {
+     "request_headers-S": 2.927528678738146,
+     "request_headers-M": 4.059613637642275,
+     "request_headers-L": 4.67798220617374,
+     "chunked_body-S": 2.691700214180685,
+     "chunked_body-M": 2.774150929025633,
+     "chunked_body-L": 2.774738254752057,
+     "pipelined-S": 2.6807591978632543,
+     "pipelined-M": 2.867227829664283,
+     "pipelined-L": 2.7766074423512803
+    },
+    "design": {
+     "request_headers-S": 0.21271614254430915,
+     "request_headers-M": 0.1657573361428331,
+     "request_headers-L": 0.15446989873134037,
+     "chunked_body-S": 0.3893216714254476,
+     "chunked_body-M": 0.5671522459396879,
+     "chunked_body-L": 0.6348945066675883,
+     "pipelined-S": 0.23218722730587962,
+     "pipelined-M": 0.23940337397108527,
+     "pipelined-L": 0.2326352698209572
+    },
+    "language": {
+     "request_headers-S": 13.769176831750626,
+     "request_headers-M": 24.795747929187936,
+     "request_headers-L": 30.32362725945001,
+     "chunked_body-S": 6.913000953553917,
+     "chunked_body-M": 4.929322480026804,
+     "chunked_body-L": 4.376111959618873,
+     "pipelined-S": 11.49196870607503,
+     "pipelined-M": 11.891779253741737,
+     "pipelined-L": 11.732460637960887
+    },
+    "stay": {
+     "request_headers-S": 1.9337559987967883,
+     "request_headers-M": 2.767526866259494,
+     "request_headers-L": 3.138087020015538,
+     "chunked_body-S": 1.5488193615244619,
+     "chunked_body-M": 2.162135023870157,
+     "chunked_body-L": 2.476718514513907,
+     "pipelined-S": 1.780440830588345,
+     "pipelined-M": 1.8627000541389844,
+     "pipelined-L": 1.8419340078049249
+    },
+    "runtime": {
+     "request_headers-S": 1.7266943585804275,
+     "request_headers-M": 1.2794139892539713,
+     "request_headers-L": 0.9198330298118148,
+     "chunked_body-S": 2.0489764121781375,
+     "chunked_body-M": 3.039658666146578,
+     "chunked_body-L": 2.198971852484104,
+     "pipelined-S": 1.8560172689559689,
+     "pipelined-M": 1.7871986204919885,
+     "pipelined-L": 1.5101987546864317
+    },
+    "noise": {
+     "request_headers-S": 0.9908965006704638,
+     "request_headers-M": 0.9919426864579435,
+     "request_headers-L": 1.0011265141561285,
+     "chunked_body-S": 1.0057844038466681,
+     "chunked_body-M": 1.0048443808345522,
+     "chunked_body-L": 0.9969514344776319,
+     "pipelined-S": 0.9962621602516891,
+     "pipelined-M": 1.006474945162332,
+     "pipelined-L": 0.9994582578907362
+    }
+   },
+   "noise_band": [
+    0.9969223695329418,
+    1.003087131517071
+   ],
+   "runtime_cold": {
+    "median": 0.9452873441491942,
+    "interval": [
+     0.9439616112743571,
+     0.9537752027025176
+    ],
+    "runs": [
+     0.9537752027025176,
+     0.9439616112743571,
+     0.9452873441491942
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 2.0010540571745636,
+    "interval": [
+     1.999309039306376,
+     2.0115551063838915
+    ],
+    "runs": [
+     1.999309039306376,
+     2.0115551063838915,
+     2.0010540571745636
+    ],
+    "meaningful": false
+   }
+  },
+  "docstring-parser": {
+   "library": "docstring-parser",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [
+    "pypy: in 3 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)"
+   ],
+   "metrics": {
+    "total": {
+     "median": 3.6280115180219714,
+     "interval": [
+      3.6195155663574656,
+      3.6365444442761876
+     ],
+     "runs": [
+      3.6365444442761876,
+      3.6280115180219714,
+      3.6195155663574656
+     ],
+     "log2": 1.8591790360667666,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.5922310822669236,
+     "interval": [
+      0.590848381963254,
+      0.5931861075842044
+     ],
+     "runs": [
+      0.5931861075842044,
+      0.5922310822669236,
+      0.590848381963254
+     ],
+     "log2": -0.7557678849264472,
+     "verdict": "slower"
+    },
+    "language": {
+     "median": 5.850542645076846,
+     "interval": [
+      5.847722382496017,
+      5.855306537555472
+     ],
+     "runs": [
+      5.855306537555472,
+      5.847722382496017,
+      5.850542645076846
+     ],
+     "log2": 2.5485704426540017,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 2.8101504676248026,
+     "interval": [
+      2.7914323652189683,
+      2.83358138484469
+     ],
+     "runs": [
+      2.8101504676248026,
+      2.83358138484469,
+      2.7914323652189683
+     ],
+     "log2": 1.490647380654152,
+     "verdict": "faster"
+    },
+    "runtime": {
+     "median": 1.5481528063684042,
+     "interval": [
+      1.527453734823737,
+      1.556375317610674
+     ],
+     "runs": [
+      1.527453734823737,
+      1.556375317610674,
+      1.5481528063684042
+     ],
+     "log2": 0.6305478759461072,
+     "verdict": "faster"
+    },
+    "noise": {
+     "median": 0.9964664042471755,
+     "interval": [
+      0.993098806071664,
+      1.0001450162179697
+     ],
+     "runs": [
+      0.993098806071664,
+      1.0001450162179697,
+      0.9964664042471755
+     ],
+     "log2": -0.0051069293042527815,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 3.4708532887227785,
+     "M": 3.703646170926283,
+     "S": 3.7193998806934703
+    },
+    "design": {
+     "L": 0.5541204179912298,
+     "M": 0.5490286036239808,
+     "S": 0.691381256945261
+    },
+    "language": {
+     "L": 5.95707949720281,
+     "M": 6.416101956083034,
+     "S": 5.292925543719782
+    },
+    "stay": {
+     "L": 3.0470568748641975,
+     "M": 3.1095368152399936,
+     "S": 2.399408705878777
+    },
+    "runtime": {
+     "L": 1.3599437453182062,
+     "M": 1.4878306304530375,
+     "S": 1.8842676184758558
+    },
+    "noise": {
+     "L": 0.9963063362011302,
+     "M": 0.996023310461773,
+     "S": 1.0013051917044284
+    }
+   },
+   "per_bench": {
+    "total": {
+     "google_parse-S": 3.9801054151870483,
+     "google_parse-M": 3.475478609192582,
+     "google_parse-L": 3.158207303628052,
+     "numpydoc_parse-S": 4.943848802129042,
+     "numpydoc_parse-M": 5.2083169650461025,
+     "numpydoc_parse-L": 4.901090790555134,
+     "rest_parse_compose-S": 2.845109455045546,
+     "rest_parse_compose-M": 3.0532497105275285,
+     "rest_parse_compose-L": 2.91867315545219
+    },
+    "design": {
+     "google_parse-S": 0.669751967590821,
+     "google_parse-M": 0.435480731417473,
+     "google_parse-L": 0.4363548045531357,
+     "numpydoc_parse-S": 0.67338452120757,
+     "numpydoc_parse-M": 0.5688555899658105,
+     "numpydoc_parse-L": 0.5690436897424465,
+     "rest_parse_compose-S": 0.7361139308273169,
+     "rest_parse_compose-M": 0.7106153037197085,
+     "rest_parse_compose-L": 0.7246635546741909
+    },
+    "language": {
+     "google_parse-S": 5.877957389159781,
+     "google_parse-M": 7.954212205333959,
+     "google_parse-L": 7.237704892151524,
+     "numpydoc_parse-S": 7.358566649532831,
+     "numpydoc_parse-M": 9.101327316964541,
+     "numpydoc_parse-L": 8.568851251964782,
+     "rest_parse_compose-S": 3.8615313633440955,
+     "rest_parse_compose-M": 4.328763150661984,
+     "rest_parse_compose-L": 4.013901404072814
+    },
+    "stay": {
+     "google_parse-S": 2.096189325215578,
+     "google_parse-M": 2.5658061168264483,
+     "google_parse-L": 2.5333148722905183,
+     "numpydoc_parse-S": 2.5866012374366147,
+     "numpydoc_parse-M": 3.797655612107144,
+     "numpydoc_parse-L": 3.771822860164422,
+     "rest_parse_compose-S": 2.5896870618620933,
+     "rest_parse_compose-M": 3.219254917591936,
+     "rest_parse_compose-L": 3.082467819793476
+    },
+    "runtime": {
+     "google_parse-S": 1.6665589427801142,
+     "google_parse-M": 1.1660093683881236,
+     "google_parse-L": 1.02624259290417,
+     "numpydoc_parse-S": 1.891651577997749,
+     "numpydoc_parse-M": 1.4768412098229657,
+     "numpydoc_parse-L": 1.44472742631629,
+     "rest_parse_compose-S": 2.119819371867632,
+     "rest_parse_compose-M": 2.0675475879364487,
+     "rest_parse_compose-L": 1.8540044148232213
+    },
+    "noise": {
+     "google_parse-S": 0.9905893706019617,
+     "google_parse-M": 0.9901607723693114,
+     "google_parse-L": 0.9951961007239352,
+     "numpydoc_parse-S": 1.007351781835777,
+     "numpydoc_parse-M": 0.9997798176999083,
+     "numpydoc_parse-L": 0.9912644137419828,
+     "rest_parse_compose-S": 1.000947516445448,
+     "rest_parse_compose-M": 0.9981828387037289,
+     "rest_parse_compose-L": 0.9994393162474479
+    }
+   },
+   "noise_band": [
+    0.993098806071664,
+    1.0069491513695747
+   ],
+   "runtime_cold": {
+    "median": 0.8317117752454788,
+    "interval": [
+     0.8072676734243355,
+     0.8523533369935663
+    ],
+    "runs": [
+     0.8072676734243355,
+     0.8317117752454788,
+     0.8523533369935663
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 1.3704300512811431,
+    "interval": [
+     1.3689403101081246,
+     1.3733026636761727
+    ],
+    "runs": [
+     1.3689403101081246,
+     1.3704300512811431,
+     1.3733026636761727
+    ],
+    "meaningful": false
+   }
+  },
+  "sortedcontainers": {
+   "library": "sortedcontainers",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [],
+   "metrics": {
+    "total": {
+     "median": 1.3111229708568652,
+     "interval": [
+      1.3092876985206117,
+      1.3114284104668754
+     ],
+     "runs": [
+      1.3114284104668754,
+      1.3111229708568652,
+      1.3092876985206117
+     ],
+     "log2": 0.3908030029703879,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.26460670613339493,
+     "interval": [
+      0.26439514808586945,
+      0.2655425153494881
+     ],
+     "runs": [
+      0.2655425153494881,
+      0.26460670613339493,
+      0.26439514808586945
+     ],
+     "log2": -1.918078469465814,
+     "verdict": "slower"
+    },
+    "language": {
+     "median": 4.476633428810491,
+     "interval": [
+      4.466626885743848,
+      4.479427997167893
+     ],
+     "runs": [
+      4.466626885743848,
+      4.476633428810491,
+      4.479427997167893
+     ],
+     "log2": 2.162414187330305,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 1.0395242161461054,
+     "interval": [
+      1.0340821379834177,
+      1.0396645397697015
+     ],
+     "runs": [
+      1.0395242161461054,
+      1.0396645397697015,
+      1.0340821379834177
+     ],
+     "log2": 0.05592336676478908,
+     "verdict": "not distinguishable"
+    },
+    "runtime": {
+     "median": 1.4564735076107012,
+     "interval": [
+      1.4496434419893296,
+      1.456583606002356
+     ],
+     "runs": [
+      1.456583606002356,
+      1.4564735076107012,
+      1.4496434419893296
+     ],
+     "log2": 0.5424794599497587,
+     "verdict": "faster"
+    },
+    "noise": {
+     "median": 1.0004678877235835,
+     "interval": [
+      0.9988782586109948,
+      1.0010116444375845
+     ],
+     "runs": [
+      1.0004678877235835,
+      1.0010116444375845,
+      0.9988782586109948
+     ],
+     "log2": 0.00067486143112619,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 1.3994541454559883,
+     "M": 1.3280957660394346,
+     "S": 1.2153828282497439
+    },
+    "design": {
+     "L": 0.2774180432054559,
+     "M": 0.24857636962395888,
+     "S": 0.2695137005315531
+    },
+    "language": {
+     "L": 4.70234298314934,
+     "M": 4.891745745303483,
+     "S": 3.951624088436138
+    },
+    "stay": {
+     "L": 1.0501981117144867,
+     "M": 1.0182634767105263,
+     "S": 1.0496210214275488
+    },
+    "runtime": {
+     "L": 1.351725588678749,
+     "M": 1.20435895935877,
+     "S": 2.028475222694028
+    },
+    "noise": {
+     "L": 0.9984858149643461,
+     "M": 1.0009446131417805,
+     "S": 0.9999602056558529
+    }
+   },
+   "per_bench": {
+    "total": {
+     "sortedlist_mixed-S": 1.3135908371856595,
+     "sortedlist_mixed-M": 1.6984576887835678,
+     "sortedlist_mixed-L": 1.909964818983086,
+     "sorteddict_mixed-S": 1.3345003133593913,
+     "sorteddict_mixed-M": 1.3515228605882363,
+     "sorteddict_mixed-L": 1.353791868270981,
+     "sortedset_algebra-S": 1.0454290282960104,
+     "sortedset_algebra-M": 1.079841150942143,
+     "sortedset_algebra-L": 1.1314004878292532
+    },
+    "design": {
+     "sortedlist_mixed-S": 0.18870454399918624,
+     "sortedlist_mixed-M": 0.2017856069937614,
+     "sortedlist_mixed-L": 0.2446964286216433,
+     "sorteddict_mixed-S": 0.2904652804873067,
+     "sorteddict_mixed-M": 0.23836425052582502,
+     "sorteddict_mixed-L": 0.24916837617712137,
+     "sortedset_algebra-S": 0.41652427794781766,
+     "sortedset_algebra-M": 0.34183718349138376,
+     "sortedset_algebra-L": 0.36947683724639674
+    },
+    "language": {
+     "sortedlist_mixed-S": 6.9759481891723665,
+     "sortedlist_mixed-M": 8.418206164304463,
+     "sortedlist_mixed-L": 7.79459597459539,
+     "sorteddict_mixed-S": 4.596307051711687,
+     "sorteddict_mixed-M": 5.6699897640137475,
+     "sorteddict_mixed-L": 5.454533059779086,
+     "sortedset_algebra-S": 2.507692335054297,
+     "sortedset_algebra-M": 3.158934144943191,
+     "sortedset_algebra-L": 3.0645709056915207
+    },
+    "stay": {
+     "sortedlist_mixed-S": 1.0325116220571389,
+     "sortedlist_mixed-M": 1.0143054898450186,
+     "sortedlist_mixed-L": 1.0945415146413486,
+     "sorteddict_mixed-S": 1.0331034238927426,
+     "sorteddict_mixed-M": 1.0221865579161231,
+     "sorteddict_mixed-L": 1.0397308545676807,
+     "sortedset_algebra-S": 1.0825441392093456,
+     "sortedset_algebra-M": 1.0135892298852767,
+     "sortedset_algebra-L": 1.024795444772869
+    },
+    "runtime": {
+     "sortedlist_mixed-S": 2.13635360600178,
+     "sortedlist_mixed-M": 1.852885750949528,
+     "sortedlist_mixed-L": 2.379620841399131,
+     "sorteddict_mixed-S": 2.9947557039955526,
+     "sorteddict_mixed-M": 2.001615811692701,
+     "sorteddict_mixed-L": 2.0285466145834787,
+     "sortedset_algebra-S": 1.4760001466710453,
+     "sortedset_algebra-M": 0.6877972161325457,
+     "sortedset_algebra-L": 0.7650395639207881
+    },
+    "noise": {
+     "sortedlist_mixed-S": 1.000928724453532,
+     "sortedlist_mixed-M": 1.0023663827373388,
+     "sortedlist_mixed-L": 1.00060930791581,
+     "sorteddict_mixed-S": 0.9998835016437496,
+     "sorteddict_mixed-M": 1.0014866052202034,
+     "sorteddict_mixed-L": 0.9938244097756803,
+     "sortedset_algebra-S": 0.998382758914249,
+     "sortedset_algebra-M": 1.0006715144579232,
+     "sortedset_algebra-L": 1.0010566998701043
+    }
+   },
+   "noise_band": [
+    0.9988782586109948,
+    1.0011230011058256
+   ],
+   "runtime_cold": {
+    "median": 1.1366080388771296,
+    "interval": [
+     1.120223753404178,
+     1.1403154431890687
+    ],
+    "runs": [
+     1.1403154431890687,
+     1.120223753404178,
+     1.1366080388771296
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 5.533258882082226,
+    "interval": [
+     5.520250972147464,
+     5.564336082561713
+    ],
+    "runs": [
+     5.520250972147464,
+     5.533258882082226,
+     5.564336082561713
+    ],
+    "meaningful": false
+   }
+  },
+  "hyperframe": {
+   "library": "hyperframe",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [
+    "pypy: in 9 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)"
+   ],
+   "metrics": {
+    "total": {
+     "median": 1.391372996332182,
+     "interval": [
+      1.3790845255248254,
+      1.3963441576962465
+     ],
+     "runs": [
+      1.3963441576962465,
+      1.3790845255248254,
+      1.391372996332182
+     ],
+     "log2": 0.4765092263670189,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.5173158095413478,
+     "interval": [
+      0.5166347631045181,
+      0.5193431774764181
+     ],
+     "runs": [
+      0.5166347631045181,
+      0.5173158095413478,
+      0.5193431774764181
+     ],
+     "log2": -0.9508828128790832,
+     "verdict": "slower"
+    },
+    "language": {
+     "median": 2.6696378677353936,
+     "interval": [
+      2.655323868596171,
+      2.6908944808351096
+     ],
+     "runs": [
+      2.6908944808351096,
+      2.655323868596171,
+      2.6696378677353936
+     ],
+     "log2": 1.4166440558247326,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 1.4849582163926083,
+     "interval": [
+      1.4617358271016985,
+      1.4930011908037109
+     ],
+     "runs": [
+      1.4849582163926083,
+      1.4617358271016985,
+      1.4930011908037109
+     ],
+     "log2": 0.5704223371868108,
+     "verdict": "faster"
+    },
+    "runtime": {
+     "median": 5.372099126518486,
+     "interval": [
+      5.263328909423295,
+      5.478444470536618
+     ],
+     "runs": [
+      5.372099126518486,
+      5.263328909423295,
+      5.478444470536618
+     ],
+     "log2": 2.4254859257663273,
+     "verdict": "faster"
+    },
+    "noise": {
+     "median": 0.9976686801556389,
+     "interval": [
+      0.9939564351812739,
+      0.9998229718945691
+     ],
+     "runs": [
+      0.9998229718945691,
+      0.9939564351812739,
+      0.9976686801556389
+     ],
+     "log2": -0.0033673102436883656,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 1.390347603590168,
+     "M": 1.3903520981285984,
+     "S": 1.379802766556376
+    },
+    "design": {
+     "L": 0.520419159118628,
+     "M": 0.5173642718173866,
+     "S": 0.5164294499521337
+    },
+    "language": {
+     "L": 2.664608427365354,
+     "M": 2.68428306307881,
+     "S": 2.6671160555822033
+    },
+    "stay": {
+     "L": 1.48892916124824,
+     "M": 1.4884114154544037,
+     "S": 1.4775775851331883
+    },
+    "runtime": {
+     "L": 5.507486952228666,
+     "M": 5.086566548611155,
+     "S": 5.509527913014685
+    },
+    "noise": {
+     "L": 0.9996643545828225,
+     "M": 0.9997389272379168,
+     "S": 0.9936274658946836
+    }
+   },
+   "per_bench": {
+    "total": {
+     "parse_stream-S": 1.2654869760924148,
+     "parse_stream-M": 1.2607132406258201,
+     "parse_stream-L": 1.2521241081390344,
+     "serialize_mixed-S": 1.4430489269235853,
+     "serialize_mixed-M": 1.4702700703253873,
+     "serialize_mixed-L": 1.448334793212299,
+     "roundtrip_data-S": 1.4533463651108012,
+     "roundtrip_data-M": 1.4635735002739774,
+     "roundtrip_data-L": 1.490942833397968
+    },
+    "design": {
+     "parse_stream-S": 0.4560223078426391,
+     "parse_stream-M": 0.46044868157626584,
+     "parse_stream-L": 0.47011866269579705,
+     "serialize_mixed-S": 0.5826647450429833,
+     "serialize_mixed-M": 0.5903647002751093,
+     "serialize_mixed-L": 0.5830047639069305,
+     "roundtrip_data-S": 0.5194314337090888,
+     "roundtrip_data-M": 0.5173414421306115,
+     "roundtrip_data-L": 0.5180376161782381
+    },
+    "language": {
+     "parse_stream-S": 2.746802534276892,
+     "parse_stream-M": 2.742949651500801,
+     "parse_stream-L": 2.660776326068072,
+     "serialize_mixed-S": 2.484011304741375,
+     "serialize_mixed-M": 2.4746580642639726,
+     "serialize_mixed-L": 2.4804214741423043,
+     "roundtrip_data-S": 2.777840464308923,
+     "roundtrip_data-M": 2.8353195514551337,
+     "roundtrip_data-L": 2.8926456785775763
+    },
+    "stay": {
+     "parse_stream-S": 1.3237581717604385,
+     "parse_stream-M": 1.3197348773806112,
+     "parse_stream-L": 1.3177604938895968,
+     "serialize_mixed-S": 1.572037314417881,
+     "serialize_mixed-M": 1.5751916645819872,
+     "serialize_mixed-L": 1.566666177546205,
+     "roundtrip_data-S": 1.5563183212895177,
+     "roundtrip_data-M": 1.593338605246496,
+     "roundtrip_data-L": 1.598946047562981
+    },
+    "runtime": {
+     "parse_stream-S": 8.034753405266876,
+     "parse_stream-M": 6.290983788259045,
+     "parse_stream-L": 8.87832876856477,
+     "serialize_mixed-S": 4.804880143241281,
+     "serialize_mixed-M": 4.4995490468740496,
+     "serialize_mixed-L": 4.03982284198683,
+     "roundtrip_data-S": 4.768179341695405,
+     "roundtrip_data-M": 4.912665455502922,
+     "roundtrip_data-L": 5.400734514183649
+    },
+    "noise": {
+     "parse_stream-S": 0.9913839349140847,
+     "parse_stream-M": 1.0005830265612077,
+     "parse_stream-L": 0.991943240194941,
+     "serialize_mixed-S": 1.0012137552166414,
+     "serialize_mixed-M": 0.9966881545786171,
+     "serialize_mixed-L": 0.9968478425877078,
+     "roundtrip_data-S": 0.9992695748430735,
+     "roundtrip_data-M": 1.004842262702975,
+     "roundtrip_data-L": 1.0018251364282773
+    }
+   },
+   "noise_band": [
+    0.9939564351812739,
+    1.0060803115758528
+   ],
+   "runtime_cold": {
+    "median": 1.1461183433064694,
+    "interval": [
+     1.1347271997133357,
+     1.1763026827740235
+    ],
+    "runs": [
+     1.1461183433064694,
+     1.1763026827740235,
+     1.1347271997133357
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 2.972962489363426,
+    "interval": [
+     2.9649585332354005,
+     3.0382893429678375
+    ],
+    "runs": [
+     2.9649585332354005,
+     3.0382893429678375,
+     2.972962489363426
+    ],
+    "meaningful": false
+   }
+  },
+  "jmespath": {
+   "library": "jmespath",
+   "environment": "laptop-fallback",
+   "fallback": true,
+   "runs": 3,
+   "runs_with_problems": 0,
+   "notes": [
+    "pypy search_people-L: output differs from the original under the timing harness",
+    "pypy search_people-M: output differs from the original under the timing harness",
+    "pypy search_people-S: output differs from the original under the timing harness",
+    "pypy: in 4 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)",
+    "pypy: in 6 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)"
+   ],
+   "metrics": {
+    "total": {
+     "median": 6.454016502919471,
+     "interval": [
+      6.395948996265258,
+      6.492025758809437
+     ],
+     "runs": [
+      6.454016502919471,
+      6.492025758809437,
+      6.395948996265258
+     ],
+     "log2": 2.690197266800628,
+     "verdict": "faster"
+    },
+    "design": {
+     "median": 0.9144250343450888,
+     "interval": [
+      0.9111607611672585,
+      0.917664653257792
+     ],
+     "runs": [
+      0.9144250343450888,
+      0.917664653257792,
+      0.9111607611672585
+     ],
+     "log2": -0.12906319392561214,
+     "verdict": "not distinguishable"
+    },
+    "language": {
+     "median": 7.2846652920495725,
+     "interval": [
+      7.245258597495784,
+      7.297670199424744
+     ],
+     "runs": [
+      7.2846652920495725,
+      7.297670199424744,
+      7.245258597495784
+     ],
+     "log2": 2.864862686415592,
+     "verdict": "faster"
+    },
+    "stay": {
+     "median": 2.567113698459545,
+     "interval": [
+      2.561913124481629,
+      2.587955505654966
+     ],
+     "runs": [
+      2.567113698459545,
+      2.587955505654966,
+      2.561913124481629
+     ],
+     "log2": 1.3601471948502863,
+     "verdict": "faster"
+    },
+    "runtime": {
+     "median": 2.3743289279178184,
+     "interval": [
+      2.372519073229454,
+      2.4110035987753387
+     ],
+     "runs": [
+      2.3743289279178184,
+      2.4110035987753387,
+      2.372519073229454
+     ],
+     "log2": 1.2475198127405263,
+     "verdict": "faster"
+    },
+    "noise": {
+     "median": 0.9979262366786065,
+     "interval": [
+      0.9894583212377535,
+      1.0019874256937267
+     ],
+     "runs": [
+      0.9979262366786065,
+      1.0019874256937267,
+      0.9894583212377535
+     ],
+     "log2": -0.0029949145060940104,
+     "verdict": "noise"
+    }
+   },
+   "per_size": {
+    "total": {
+     "L": 5.953438170225651,
+     "M": 6.996102414965409,
+     "S": 6.496884495243784
+    },
+    "design": {
+     "L": 0.95113766536744,
+     "M": 0.9239814062732005,
+     "S": 0.8715179182387586
+    },
+    "language": {
+     "L": 6.589082729345095,
+     "M": 7.829288168380122,
+     "S": 7.5516922217970786
+    },
+    "stay": {
+     "L": 2.8803200065734558,
+     "M": 2.8933941484881056,
+     "S": 2.1056081737801122
+    },
+    "runtime": {
+     "L": 2.5174118694268794,
+     "M": 2.2596310945906093,
+     "S": 2.4205446841836715
+    },
+    "noise": {
+     "L": 0.9987323739224688,
+     "M": 0.9962274815428561,
+     "S": 0.9972859745212024
+    }
+   },
+   "per_bench": {
+    "total": {
+     "search_people-S": 7.518552494510586,
+     "search_people-M": 11.037855625775553,
+     "search_people-L": 11.081007111762657,
+     "compile_many-S": 4.633646488510328,
+     "compile_many-M": 4.382256334908082,
+     "compile_many-L": 3.3329984069779073,
+     "reuse_compiled-S": 8.865058844140853,
+     "reuse_compiled-M": 9.089262128476461,
+     "reuse_compiled-L": 8.685790331183844
+    },
+    "design": {
+     "search_people-S": 0.8272646339247562,
+     "search_people-M": 0.9776681203992065,
+     "search_people-L": 0.9929170270592586,
+     "compile_many-S": 0.7718066556214525,
+     "compile_many-M": 0.7689620709607109,
+     "compile_many-L": 0.7868878781128112,
+     "reuse_compiled-S": 1.0703645603355356,
+     "reuse_compiled-M": 1.0828108392569267,
+     "reuse_compiled-L": 1.130755258842159
+    },
+    "language": {
+     "search_people-S": 9.083071242205058,
+     "search_people-M": 11.289982147795223,
+     "search_people-L": 11.093902338011588,
+     "compile_many-S": 6.020060655187213,
+     "compile_many-M": 5.683408918425191,
+     "compile_many-L": 4.236898521870305,
+     "reuse_compiled-S": 8.282279863004668,
+     "reuse_compiled-M": 8.394136629361709,
+     "reuse_compiled-L": 7.704705961952283
+    },
+    "stay": {
+     "search_people-S": 1.7046562248496837,
+     "search_people-M": 4.894780343866934,
+     "search_people-L": 5.64369536390796,
+     "compile_many-S": 1.5487091190772337,
+     "compile_many-M": 1.5493186300409394,
+     "compile_many-L": 1.4554952898726699,
+     "reuse_compiled-S": 5.247321606889076,
+     "reuse_compiled-M": 5.366993364299246,
+     "reuse_compiled-L": 5.601319182087478
+    },
+    "runtime": {
+     "search_people-S": 2.6074225993082027,
+     "search_people-M": 2.5701406303693504,
+     "search_people-L": 2.973781951410994,
+     "compile_many-S": 2.0299624019744527,
+     "compile_many-M": 1.8190707679041807,
+     "compile_many-L": 2.0172678851473353,
+     "reuse_compiled-S": 2.703171010461963,
+     "reuse_compiled-M": 2.622129272828922,
+     "reuse_compiled-L": 2.728614179428354
+    },
+    "noise": {
+     "search_people-S": 0.9887198505639874,
+     "search_people-M": 0.9977176662951359,
+     "search_people-L": 0.9957386564004703,
+     "compile_many-S": 0.996512944391553,
+     "compile_many-M": 0.9958986053631362,
+     "compile_many-L": 0.996680716766008,
+     "reuse_compiled-S": 0.9944815516586518,
+     "reuse_compiled-M": 1.0005656605932862,
+     "reuse_compiled-L": 0.9996430208306896
+    }
+   },
+   "noise_band": [
+    0.9894583212377535,
+    1.0106539896991917
+   ],
+   "runtime_cold": {
+    "median": 1.0785920059055016,
+    "interval": [
+     1.0602645125293815,
+     1.0903444858032583
+    ],
+    "runs": [
+     1.0785920059055016,
+     1.0903444858032583,
+     1.0602645125293815
+    ]
+   },
+   "identity_error": 2.220446049250313e-16,
+   "language_share": {
+    "median": 1.0649266214676845,
+    "interval": [
+     1.0625372160725457,
+     1.0671901769995078
+    ],
+    "runs": [
+     1.0649266214676845,
+     1.0625372160725457,
+     1.0671901769995078
+    ],
+    "meaningful": false
+   }
+  }
  },
  "hybrid": {
   "mdurl": {
@@ -33,8 +1426,8 @@
   },
   "hyperframe": {
    "original_statements": 440,
-   "rust_python_statements": 205,
-   "share": 0.4659090909090909
+   "rust_python_statements": 211,
+   "share": 0.47954545454545455
   },
   "jmespath": {
    "original_statements": 977,
@@ -128,24 +1521,24 @@
    "failed_wider_oracle": false
   },
   "hyperframe/rust": {
-   "attempts": 1,
-   "minutes": 34,
-   "accepted": false,
-   "verdict_id": "3c7695f65f49",
+   "attempts": 2,
+   "minutes": 48,
+   "accepted": true,
+   "verdict_id": "3fe673805df7",
    "failed_wider_oracle": true
   },
   "hyperframe/py-opt": {
-   "attempts": 1,
-   "minutes": 22,
-   "accepted": false,
-   "verdict_id": "a4c40403d698",
+   "attempts": 2,
+   "minutes": 28,
+   "accepted": true,
+   "verdict_id": "b89663ada102",
    "failed_wider_oracle": true
   },
   "hyperframe/py-twin": {
-   "attempts": 1,
-   "minutes": 14,
-   "accepted": false,
-   "verdict_id": "504e6fabeee5",
+   "attempts": 2,
+   "minutes": 22,
+   "accepted": true,
+   "verdict_id": "a75b215a6cee",
    "failed_wider_oracle": true
   },
   "jmespath/rust": {

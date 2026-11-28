@@ -1,0 +1,261 @@
+{
+ "library": "jmespath",
+ "seed": "8581988910460710210",
+ "fast": true,
+ "environment": "laptop-fallback",
+ "source": {
+  "study_commit": "dff2e1924e85661e017a6db3a947b45091409a8a",
+  "arms": {
+   "original": {
+    "tree": "c0acd68aa373deb3cc70b4b4cd5ef2dd0a05494a"
+   },
+   "py-opt": {
+    "tree": "e2993a0336d59c6101e02ec4607a8047080f017e"
+   },
+   "rust": {
+    "tree": "3ce127ffa96ca72061ae2e4e4e05c225cd9ded89"
+   },
+   "py-twin": {
+    "tree": "3fd0d0146ad0d57abce16f9d368eef4bca22995f"
+   }
+  }
+ },
+ "host": {
+  "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=22806627)\t100%; charged; 0:00 remaining present: true",
+  "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+ },
+ "referee_commit": "afe06261933687e502e201372a9344cdc1b26c85",
+ "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "versions": {
+  "original": "3.13.5 (main, Jun 12 2025, 12:22:43) [Clang 20.1.4 ] | pyperf 2.11.0",
+  "original-aa": "3.13.5 (main, Jun 12 2025, 12:22:43) [Clang 20.1.4 ] | pyperf 2.11.0",
+  "pypy": "3.11.13 (413c9b7f57f5, Jul 03 2025, 18:04:06) [PyPy 7.3.20 with GCC Apple LLVM 16.0.0 (clang-1600.0.26.6)] | pyperf 2.11.0",
+  "py-opt": "3.13.5 (main, Jun 12 2025, 12:22:43) [Clang 20.1.4 ] | pyperf 2.11.0",
+  "rust": "3.13.5 (main, Jun 12 2025, 12:22:43) [Clang 20.1.4 ] | pyperf 2.11.0",
+  "py-twin": "3.13.5 (main, Jun 12 2025, 12:22:43) [Clang 20.1.4 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "search_people-S",
+  "search_people-M",
+  "search_people-L",
+  "compile_many-S",
+  "compile_many-M",
+  "compile_many-L",
+  "reuse_compiled-S",
+  "reuse_compiled-M",
+  "reuse_compiled-L"
+ ],
+ "medians": {
+  "original": {
+   "search_people-S": 0.00025881762690005417,
+   "search_people-M": 0.0029271559224071098,
+   "search_people-L": 0.08959213551133871,
+   "compile_many-S": 0.00012045648242064999,
+   "compile_many-M": 0.003702503907334176,
+   "compile_many-L": 0.1370904584764503,
+   "reuse_compiled-S": 0.00015482401511235366,
+   "reuse_compiled-M": 0.004724964184788405,
+   "reuse_compiled-L": 0.16388825001195073
+  },
+  "original-aa": {
+   "search_people-S": 0.00026692191602251114,
+   "search_people-M": 0.0029643378911714535,
+   "search_people-L": 0.08997555225505494,
+   "compile_many-S": 0.00012087799069604444,
+   "compile_many-M": 0.0037376822820078814,
+   "compile_many-L": 0.1374334580032155,
+   "reuse_compiled-S": 0.00015848360158088326,
+   "reuse_compiled-M": 0.004722292969745467,
+   "reuse_compiled-L": 0.16536602092674002
+  },
+  "pypy": {
+   "search_people-S": 0.00010506536864340887,
+   "search_people-M": 0.0011389088549549342,
+   "search_people-L": 0.030127338512102142,
+   "compile_many-S": 5.9862833523993686e-05,
+   "compile_many-M": 0.0020560865941661177,
+   "compile_many-L": 0.06675589570659213,
+   "reuse_compiled-S": 5.74669192019428e-05,
+   "reuse_compiled-M": 0.00181081087430357,
+   "reuse_compiled-L": 0.06038957298733294
+  },
+  "py-opt": {
+   "search_people-S": 0.00015163804152962257,
+   "search_people-M": 0.0006006404628351447,
+   "search_people-L": 0.015874729186180048,
+   "compile_many-S": 7.77786357275545e-05,
+   "compile_many-M": 0.002409953453025082,
+   "compile_many-L": 0.09447779177571647,
+   "reuse_compiled-S": 2.9908879625395457e-05,
+   "reuse_compiled-M": 0.0008803745158729726,
+   "reuse_compiled-L": 0.029411739626084454
+  },
+  "rust": {
+   "search_people-S": 3.442386378083029e-05,
+   "search_people-M": 0.00027053255178088875,
+   "search_people-L": 0.008085197907348629,
+   "compile_many-S": 2.642665100438535e-05,
+   "compile_many-M": 0.0008522521138729644,
+   "compile_many-L": 0.04146989587752614,
+   "reuse_compiled-S": 1.7619206730046244e-05,
+   "reuse_compiled-M": 0.0005218054220677004,
+   "reuse_compiled-L": 0.018873770808568224
+  },
+  "py-twin": {
+   "search_people-S": 0.0003141403818744948,
+   "search_people-M": 0.0030079000625846675,
+   "search_people-L": 0.08969639596762136,
+   "compile_many-S": 0.00015607080030122233,
+   "compile_many-M": 0.004843697264732327,
+   "compile_many-L": 0.1742185415350832,
+   "reuse_compiled-S": 0.00014654254204060635,
+   "reuse_compiled-M": 0.004377654937343323,
+   "reuse_compiled-L": 0.14541685447329655
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "search_people-S": 0.00026676839999854564,
+   "search_people-M": 0.003067797225473138,
+   "search_people-L": 0.10116740624653175,
+   "compile_many-S": 0.00012647030036896467,
+   "compile_many-M": 0.003722227433657584,
+   "compile_many-L": 0.13773884376860224,
+   "reuse_compiled-S": 0.00016104619996622205,
+   "reuse_compiled-M": 0.004843049316938656,
+   "reuse_compiled-L": 0.1607206875050906
+  },
+  "original-aa": {
+   "search_people-S": 0.00026608104994520546,
+   "search_people-M": 0.0030654749997969096,
+   "search_people-L": 0.10127178125549108,
+   "compile_many-S": 0.00012381901643238963,
+   "compile_many-M": 0.003669771882899416,
+   "compile_many-L": 0.13813779150950722,
+   "reuse_compiled-S": 0.00016512039960362018,
+   "reuse_compiled-M": 0.004890009034230995,
+   "reuse_compiled-L": 0.1648429997439962
+  },
+  "pypy": {
+   "search_people-S": 0.0002823279496282339,
+   "search_people-M": 0.0030287121577809253,
+   "search_people-L": 0.06665420846547931,
+   "compile_many-S": 0.0001965646168217063,
+   "compile_many-M": 0.004470782983116805,
+   "compile_many-L": 0.157073229260277,
+   "reuse_compiled-S": 0.0001149344999808818,
+   "reuse_compiled-M": 0.002812990266829729,
+   "reuse_compiled-L": 0.09543556251446716
+  },
+  "py-opt": {
+   "search_people-S": 0.00015708778323605656,
+   "search_people-M": 0.000626645825104788,
+   "search_people-L": 0.01840293750865385,
+   "compile_many-S": 8.046893323771656e-05,
+   "compile_many-M": 0.002464060767670162,
+   "compile_many-L": 0.09362668750691228,
+   "reuse_compiled-S": 3.257290003821254e-05,
+   "reuse_compiled-M": 0.0008831225665441403,
+   "reuse_compiled-L": 0.03271043748827651
+  },
+  "rust": {
+   "search_people-S": 3.852649996988475e-05,
+   "search_people-M": 0.00026913958330017823,
+   "search_people-L": 0.009022562735481188,
+   "compile_many-S": 2.905461643822491e-05,
+   "compile_many-M": 0.0009050822923503195,
+   "compile_many-L": 0.04227346874540672,
+   "reuse_compiled-S": 1.839298317208886e-05,
+   "reuse_compiled-M": 0.0005851145746419206,
+   "reuse_compiled-L": 0.022873270994750783
+  },
+  "py-twin": {
+   "search_people-S": 0.0003188196000177413,
+   "search_people-M": 0.0031094986081977066,
+   "search_people-L": 0.10315736453048885,
+   "compile_many-S": 0.00016254076678305865,
+   "compile_many-M": 0.004875927091537354,
+   "compile_many-L": 0.17418775000260212,
+   "reuse_compiled-S": 0.00014686538320966066,
+   "reuse_compiled-M": 0.004434336458022396,
+   "reuse_compiled-L": 0.14870751052512787
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "search_people-S": 0.0012969158124178648,
+   "compile_many-S": 0.0012912920210510492,
+   "reuse_compiled-S": 0.00024408299941569567
+  },
+  "original-aa": {
+   "search_people-S": 0.0008763329824432731,
+   "compile_many-S": 0.0002471670741215348,
+   "reuse_compiled-S": 0.00048291694838553667
+  },
+  "pypy": {
+   "search_people-S": 0.0009512919932603836,
+   "compile_many-S": 0.0015281669329851866,
+   "reuse_compiled-S": 0.0014321671333163977
+  },
+  "py-opt": {
+   "search_people-S": 0.0005318759940564632,
+   "compile_many-S": 0.0002530839992687106,
+   "reuse_compiled-S": 0.0009088331134989858
+  },
+  "rust": {
+   "search_people-S": 0.00022312486544251442,
+   "compile_many-S": 0.00018145900685340166,
+   "reuse_compiled-S": 0.0005816249176859856
+  },
+  "py-twin": {
+   "search_people-S": 0.0006255828775465488,
+   "compile_many-S": 0.0005906671285629272,
+   "reuse_compiled-S": 0.00035149906761944294
+  }
+ },
+ "import_seconds": {
+  "original": 0.0253,
+  "original-aa": 0.025,
+  "pypy": 0.037,
+  "py-opt": 0.0252,
+  "rust": 0.0255,
+  "py-twin": 0.0252
+ },
+ "problems": [
+  "pypy search_people-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy search_people-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy search_people-L: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy compile_many-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy compile_many-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy compile_many-L: the timed loop is much faster than a wall-clock run on fresh inputs"
+ ],
+ "notes": [
+  "pypy search_people-S: output differs from the original under the timing harness",
+  "pypy search_people-M: output differs from the original under the timing harness",
+  "pypy search_people-L: output differs from the original under the timing harness"
+ ],
+ "files": {
+  "original-aa.facts.jsonl": "1e67b4aa874fd1736e0d1d6923f74f6644c45fe8dc06bf0eb3667043a7c98365",
+  "original-aa.json": "0be5ea38d96d06a2ce914e780824da294225a1902f805d5a976c3b9817f4e819",
+  "original.facts.jsonl": "1e67b4aa874fd1736e0d1d6923f74f6644c45fe8dc06bf0eb3667043a7c98365",
+  "original.json": "bf783aa84179cb61b186b2d389b8062451ac8312945f22bcf2eb8926f90d5871",
+  "py-opt.facts.jsonl": "1e67b4aa874fd1736e0d1d6923f74f6644c45fe8dc06bf0eb3667043a7c98365",
+  "py-opt.json": "fe4461f25f3db02ea1bd35cff70bf21b44f3ce351e1a43ca2d25206e20604ffd",
+  "py-twin.facts.jsonl": "1e67b4aa874fd1736e0d1d6923f74f6644c45fe8dc06bf0eb3667043a7c98365",
+  "py-twin.json": "4508a3192c3d51f21e380bb5ffc629665e1cfe9c1d73fca179e8346d9dbd186f",
+  "pypy.facts.jsonl": "2b68b54cd774b97f30acf3dd6d5f18992658a56d1ea7c7065f2d2dc79d27659b",
+  "pypy.json": "166b461748aecf140fff3f970ca2d04a5a015363426bc4b2202644bdb2af4a65",
+  "rust.facts.jsonl": "1e67b4aa874fd1736e0d1d6923f74f6644c45fe8dc06bf0eb3667043a7c98365",
+  "rust.json": "3d6e27344531f078ab483e19c44eb38eff3d5b16be1c29282b43d6f942cafa65"
+ }
+}
