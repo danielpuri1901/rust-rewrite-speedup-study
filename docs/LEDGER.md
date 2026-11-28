@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] infra | benchmark block in progress; raw files appear under bench/manifests/ as it runs
+- What: the block writes pyperf results and facts files into `bench/manifests/<library>/laptop-<n>/raw/` while it runs, and the manifest of a run at its end. One commit already holds partial raw files of the first `mdurl` run; the commit after the block replaces them with the complete set.
+- Why: the working tree changes for about two hours without any agent editing it. A folder without `manifest.json` is a run that has not finished, not a result.
+- Next: no commit of `bench/` until the block prints `BENCH BLOCK DONE`; then analysis and write-up.
+
 ## [2026-11-28] feat | all 18 arms pass referee-v7; benchmark block started
 - What: `hyperframe-py-twin` attempt 2 passed `referee-v7` (verdict `a75b215a6cee`, 8 minutes). Every arm of the pilot and of the five main libraries now passes the current referee: 18 arms, of which 6 needed a second attempt after the oracles were widened. The benchmark block started at 19:33 UTC with no implementer running: three runs per library through `scripts/bench-library.sh`, in the order `mdurl`, `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`, `jmespath`.
 - Why: the second attempts finished 75 minutes before the hard stop, so no arm had to be benchmarked in a form that fails the wider oracle. The benchmarked trees are the ones on `main` at commit `a413cac`; each manifest records the tree hash of every arm.
