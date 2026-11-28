@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "h11",
+ "arm": "py-opt",
+ "commit": "e00293161feae884d475edb093f1b8c0d19dbc97",
+ "referee": {
+  "tag": "referee-v3",
+  "commit": "5b4ac892b3d91b4fb4e40fd198029bc0dc40a439"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "4413486475145956225",
+   "4573874185267291936",
+   "894265542277089616"
+  ],
+  "timing": "5492134364323525484"
+ },
+ "cases_per_seed": 2000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 78,
+  "fuzz_cases": 12000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "request_headers-S": 2.2306426998852658e-05,
+   "request_headers-M": 6.202880859973448e-05,
+   "request_headers-L": 0.0007056974259285198,
+   "chunked_body-S": 2.466777536369591e-05,
+   "chunked_body-M": 8.076059964423621e-05,
+   "chunked_body-L": 0.0009072379616554826,
+   "pipelined-S": 2.193786620807714e-05,
+   "pipelined-M": 8.223272703844486e-05,
+   "pipelined-L": 0.0012995712813790306
+  },
+  "original_seconds": {
+   "request_headers-S": 4.336034132279565e-05,
+   "request_headers-M": 0.00017296907526542782,
+   "request_headers-L": 0.002208188156146207,
+   "chunked_body-S": 3.7053680443932535e-05,
+   "chunked_body-M": 0.000172835245166425,
+   "chunked_body-L": 0.002225679030743777,
+   "pipelined-S": 3.876681518022451e-05,
+   "pipelined-M": 0.0001512392979066135,
+   "pipelined-L": 0.002361907529120799
+  },
+  "candidate_wall": {
+   "request_headers-S": 2.3932037502527238e-05,
+   "request_headers-M": 6.854004164536794e-05,
+   "request_headers-L": 0.000717236670316197,
+   "chunked_body-S": 2.5893666583579032e-05,
+   "chunked_body-M": 8.683323635098836e-05,
+   "chunked_body-L": 0.0009356541652232409,
+   "pipelined-S": 2.296780418837443e-05,
+   "pipelined-M": 8.706987497862428e-05,
+   "pipelined-L": 0.0013047233351971953
+  },
+  "original_wall": {
+   "request_headers-S": 4.55974709126167e-05,
+   "request_headers-M": 0.00017622283333912491,
+   "request_headers-L": 0.002259218125254847,
+   "chunked_body-S": 3.939754171296954e-05,
+   "chunked_body-M": 0.00017985691700596362,
+   "chunked_body-L": 0.002297454585204832,
+   "pipelined-S": 4.2448862502351404e-05,
+   "pipelined-M": 0.00016122511099092663,
+   "pipelined-L": 0.002377532289829105
+  },
+  "first_call": {
+   "candidate": {
+    "request_headers-S": 0.001493082963861525,
+    "chunked_body-S": 0.0011957910610362887,
+    "pipelined-S": 0.00015241699293255806
+   },
+   "original": {
+    "request_headers-S": 0.0003808749606832862,
+    "chunked_body-S": 0.0005597079871222377,
+    "pipelined-S": 0.00026283401530236006
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0451,
+   "original": 0.0446
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "fe32d5199050"
+}
