@@ -1,0 +1,21 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "mdurl"
+version = "0.1.2"
+description = "Markdown URL utilities"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Rust",
+    "Typing :: Typed",
+]
+
+[tool.maturin]
+python-source = "python"
+module-name = "mdurl._core"
+features = ["pyo3/extension-module"]

@@ -1,0 +1,19 @@
+[package]
+name = "mdurl"
+version = "0.1.2"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = "=0.23.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
