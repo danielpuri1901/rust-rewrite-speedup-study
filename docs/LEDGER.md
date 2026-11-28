@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] fix | M3 red-team sweep found divergences in accepted arms; oracles are being widened
+- What: the sweep of `h11`, `docstring-parser`, `sortedcontainers` and `hyperframe` wrote 13 finding scripts under `runs/redteam/`. On declared types: `docstring-parser` `rust` has 6 (3 shared with its twin, 1 more shared in part), `sortedcontainers` `rust` has 1, `hyperframe` has 4 in `rust` and `py-twin` and 1 in `py-opt`. `h11` has none on declared types. Two helpers are adding these case classes to the three oracles; the tag will be `referee-v6`.
+- Why: 15 of 15 first-attempt passes looked too good, and they were: the generators did not produce lone surrogates, regex metacharacters in custom section titles, slice steps near the integer limit, pickling of frames or unusual memoryviews. The sweep also confirmed that every rust arm is a real port (no `unsafe`, single-threaded, algorithms in Rust) and gave rough shares of profile time that stay in Python: about 15% for `h11`, 10% for `docstring-parser`, 25 to 30% for `sortedcontainers`, 10% for `hyperframe`.
+- Next: commit the widened oracles, tag and lock `referee-v6`, judge the nine arms again, start second attempts for the arms that fail. Hard stop for fixes at 20:45 UTC, then the benchmark block.
+
 ## [2026-11-28] feat | analysis script reworked for a design factor below 1
 - What: `scripts/analyze.py` now reports, per library, the five factors with the range over runs, a verdict per factor against the library's A/A noise band (faster, slower, not distinguishable), the decomposition in log2 units with an identity check, the pre-registered language share with a flag where it is not meaningful, factors per size and per benchmark, and the statement lines that each rust arm keeps in Python.
 - Why: the twins of the main libraries run slower than the originals in development numbers, so the design factor is below 1 and the language share exceeds 1. A share above 100% misleads, and the M3 research gate advised to lead with log2 terms that add up. On the pilot's smoke manifest the script gives total 15.0, design 0.54, language 30.1, and marks the share as not meaningful.

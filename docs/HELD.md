@@ -5,6 +5,11 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-28] Red-team sweep of four main libraries: one finding on an undeclared type
+- What: the sweep found divergences on declared types in `docstring-parser`, `sortedcontainers` and `hyperframe`; those are handled inside the run (decision of 2026-11-28 on widening three oracles). One more finding stays here: `h11` `py-opt` leaves the connection in state `ERROR` after `send(Data(data="abc"))` with a `str`, where the original stays in `SEND_BODY`. `Data.data` is declared as bytes-like, so this is outside the parity scope.
+- Draft: `runs/redteam/h11/README.md` and its script.
+- Why held: same scope question as for `mdurl` below.
+
 ## [2026-11-28] Two divergences in the accepted `hyperframe` arms that the referee does not see
 - What: the implementer of `hyperframe-py-twin` reported that the accepted `rust` arm, and the twin that mirrors it, differ from the original in two ways that the referee's generators do not reach. First, a frame header passed as a `memoryview` with the signed-byte format `b` raises `TypeError`, where the original parses it. Second, the frame and flag classes have an extra base class (`FrameBase`, `FlagsBase`) in their class hierarchy.
 - Draft: add to `oracle/hyperframe/fuzz.py` a case that passes headers as `memoryview(...).cast("b")` and a case that records `type(frame).__mro__` names; rerun the verdicts of the three `hyperframe` arms. If the `rust` arm then fails, it needs another attempt and so does its twin.
