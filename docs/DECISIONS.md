@@ -3,6 +3,17 @@
 Append-only, newest first. One entry per choice that a future session must not reopen by accident.
 Entry format: `## [YYYY-MM-DD] title` then Decision, Why, Rejected.
 
+## [2026-11-28] Orchestrator call: the referee sandboxes arm code and applies a source policy
+- Decision: every process that runs an arm sits in a macOS `sandbox-exec` profile. Pure arms are installed by copying their package folder, so no build script of an arm runs. Arm source must pass a static policy: imports limited to what the original imports plus a list of plain standard-library modules, and no access to the interpreter, the caller, the environment or a clock. The Python layer of a rust arm has no loops and no `re`. Timing is cross-checked by a wall clock outside the arm's process, on fresh inputs. A rust arm is single-threaded.
+- Why: the red team's cheats showed that tests, fuzz and in-process timing cannot be trusted when the code under test runs in the measuring process with full file access. 13 of 27 cheats passed before these controls and none after.
+- Rejected: an audit hook alone (a cheat disabled it), Docker isolation (no local image builds), and trusting numbers that the arm's own process writes.
+- For Daniel's review: the policy narrows what `py-opt` may do (for example no `sys`, no `os`, unless the original uses them). This could cost `py-opt` an optimization that an expert would use. The write-up must say so.
+
+## [2026-11-28] Orchestrator call: stop on the disk kill rule even though the cause was fixed in minutes
+- Decision: when free disk reached 0 GB the orchestrator cleaned its own temp files, fixed the leak, wrote state and stopped the run, instead of carrying on.
+- Why: rule 8 says to stop when free disk drops below 5 GB, and it is in the list of rules that never bend. A restart checks the kill rules again and may continue.
+- Rejected: reading the rule as a state check that passes again once space is back.
+
 ## [2026-11-28] Orchestrator call: benchmark jobs read a snapshot branch in the referee repository
 - Decision: for each library the orchestrator pushes a branch `bench/<library>` to the referee repository. It holds a copy of the accepted arms with the study commit of each. The benchmark workflow runs on that branch by `workflow_dispatch`.
 - Why: both repositories are private, and a job in one cannot check out the other without a token or a deploy key, which an earlier decision rejected. The design names this as the upgrade path.

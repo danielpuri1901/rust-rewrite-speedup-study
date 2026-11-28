@@ -85,6 +85,9 @@ Never continue silently.
 
 - A `rust` arm is single-threaded: no `std::thread`, `rayon` or `tokio`. Parallel speed is not the language (M1 research gate).
 - No arm keeps a cache of results keyed on the input across calls. The referee rejects a repeated call that is much faster than a fresh one.
+- A pure arm keeps the original's layout: only the package folder changes. The referee copies that folder and runs no build script of an arm.
+- Arm source follows the referee's source policy (imports, names and attributes that the original does not use are rejected). On `ERROR policy`, change the code.
+- Temp files: every command that an agent starts deletes what it writes under `$TMPDIR`. Run `df -g ~` before and after any run of mutants, cheats or benchmarks. A helper never runs a private copy of the referee. (2026-11-28: leaked fuzz result files of about 90 MB each filled the disk and fired the kill rule.)
 - In shell heredocs written by an agent, a `\uXXXX` escape may arrive already decoded. Build unusual characters with `chr()`.
 
 <!-- repo-memory:start -->
