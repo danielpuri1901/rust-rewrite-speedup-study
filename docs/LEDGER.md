@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | pilot: mdurl rust and py-opt arms accepted on the first attempt
+- What: the referee passed `mdurl-rust` (verdict `25981d44908e`, 35 minutes) and `mdurl-py-opt` (verdict `f4ada327b903`, 37 minutes). Both were squashed to `main` with trailers and tagged `accepted/mdurl-rust` and `accepted/mdurl-py-opt`. Attempt rows are in `runs/attempts.jsonl`. The `sortedcontainers` oracle was verified and committed to the referee (49 of 50 mutants).
+- Why: both arms ran blind to each other under equal 60 minute boxes. The implementers' own numbers suggest a large stay factor for `py-opt` (up to 16 times at the largest size), which runs against prediction 2; only the benchmark runs decide that. The rust arm has 130 soft divergences, which are exception messages that differ while the class matches; the design counts those as soft.
+- Next: `mdurl-py-twin` (running), three laptop benchmark runs, the M2 research gate and the retro.
+
 ## [2026-11-28] feat | h11 oracle verified
 - What: `oracle/h11/` in the referee repository passed the identity run with timing and a mutant run: 46 of 50 caught (fuzz alone 45). The report is `runs/strength/h11-mutants.json`. The referee commit is `6e5434f`, after the `referee-v1` tag.
 - Why: the helper that wrote the oracle was stopped by the disk incident before it verified its work, so the orchestrator ran the checks. One survivor suggested that nothing tested whether events are frozen, so the fuzz now tries to set and delete event attributes. The four survivors are equivalent: an overload stub, a search start offset that an earlier check makes harmless, `init=False` on a class that defines its own `__init__`, and an implicit `return None`.
