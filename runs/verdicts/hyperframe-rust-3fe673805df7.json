@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "hyperframe",
+ "arm": "rust",
+ "commit": "bc2d12f357d723d1a6704cb6318fc3c8b66117a0",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "3525420609596858794",
+   "2080860583246711092",
+   "2934864461640971997"
+  ],
+  "timing": "1318418362841725075"
+ },
+ "cases_per_seed": 2000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 109,
+  "fuzz_cases": 12000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "parse_stream-S": 5.153275782987521e-06,
+   "parse_stream-M": 0.00015898990920959477,
+   "parse_stream-L": 0.005108529938297579,
+   "serialize_mixed-S": 4.040382382441976e-06,
+   "serialize_mixed-M": 0.00013306994617323653,
+   "serialize_mixed-L": 0.0042609010633896105,
+   "roundtrip_data-S": 8.869867912153495e-06,
+   "roundtrip_data-M": 0.00028215299403200333,
+   "roundtrip_data-L": 0.009150375066383276
+  },
+  "original_seconds": {
+   "parse_stream-S": 6.803359923424068e-06,
+   "parse_stream-M": 0.00020131860333094664,
+   "parse_stream-L": 0.006600968757993542,
+   "serialize_mixed-S": 5.869804382996335e-06,
+   "serialize_mixed-M": 0.0001995773106955312,
+   "serialize_mixed-L": 0.006295173188846093,
+   "roundtrip_data-S": 1.2830663209228987e-05,
+   "roundtrip_data-M": 0.0004246613007126143,
+   "roundtrip_data-L": 0.013888078115996905
+  },
+  "candidate_wall": {
+   "parse_stream-S": 5.1949416675294435e-06,
+   "parse_stream-M": 0.00016755569448125446,
+   "parse_stream-L": 0.005464565889401869,
+   "serialize_mixed-S": 4.558530579217606e-06,
+   "serialize_mixed-M": 0.0001408472221939721,
+   "serialize_mixed-L": 0.004460565908811986,
+   "roundtrip_data-S": 9.826388887854086e-06,
+   "roundtrip_data-M": 0.00030336150446803206,
+   "roundtrip_data-L": 0.009662675764411688
+  },
+  "original_wall": {
+   "parse_stream-S": 6.930942600592971e-06,
+   "parse_stream-M": 0.00021345004665717068,
+   "parse_stream-L": 0.006862705308859321,
+   "serialize_mixed-S": 6.259693510623442e-06,
+   "serialize_mixed-M": 0.0002023947455583968,
+   "serialize_mixed-L": 0.00635322121987966,
+   "roundtrip_data-S": 1.3871773153853914e-05,
+   "roundtrip_data-M": 0.0004392928699962795,
+   "roundtrip_data-L": 0.014226026509211145
+  },
+  "first_call": {
+   "candidate": {
+    "parse_stream-S": 0.00013479194603860378,
+    "serialize_mixed-S": 0.0003023750614374876,
+    "roundtrip_data-S": 0.0004112080205231905
+   },
+   "original": {
+    "parse_stream-S": -0.00031670904718339443,
+    "serialize_mixed-S": -0.00023349898401647806,
+    "roundtrip_data-S": -0.0001555420458316803
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0232,
+   "original": 0.0226
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "3fe673805df7"
+}
