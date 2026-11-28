@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | docstring-parser: both blind arms accepted and merged; twin started
+- What: the referee passed `docstring-parser-py-opt` (verdict `cbcc9498c683`, 37 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `docstring-parser-py-twin` started at 16:36 UTC. The referee has a tag `referee-v5` with one change to the benchmark command only.
+- Why: the `py-opt` implementer found that the original's output depends on the Python version, because `inspect.cleandoc` changed in 3.13. The `pypy` arm runs the original on PyPy 3.11, so its outputs can differ from CPython 3.13 for a reason that has nothing to do with a wrong arm. In `referee-v5` the benchmark records such a digest difference of the `pypy` arm as a note. Verdict code is the same as in `referee-v4`, so `oracle.lock` stays on `referee-v4` and benchmark runs use the `referee-v5` clone.
+- Next: verdict for the twin; start `sortedcontainers-py-opt` when a slot is free.
+
 ## [2026-11-28] feat | docstring-parser rust arm passed; held off main until its sibling is final
 - What: the referee passed `docstring-parser-rust` on commit `460593e` (verdict `b131827afa15`, 39 minutes, 254 tests, 18,000 fuzz cases, 0 hard and 0 soft). The attempt row and the verdict file are committed. The arm itself stays on its branch `worktree-agent-a346b8b77fc6b8ac9`. `sortedcontainers-rust` started at 16:26 UTC.
 - Why: the merge order rule keeps an accepted blind arm off `main` while its sibling still works, so that a retry of `docstring-parser-py-opt` could never start in a tree with the rust arm. The free slot went to the next library's rust arm, which is the long pole: its port has to drive live Python lists from Rust because the tests and the fuzz read the internal layout.

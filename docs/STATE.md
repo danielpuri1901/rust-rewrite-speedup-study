@@ -13,24 +13,25 @@ Stopped once at 13:50 UTC by the disk kill rule; restarted at 14:03 UTC with 19 
 Timing runs on this laptop (fallback): the GitHub Actions account has no credits (Daniel, 2026-11-28).
 Daniel is not in the loop. Do not wait for him.
 
-## Accepted by the referee (6 arms; main libraries complete: 1 of 5)
+## Accepted by the referee (8 arms; main libraries complete: 1 of 5)
 - `mdurl` (pilot, judged under `referee-v1`): `rust` `25981d44908e`, `py-opt` `f4ada327b903`, `py-twin` `33422be04367`. All first attempt.
 - `h11` (main 1, complete): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python) and `py-opt` `fe32d5199050` under `referee-v3`, `py-twin` `5423f14e5ae8` under `referee-v4`. All first attempt.
+- `docstring-parser` (main 2): `rust` `b131827afa15` (hybrid, 357 statement lines in Python), `py-opt` `cbcc9498c683`, both first attempt under `referee-v4`.
 All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `runs/verdicts/`; rows in `runs/attempts.jsonl`.
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `docstring-parser-rust`: PASSED, verdict `b131827afa15`, commit `460593e` on branch `worktree-agent-a346b8b77fc6b8ac9` (hybrid, 357 statement lines in Python). Not merged yet: merge it together with `docstring-parser-py-opt` when that arm is accepted or blocked (`git merge --squash <commit>`, trailers, tag `accepted/docstring-parser-rust`; the attempt row is already written).
-- `impl-docstring-parser-py-opt-1` started 15:56 UTC, 60 minute box, attempt 1.
+- `impl-docstring-parser-py-twin-1` started 16:36 UTC, 30 minute box, attempt 1.
 - `impl-sortedcontainers-rust-1` started 16:26 UTC, 60 minute box, attempt 1, hybrid limit 695 statement lines. `sortedcontainers-py-opt` has not started; start it when a slot is free and keep both off `main` until both are final.
-- Next in the queue: `docstring-parser-py-twin` after both blind arms are merged, then `sortedcontainers`, `hyperframe`, `jmespath`.
+- Next in the queue: `sortedcontainers-py-opt` (when the twin's slot is free), then `sortedcontainers-py-twin`, `hyperframe`, `jmespath`.
+- Benchmarks run from the `referee-v5` clone (`git clone --branch referee-v5` into `~/.cache/rust-rewrite-study/referee/referee-v5`): it records a different output of the `pypy` arm as a note. Verdicts stay on `referee-v4`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
 
 ## Next
 1. When an arm reports: `scripts/referee.sh <library> <arm> <commit>`. Pass: keep `py-opt` and `rust` on their branches until both are final, then squash both, tag, attempt rows, push. Fail: attempt row, fresh implementer with the minimized divergence; plateau rule after two attempts without progress.
 2. Keep two implementer slots busy in the pre-registered order.
-3. Benchmarks need a quiet laptop: one block when no implementer runs, at the latest from 21:30 UTC. For each library with accepted arms: stage `original` and the accepted arms from `main` with `SOURCE.json` (see the ledger entry on the pilot), then three runs of `python3 ~/.cache/rust-rewrite-study/referee/referee-v4/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback`, 60 seconds apart. Then `python3 scripts/analyze.py`.
+3. Benchmarks need a quiet laptop: one block when no implementer runs, at the latest from 21:30 UTC. For each library with accepted arms: stage `original` and the accepted arms from `main` with `SOURCE.json` (see the ledger entry on the pilot), then three runs of `python3 ~/.cache/rust-rewrite-study/referee/referee-v5/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback`, 60 seconds apart. Then `python3 scripts/analyze.py`.
 4. M3 research gate, then M4: results tables, `docs/writeup/`, `docs/HELD.md`.
 
 ## Open questions
