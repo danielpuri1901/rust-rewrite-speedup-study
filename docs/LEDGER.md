@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] fix | docstring-parser rust arm fixed on attempt 2; hyperframe rust attempt 2 started
+- What: `docstring-parser-rust` attempt 2 passed `referee-v7` (verdict `9cd11bca70b1`, 19 minutes, 0 hard on 18,000 cases) and replaced the arm on `main`. Its Python layer grew from 357 to about 416 statement lines (limit 466). `hyperframe-rust` attempt 2 started at 19:04 UTC (40 minute box).
+- Why: the fix shows what exact parity costs a port. Lone surrogates are mapped to a private-use block at the boundary. Where a parser has custom titles that are not plain words, or its sections dict was edited, Python runs the original's compiled pattern and Rust only builds the result objects. The common case stays in Rust.
+- Next: `docstring-parser-py-twin` attempt 2 (it must mirror the fixed rust arm) and `hyperframe-py-opt` attempt 2 as soon as a slot is free; `hyperframe-py-twin` attempt 2 after the rust fix. Hard stop 20:45 UTC.
+
 ## [2026-11-28] fix | docstring-parser judged again: py-opt passes, rust and py-twin fail
 - What: under `referee-v7` the first accepted commits of `docstring-parser` give: `py-opt` pass (verdict `1f7917353c2f`), `rust` fail with 1,301 hard divergences in 18,000 cases (verdict `7477d1c88ac1`), `py-twin` fail with 566 (verdict `e4d307b19205`). Attempt rows are written with `rejudged_under`.
 - Why: `py-opt` kept the original's regular expressions and string handling, so lone surrogates, case folding, regex titles and stale section patterns behave as in the original. The rust arm replaced them with hand-written matching and the `regex` crate, and the twin copied that design, so both lost those edge behaviors. This is the clearest case so far of a redesign that is faster and subtly different.
