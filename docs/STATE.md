@@ -14,18 +14,21 @@ Timing runs on this laptop (fallback): the GitHub Actions account has no credits
 Daniel is not in the loop. Do not wait for him.
 
 ## Accepted by the referee
-No arm yet. Milestone M1 is done: `referee-v1` at `97231c2` is locked in `oracle.lock`; identity passes; 28 of 28 cheats rejected; mutants 47 of 50 (`docs/strength/mdurl.md`).
+- `mdurl-rust`: pass `25981d44908e`, attempt 1, 35 minutes, tag `accepted/mdurl-rust` (188 tests, 18,000 fuzz cases, 0 hard, 130 soft).
+- `mdurl-py-opt`: pass `f4ada327b903`, attempt 1, 37 minutes, tag `accepted/mdurl-py-opt` (0 hard, 0 soft).
+Verdict files are in `runs/verdicts/`. Referee: `referee-v1` at `97231c2`, locked in `oracle.lock`.
 
 ## In progress (milestone M2, pilot `mdurl`)
-- Implementers started 14:12 UTC, 60 minute boxes, attempt 1: `impl-mdurl-py-opt-1` and `impl-mdurl-rust-1`, each in its own worktree. Their briefs are `prompts/worker.md` filled with `prompts/filled/mdurl-*.md`.
-- Helper `oracle-sortedcontainers` writes `oracle/sortedcontainers/` in the referee repository (uncommitted until checked).
-- `oracle/docstring-parser/` is verified and in `referee-v1`. `oracle/h11/` is verified at referee commit `6e5434f` (identity with timing passes, mutants 46 of 50, survivors equivalent); it needs the tag `referee-v2` before `h11` arms start.
+- `impl-mdurl-py-twin-1` started 14:52 UTC, 30 minute box, attempt 1. Its brief is `prompts/worker.md` with the py-twin rules (follow `cases/mdurl/rust/src/lib.rs` function by function, write `NOTES.md`).
+- `research-m2` writes the two M2 research reports. `redteam-mdurl-sweep` hunts divergences in the accepted arms and writes findings to `runs/redteam/mdurl/`.
+- Helper `oracle-hyperframe` writes `oracle/hyperframe/` in the referee repository (uncommitted until checked).
+- Referee repository `main` is at `4e96ba0`, past the tag: verified oracles for `h11` (46 of 50 mutants) and `sortedcontainers` (49 of 50). `docstring-parser` is in the tag (47 of 50). `jmespath` has no oracle yet.
 
 ## Next
-1. When an implementer reports: `scripts/referee.sh mdurl <arm> <commit>`. Pass: squash to `main` with trailers, tag `accepted/mdurl-<arm>`, attempt row, push. Fail: attempt row, fresh implementer with the minimized divergence.
-2. After `mdurl-rust` is accepted: `mdurl-py-twin` (30 minute box, brief points at the accepted rust code).
-3. Benchmark on the laptop: copy the accepted arms and `original` to a scratch folder with `SOURCE.json`, run `python3 referee/__main__.py bench --library mdurl --arms-dir DIR --out bench/manifests/mdurl/laptop-N --environment laptop-fallback` three times from the tag clone, with no implementer running. Then `python3 scripts/analyze.py`.
-4. Check the `sortedcontainers` oracle when its helper reports, commit it, tag `referee-v2`, write `docs/strength/h11.md`, and update `oracle.lock` only when no `mdurl` verdict is pending. Then M2 research gate and retro, then `h11` arms.
+1. When `py-twin` reports: `scripts/referee.sh mdurl py-twin <commit>`, then accept or retry as for the other arms.
+2. Benchmark on the laptop with no implementer running: copy `original`, `py-opt`, `rust`, `py-twin` from `main` to a scratch folder with `SOURCE.json`, then three runs of `python3 ~/.cache/rust-rewrite-study/referee/referee-v1/referee/__main__.py bench --library mdurl --arms-dir DIR --out bench/manifests/mdurl/laptop-N --fast --environment laptop-fallback`. Then `python3 scripts/analyze.py`.
+3. Close M2: read the research reports and the red-team findings, write the retro in `docs/LEDGER.md`, add rule lines to `AGENTS.md`. If the loop changed, rerun the pilot arms.
+4. M3: commit the `hyperframe` oracle, tag `referee-v2`, update `oracle.lock`, write `docs/strength/<library>.md` for `h11`, `docstring-parser`, `sortedcontainers`. Start `h11-py-opt` and `h11-rust`. Keep two implementer slots busy; run all main-library benchmarks when no implementer runs.
 
 ## Open questions
 None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.
