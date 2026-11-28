@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | hyperframe: both blind arms accepted and merged; twin started
+- What: the referee passed `hyperframe-py-opt` (verdict `408de22a044f`, 22 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `hyperframe-py-twin` started at 17:55 UTC. `jmespath-rust` has run since 17:41 UTC.
+- Why: on this library the implementers' numbers for `rust` (1.4 to 1.6 times) and `py-opt` (1.3 to 1.65 times) are about the same. The `py-opt` implementer reported that the referee's source policy blocked two optimizations (`__init_subclass__` and `object.__new__`); the decision entry on the policy already names this cost, and the write-up must repeat it.
+- Next: verdict for the twin; `jmespath-py-opt` when the twin's slot is free; then the benchmark block.
+
 ## [2026-11-28] feat | hyperframe rust arm passed and held; jmespath rust started
 - What: the referee passed `hyperframe-rust` on commit `4d2977d` (verdict `25adaaf8a3c3`, 34 minutes, 109 tests, 12,000 fuzz cases, 0 hard and 0 soft). It stays on branch `worktree-agent-a878cbaaff7d9f980` until `hyperframe-py-opt` is final. `jmespath-rust` started at 17:41 UTC with a hybrid limit of 488 statement lines.
 - Why: merge order rule. The implementer measured only 1.4 to 1.6 times and named the cause: per-frame cost is mostly CPython object work (attribute sets, creating the flags object, calling the type), which a port that must return the same Python objects cannot avoid.
