@@ -15,6 +15,8 @@ Pure Python, standard library only, same public surface as hyperframe 6.1.0.
 - Each concrete class has its own textual copy of `Frame.serialize`.
   The code is the same; a separate code object per class keeps the attribute caches of the interpreter monomorphic (about 7% on serialize).
 - `SettingsFrame.parse_body` uses `struct.iter_unpack` for the whole 6-byte entries and keeps the original error on a trailing partial entry.
+  It does this only for `bytes`, `bytearray` and a `memoryview` with `strides == (1,)`.
+  Every other buffer (strided, reversed, wider items, an empty or one-item view with another stride) runs the original per-entry loop, because `iter_unpack` needs a stride-1 buffer and counts bytes, not items.
 - `DataFrame.serialize_body` returns `self.data` itself when there is no padding and the data is `bytes`.
 
 ## Known differences

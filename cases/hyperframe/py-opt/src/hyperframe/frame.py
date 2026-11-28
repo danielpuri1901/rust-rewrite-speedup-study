@@ -49,7 +49,6 @@ _unpack_LB = _STRUCT_LB.unpack
 _pack_LL = _STRUCT_LL.pack
 _unpack_LL = _STRUCT_LL.unpack
 _pack_HL = _STRUCT_HL.pack
-_struct_error = struct.error
 
 
 def _bad_flag(flag: Any, valid: Any) -> ValueError:
@@ -173,7 +172,7 @@ class Frame:
         """
         try:
             l0, l1, typ_e, flag_byte, stream_id = _unpack_header(header)
-        except _struct_error as err:
+        except struct.error as err:
             msg = "Invalid frame header"
             raise InvalidFrameError(msg) from err
 
@@ -430,7 +429,7 @@ class DataFrame(Padding, Frame):
         if "PADDED" in fl:
             try:
                 self.pad_length = _unpack_B(data[:1])[0]
-            except _struct_error as err:
+            except struct.error as err:
                 msg = "Invalid Padding data"
                 raise InvalidFrameError(msg) from err
             start = 1
@@ -541,7 +540,7 @@ class PriorityFrame(Priority, Frame):
 
         try:
             depends_on, self.stream_weight = _unpack_LB(data[:5])
-        except _struct_error as err:
+        except struct.error as err:
             msg = "Invalid Priority data"
             raise InvalidFrameError(msg) from err
         self.exclusive = bool(depends_on >> 31)
@@ -629,7 +628,7 @@ class RstStreamFrame(Frame):
 
         try:
             self.error_code = _unpack_L(data)[0]
-        except _struct_error as err:  # pragma: no cover
+        except struct.error as err:  # pragma: no cover
             msg = "Invalid RST_STREAM body"
             raise InvalidFrameError(msg) from err
 
@@ -744,6 +743,25 @@ class SettingsFrame(Frame):
             msg = f"SETTINGS ack frame must not have payload: got {len(data)} bytes"
             raise InvalidDataError(msg)
 
+        t = type(data)
+        if not (t is bytes or t is bytearray or (t is memoryview and data.strides == (1,))):
+            # Any other buffer (strided, reversed, wider items, or a short
+            # view with a stride other than 1) takes the original per-entry
+            # loop, which gives the original's results and errors.
+            body_len = 0
+            for i in range(0, len(data), 6):
+                try:
+                    name, value = _STRUCT_HL.unpack(data[i:i+6])
+                except struct.error as err:
+                    msg = "Invalid SETTINGS body"
+                    raise InvalidFrameError(msg) from err
+
+                self.settings[name] = value
+                body_len += 6
+
+            self.body_len = body_len
+            return
+
         n = len(data)
         full = n - n % 6
         settings = self.settings
@@ -752,7 +770,7 @@ class SettingsFrame(Frame):
         if full != n:
             try:
                 _STRUCT_HL.unpack(data[full:full + 6])
-            except _struct_error as err:
+            except struct.error as err:
                 msg = "Invalid SETTINGS body"
                 raise InvalidFrameError(msg) from err
 
@@ -852,7 +870,7 @@ class PushPromiseFrame(Padding, Frame):
         if "PADDED" in fl:
             try:
                 self.pad_length = _unpack_B(data[:1])[0]
-            except _struct_error as err:
+            except struct.error as err:
                 msg = "Invalid Padding data"
                 raise InvalidFrameError(msg) from err
             start = 1
@@ -861,7 +879,7 @@ class PushPromiseFrame(Padding, Frame):
 
         try:
             promised = self.promised_stream_id = _unpack_L(data[start:start + 4])[0]
-        except _struct_error as err:
+        except struct.error as err:
             msg = "Invalid PUSH_PROMISE body"
             raise InvalidFrameError(msg) from err
 
@@ -1059,7 +1077,7 @@ class GoAwayFrame(Frame):
             self.last_stream_id, self.error_code = _unpack_LL(
                 data[:8],
             )
-        except _struct_error as err:
+        except struct.error as err:
             msg = "Invalid GOAWAY body."
             raise InvalidFrameError(msg) from err
 
@@ -1151,7 +1169,7 @@ class WindowUpdateFrame(Frame):
 
         try:
             increment = self.window_increment = _unpack_L(data)[0]
-        except _struct_error as err:
+        except struct.error as err:
             msg = "Invalid WINDOW_UPDATE body"
             raise InvalidFrameError(msg) from err
 
@@ -1272,7 +1290,7 @@ class HeadersFrame(Padding, Priority, Frame):
         if "PADDED" in fl:
             try:
                 self.pad_length = _unpack_B(data[:1])[0]
-            except _struct_error as err:
+            except struct.error as err:
                 msg = "Invalid Padding data"
                 raise InvalidFrameError(msg) from err
             data = data[1:]
@@ -1280,7 +1298,7 @@ class HeadersFrame(Padding, Priority, Frame):
         if "PRIORITY" in fl:
             try:
                 depends_on, self.stream_weight = _unpack_LB(data[:5])
-            except _struct_error as err:
+            except struct.error as err:
                 msg = "Invalid Priority data"
                 raise InvalidFrameError(msg) from err
             self.exclusive = bool(depends_on >> 31)
