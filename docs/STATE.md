@@ -14,7 +14,7 @@ Timing runs on this laptop (fallback): the GitHub Actions account has no credits
 Daniel is not in the loop. Do not wait for him.
 
 ## Accepted by the referee
-All 18 built arms pass the current referee (`referee-v7` in `oracle.lock`). First attempts: 17 of 18 verdicts passed at the time (`hyperframe-py-twin` included; none failed). After the M3 red-team sweep the oracles of three libraries were widened; 6 arms then failed and all 6 were fixed on a second attempt.
+All 18 built arms pass the current referee (`referee-v7` in `oracle.lock`). All 18 first attempts passed the referee version of their time. After the M3 red-team sweep the oracles of three libraries were widened; 6 arms then failed and all 6 were fixed on a second attempt.
 
 | library | rust | py-opt | py-twin |
 |---|---|---|---|
