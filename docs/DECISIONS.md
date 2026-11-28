@@ -3,6 +3,32 @@
 Append-only, newest first. One entry per choice that a future session must not reopen by accident.
 Entry format: `## [YYYY-MM-DD] title` then Decision, Why, Rejected.
 
+## [2026-11-28] Orchestrator call: benchmark jobs read a snapshot branch in the referee repository
+- Decision: for each library the orchestrator pushes a branch `bench/<library>` to the referee repository. It holds a copy of the accepted arms with the study commit of each. The benchmark workflow runs on that branch by `workflow_dispatch`.
+- Why: both repositories are private, and a job in one cannot check out the other without a token or a deploy key, which an earlier decision rejected. The design names this as the upgrade path.
+- Rejected: a personal access token as a repository secret, and making either repository public.
+
+## [2026-11-28] Orchestrator call: verdicts run from a fresh clone of the tag
+- Decision: `scripts/referee.sh` clones the referee from GitHub at the tag in `oracle.lock` into a temporary folder, checks that `HEAD` equals the locked commit, and runs the verdict from there. The sibling folder `../rust-rewrite-referee` is the development clone. Each new library adds a tag `referee-vN`. Oracle files of a library that already has implementers never change without an `oracle:` commit.
+- Why: the referee for the next library is written while implementers of the current library work. A fresh clone of the tag is clean, sits on the tag and matches the remote by construction.
+- Rejected: one clone for both development and verdicts, which is dirty whenever the next library is in work.
+
+## [2026-11-28] Orchestrator call: shorter time boxes for the first run
+- Decision: `py-opt` and `rust` get 60 minutes per attempt and `py-twin` gets 30 minutes, with at most 3 attempts each. Both blind arms keep the same budget.
+- Why: the design says "at most" 90 and 45 minutes. With a 12 hour cap, one pilot and five main libraries, 90 minute boxes leave room for two libraries at best. The pilot shows whether 60 minutes is enough; if not, the box goes back to 90 and that change is written here.
+- Rejected: 90 minute boxes with fewer libraries.
+
+## [2026-11-28] Orchestrator call: how the selection rule was read
+- Decision: the ten readings in `docs/selection.md`, section "How the rule was read". The main points: walk depth is ranks 1 to 200; lines are physical lines of non-test Python in the whole sdist; the pilot is removed before the main libraries are taken; main libraries are the first of each class in rank order, then seconds in rank order. Result: pilot `mdurl`; main libraries `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`, `jmespath`, in that order.
+- Why: the rule in the design leaves these points open, and they had to be fixed before the table could be built. They were fixed before any arm ran.
+- Rejected: subsetting a large library to fit the line limit, and a deeper walk with rule 3 judged by a script.
+- For Daniel's review: `cachetools` (rank 127) was rejected under rule 3 because two of its caches read the clock by default and its decorators wrap user callables. With it accepted, it would be the data structures library and `sortedcontainers` would be the second of its class and still a main library in place of `jmespath`. `python-multipart` (rank 76) was rejected under rule 3 for its callback interface. `hpack` misses the line limit by 129 lines.
+
+## [2026-11-28] Orchestrator call: the orchestrator vendors each `original` arm
+- Decision: the orchestrator copies the upstream source and tests at the pinned commit into `cases/<library>/original/`, unchanged, with a `PINNED` file. The referee checks the git tree hash of that folder.
+- Why: the rule "the orchestrator never edits code under `cases/`" is about arms that agents build. Nobody builds `original`.
+- Rejected: a git submodule, which a worktree does not check out by default.
+
 ## [2026-11-28] Program order: this study first, Colibri spike beside it, Rust std proofs queued
 - Decision: this repository runs now. The Colibri expert-cache test runs as a spike in its own repository. The Rust standard library proofs start after this study's pilot passes.
 - Why: each project needs its own referee proven first, the laptop has 8 GB of memory and about 15 GB of free disk, and the proofs project reuses this study's Rust toolchain. Orchestrator call by the program lead session.

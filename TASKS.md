@@ -7,9 +7,9 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | id | milestone | scope | status |
 |----|-----------|-------|--------|
 | M0 | M0 | novelty and frontier research, design, pre-registration | done |
-| M1-toolchain | M1 | install Rust (rustup, minimal profile), CPython 3.13 and PyPy 3.11 through `uv`, and `maturin`, `pytest`, `pyperf` in project environments; one line each in `docs/MANIFEST.md` | todo |
-| M1-selection | M1 | build the candidate table from the top PyPI packages, apply the selection rule, write and commit `docs/selection.md` with the pilot and the main libraries in order | todo |
-| M1-remotes | M1 | create private GitHub repositories for this repository and for the referee, push both | todo |
+| M1-toolchain | M1 | install Rust (rustup, minimal profile), CPython 3.13 and PyPy 3.11 through `uv`, and `maturin`, `pytest`, `pyperf` in project environments; one line each in `docs/MANIFEST.md` | done |
+| M1-selection | M1 | build the candidate table from the top PyPI packages, apply the selection rule, write and commit `docs/selection.md` with the pilot and the main libraries in order | done |
+| M1-remotes | M1 | create private GitHub repositories for this repository and for the referee, push both | done |
 | M1-referee | M1 | referee v1 for the pilot library: frozen tests with hashes, `surface.json`, fuzz generators, parity rules, purity checks, fast mode, `verdict.json` | todo |
 | M1-strength | M1 | identity run, 50 mutants, red-team cheat suite; report oracle strength; tag `referee-v1`; write `oracle.lock` | todo |
 | M1-research | M1 | milestone research gate: novelty, and frontier practice for differential testing and benchmarking | todo |
