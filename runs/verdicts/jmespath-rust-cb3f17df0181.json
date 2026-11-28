@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "jmespath",
+ "arm": "rust",
+ "commit": "85c55ed0ae0c142c18f2d6ad2ab44febfb438e49",
+ "referee": {
+  "tag": "referee-v4",
+  "commit": "825d3a553b669b3e641365a816027520958febde"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "1870271860079047498",
+   "441117071696407331",
+   "3438987574144839502"
+  ],
+  "timing": "4772549550445725039"
+ },
+ "cases_per_seed": 1500,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 992,
+  "fuzz_cases": 9000,
+  "hard": 0,
+  "soft": 0
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "search_people-S": 3.729145311126558e-05,
+   "search_people-M": 0.0002785773124287516,
+   "search_people-L": 0.01003988537559053,
+   "compile_many-S": 2.6816040275434716e-05,
+   "compile_many-M": 0.0009558014371577883,
+   "compile_many-L": 0.041839666781015694,
+   "reuse_compiled-S": 1.8474339825047537e-05,
+   "reuse_compiled-M": 0.0005565971719079243,
+   "reuse_compiled-L": 0.01796606249990873
+  },
+  "original_seconds": {
+   "search_people-S": 0.0002735877285431343,
+   "search_people-M": 0.002982350923048216,
+   "search_people-L": 0.09420902049168944,
+   "compile_many-S": 0.00012074922756255546,
+   "compile_many-M": 0.0038869856907695066,
+   "compile_many-L": 0.14347933343378827,
+   "reuse_compiled-S": 0.00015474548342808703,
+   "reuse_compiled-M": 0.004768630216858583,
+   "reuse_compiled-L": 0.15608933352632448
+  },
+  "candidate_wall": {
+   "search_people-S": 3.669768362306058e-05,
+   "search_people-M": 0.00028325590828899295,
+   "search_people-L": 0.008749520755372941,
+   "compile_many-S": 2.8127616783604025e-05,
+   "compile_many-M": 0.0008914812497096136,
+   "compile_many-L": 0.041444625006988645,
+   "reuse_compiled-S": 1.848303317092359e-05,
+   "reuse_compiled-M": 0.0005397489672759548,
+   "reuse_compiled-L": 0.020460322994040325
+  },
+  "original_wall": {
+   "search_people-S": 0.0002708473664242774,
+   "search_people-M": 0.003020288891275413,
+   "search_people-L": 0.09802794799907133,
+   "compile_many-S": 0.00012638113317079843,
+   "compile_many-M": 0.003718190274472969,
+   "compile_many-L": 0.13971352073713206,
+   "reuse_compiled-S": 0.00016194381681270897,
+   "reuse_compiled-M": 0.004871232283767313,
+   "reuse_compiled-L": 0.16285755223361775
+  },
+  "first_call": {
+   "candidate": {
+    "search_people-S": 0.0006162499776110053,
+    "compile_many-S": 0.0003468750510364771,
+    "reuse_compiled-S": 5.370809230953455e-05
+   },
+   "original": {
+    "search_people-S": 0.0007398759480565786,
+    "compile_many-S": 0.00014245801139622927,
+    "reuse_compiled-S": 0.00028350099455565214
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0369,
+   "original": 0.0388
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "cb3f17df0181"
+}

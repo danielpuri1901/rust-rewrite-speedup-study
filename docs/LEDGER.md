@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | hyperframe complete; jmespath rust passed and held; M3 research gate
+- What: the referee passed `hyperframe-py-twin` (verdict `e0c12231185c`, 14 minutes) and `jmespath-rust` (verdict `cb3f17df0181`, commit `85c55ed`, 31 minutes, 992 tests, 9,000 fuzz cases), both with 0 hard and 0 soft. Four main libraries are complete. `jmespath-rust` stays on branch `worktree-agent-a357e0c9e1af3fa14` until `jmespath-py-opt` (started 18:11 UTC) is final. The M3 research gate wrote `docs/research/2026-11-28-m3-*.md`: novelty holds at the narrowed claim. A red-team sweep of the four complete main libraries is running.
+- Why: 15 verdicts, 15 passes on the first attempt. That is itself a finding to treat with care: either the briefs and fast checks make first-attempt passes easy, or the oracles are weaker than the mutants suggest. The twin implementer for `hyperframe` reported two divergences of the accepted rust arm that the referee does not see (`docs/HELD.md`), which supports the second reading for that library. The sweep is the check on this.
+- Next: from the research gate, change `scripts/analyze.py`: report log2 factors with the identity check, show the A/A band next to every ratio with the verdicts faster, slower or not distinguishable, and footnote the language share where the design factor is below 1. Then the verdict for `jmespath-py-opt`, the last twin, and the benchmark block.
+
 ## [2026-11-28] feat | hyperframe: both blind arms accepted and merged; twin started
 - What: the referee passed `hyperframe-py-opt` (verdict `408de22a044f`, 22 minutes, 0 hard and 0 soft). Both blind arms were squashed to `main` together and tagged. `hyperframe-py-twin` started at 17:55 UTC. `jmespath-rust` has run since 17:41 UTC.
 - Why: on this library the implementers' numbers for `rust` (1.4 to 1.6 times) and `py-opt` (1.3 to 1.65 times) are about the same. The `py-opt` implementer reported that the referee's source policy blocked two optimizations (`__init_subclass__` and `object.__new__`); the decision entry on the policy already names this cost, and the write-up must repeat it.
