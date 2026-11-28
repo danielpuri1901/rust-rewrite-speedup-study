@@ -19,6 +19,7 @@ _invalid_frame = None
 _invalid_padding = None
 _unknown_frame = None
 _struct_error = None
+_unpack = None
 _frames = None
 _ext_cls = None
 _flag_cls = None
@@ -44,8 +45,10 @@ def struct_err(msg):
 
 def small_int(obj):
     """Exact Python int that fits in i64, else None."""
-    if isinstance(obj, int) and _I64_MIN <= obj <= _I64_MAX:
-        return obj
+    if isinstance(obj, int):
+        v = obj if type(obj) is int else int.__index__(obj)
+        if _I64_MIN <= v <= _I64_MAX:
+            return v
     return None
 
 
@@ -92,59 +95,56 @@ def shr_mask(obj, shift, mask):
 
 # ------------------------------------------------------------------- flags
 
-class FlagsBase:
-    __slots__ = ("_valid_flags", "_flags")
-
-    def __init__(self, defined_flags):
-        valid = set()
-        flag_cls = _flag_cls
-        for flag in defined_flags:
-            if flag_cls is not None and type(flag) is flag_cls:
-                # A Flag NamedTuple: its name is item 0.
-                valid.add(flag[0])
-            else:
-                valid.add(flag.name)
-        self._valid_flags = valid
-        self._flags = set()
-
-    def __repr__(self):
-        items = list(self._flags)
-        items.sort()
-        return repr(items)
-
-    def __contains__(self, x):
-        return x in self._flags
-
-    def __iter__(self):
-        return iter(self._flags)
-
-    def __len__(self):
-        return len(self._flags)
-
-    def discard(self, value):
-        self._flags.discard(value)
-
-    def add(self, value):
-        flags_add(self._valid_flags, self._flags, value)
+def flag_set(c):
+    """`self._flags` of one of our Flags objects, when it is a plain set."""
+    if type(c) is not _flags_cls:
+        return None
+    try:
+        f = c._flags
+    except Exception:
+        return None
+    if type(f) is not set:
+        return None
+    return f
 
 
-def flags_add(valid, flags, value):
+def add_checked(valid, flags, value):
+    """`Flags.add`: check against `_valid_flags`, then add to `_flags`."""
     if value not in valid:
-        raise ValueError(f"Unexpected flag: {value!s}. Valid flags are: {valid!r}")
+        raise ValueError(f"Unexpected flag: {value!s}. Valid flags are: {valid!s}")
     flags.add(value)
+
+
+def flags_init(s, defined_flags):
+    valid = set()
+    flag_cls = _flag_cls
+    for flag in defined_flags:
+        if flag_cls is not None and isinstance(flag, tuple) and type(flag) is flag_cls:
+            # A Flag NamedTuple: its name is item 0.
+            valid.add(flag[0])
+        else:
+            valid.add(flag.name)
+    s._valid_flags = valid
+    s._flags = set()
+
+
+def flags_add(s, value):
+    add_checked(s._valid_flags, s._flags, value)
 
 
 def flag_in(container, name):
     """`name in container`, with a fast path for our flag sets."""
-    if isinstance(container, FlagsBase):
-        return name in container._flags
+    f = flag_set(container)
+    if f is not None:
+        return name in f
     return name in container
 
 
 def flag_add(container, name):
     """`container.add(name)`, with a fast path for our flag sets."""
-    if isinstance(container, FlagsBase):
-        flags_add(container._valid_flags, container._flags, name)
+    f = flag_set(container)
+    if f is not None:
+        add_checked(container._valid_flags, f, name)
         return
     container.add(name)
 
@@ -173,31 +173,48 @@ def norm(n, a, b):
     return s, e
 
 
-def u8_buffer(obj):
-    """`PyBuffer::<u8>::get(obj)?.to_vec()`: the bytes of a buffer whose
-    items are unsigned single bytes, else None."""
+def plain_view(obj):
+    """A 1-D memoryview of bytes with stride 1: `len`, slicing and struct all
+    see its plain bytes, and so do all its slices. Any other object gives
+    None. (A 1-item view with another stride is contiguous, but its empty
+    slices are not, so it takes the slow path.)"""
+    if not isinstance(obj, memoryview):
+        return None
     try:
-        m = memoryview(obj)
-    except TypeError:
+        fmt = obj.format
+        itemsize = obj.itemsize
+        ndim = obj.ndim
+        strides = obj.strides
+        suboffsets = obj.suboffsets
+    except Exception:
         return None
-    fmt = m.format
-    if len(fmt) == 2 and fmt[0] in "@=<>!":
+    # pyo3 PyBuffer::<u8>::get: item size 1, format B or c, native byte order.
+    if len(fmt) == 2 and fmt[0] in "@=<":
         fmt = fmt[1]
-    if m.itemsize != 1 or fmt not in ("B", "c"):
+    if itemsize != 1 or fmt not in ("B", "c"):
         return None
-    return m.tobytes()
-
-
-def buffer_bytes(obj):
-    """The bytes of a buffer, like struct.unpack sees them."""
-    if isinstance(obj, bytes):
+    if ndim == 1 and not suboffsets and strides[0] == 1:
         return obj
-    if isinstance(obj, bytearray):
-        return bytes(obj)
-    b = u8_buffer(obj)
-    if b is None:
-        raise TypeError(f"a bytes-like object is required, not '{type(obj).__name__}'")
-    return b
+    return None
+
+
+def struct_view(obj, n):
+    """What `unpack` of an `n`-byte struct format sees in `obj`: the bytes, or
+    None where struct raises struct.error. Other errors pass through."""
+    if type(obj) is bytes:
+        return obj if len(obj) == n else None
+    if type(obj) is bytearray:
+        return bytes(obj) if len(obj) == n else None
+    if plain_view(obj) is not None:
+        b = obj.tobytes()
+        return b if len(b) == n else None
+    # Any other object: the struct module itself decides.
+    try:
+        t = _unpack(f">{n}s", obj)
+    except _struct_error:
+        return None
+    b = t[0]
+    return b if len(b) == n else None
 
 
 def u16(r, i):
@@ -209,8 +226,8 @@ def u32(r, i):
 
 
 class Data:
-    """A frame body: a memoryview (fast path, read once, `mem` is True) or
-    any other object, which is then handled with Python operations as the
+    """A frame body: a plain memoryview (fast path, read once, `mem` is True)
+    or any other object, which is then handled with Python operations as the
     original does."""
 
     __slots__ = ("mem", "b", "off", "n", "o")
@@ -231,20 +248,24 @@ class Data:
     def slice_obj(o, a, b):
         return o[slice(a, _ISIZE_MAX if b is None else b, 1)]
 
-    def raw(self, a, b):
-        """The bytes of `data[a:b]` for struct.unpack."""
+    def raw(self, a, b, n):
+        """`struct.unpack` of an `n`-byte format on `data[a:b]`."""
         if self.mem:
             s, e = norm(self.n, a, _ISIZE_MAX if b is None else b)
+            if e - s != n:
+                return None
             off = self.off
             return self.b[off + s:off + e]
-        return buffer_bytes(Data.slice_obj(self.o, a, b))
+        return struct_view(Data.slice_obj(self.o, a, b), n)
 
-    def raw_full(self):
-        """The bytes of `data` itself for struct.unpack."""
+    def raw_full(self, n):
+        """`struct.unpack` of an `n`-byte format on `data` itself."""
         if self.mem:
+            if self.n != n:
+                return None
             off = self.off
             return self.b[off:off + self.n]
-        return buffer_bytes(self.o)
+        return struct_view(self.o, n)
 
     def tobytes(self, a, b):
         """`data[a:b].tobytes()`"""
@@ -272,7 +293,7 @@ class Data:
 
 
 def data_new(obj):
-    if isinstance(obj, memoryview):
+    if plain_view(obj) is not None:
         b = obj.tobytes()
         return Data(True, b, 0, len(b), None)
     return Data(False, None, 0, 0, obj)
@@ -311,8 +332,8 @@ def check_pad(pad, body_len):
 
 def parse_padding(s, d):
     if flag_in(s.flags, "PADDED"):
-        r = d.raw(0, 1)
-        if len(r) != 1:
+        r = d.raw(0, 1, 1)
+        if r is None:
             raise invalid_frame("Invalid Padding data")
         s.pad_length = r[0]
         return 1
@@ -320,8 +341,8 @@ def parse_padding(s, d):
 
 
 def parse_priority(s, d):
-    r = d.raw(0, 5)
-    if len(r) != 5:
+    r = d.raw(0, 5, 5)
+    if r is None:
         raise invalid_frame("Invalid Priority data")
     dep = u32(r, 0)
     s.depends_on = dep & 0x7FFFFFFF
@@ -340,10 +361,13 @@ def join_item(obj, idx, out):
     if isinstance(obj, bytearray):
         out += obj
         return
-    b = u8_buffer(obj)
-    if b is None:
-        raise TypeError(f"sequence item {idx}: expected a bytes-like object, {type(obj).__name__} found")
-    out += b
+    if plain_view(obj) is not None:
+        out += obj.tobytes()
+        return
+    # Any other object: bytes.join itself decides, at the same item index.
+    items = [b""] * idx
+    items.append(obj)
+    out += b"".join(items)
 
 
 def padding_prefix(s):
@@ -404,7 +428,9 @@ def make_header(len_hi, len_lo, typ, flags, sid):
 
 def base_init(s, stream_id, flags):
     s.stream_id = stream_id
-    fl = _flags_cls(s.defined_flags)
+    # Flags(self.defined_flags), without the round trip through Python.
+    fl = _frame_new(_flags_cls)
+    flags_init(fl, s.defined_flags)
     s.flags = fl
     s.body_len = 0
     for flag in flags:
@@ -477,6 +503,216 @@ def set_defaults(s, kind, typ):
         s.body = b""
 
 
+# ---- constructors
+def frame_init(s, stream_id, flags):
+    base_init(s, stream_id, flags)
+
+
+def data_init(s, stream_id, data, pad_length, flags):
+    base_init(s, stream_id, flags)
+    s.pad_length = pad_length
+    s.data = data
+
+
+def headers_init(s, stream_id, data, pad_length, depends_on, stream_weight, exclusive, flags):
+    base_init(s, stream_id, flags)
+    s.depends_on = depends_on
+    s.stream_weight = stream_weight
+    s.exclusive = exclusive
+    s.pad_length = pad_length
+    s.data = data
+
+
+def priority_init(s, stream_id, depends_on, stream_weight, exclusive, flags):
+    base_init(s, stream_id, flags)
+    s.depends_on = depends_on
+    s.stream_weight = stream_weight
+    s.exclusive = exclusive
+
+
+def rst_init(s, stream_id, error_code, flags):
+    base_init(s, stream_id, flags)
+    s.error_code = error_code
+
+
+def settings_init(s, stream_id, settings, flags):
+    base_init(s, stream_id, flags)
+    if settings and "ACK" in flags:
+        raise invalid_data("Settings must be empty if ACK flag is set.")
+    if settings:
+        s.settings = settings
+    else:
+        s.settings = {}
+
+
+def push_init(s, stream_id, promised_stream_id, data, pad_length, flags):
+    base_init(s, stream_id, flags)
+    s.pad_length = pad_length
+    s.promised_stream_id = promised_stream_id
+    s.data = data
+
+
+def ping_init(s, stream_id, opaque_data, flags):
+    base_init(s, stream_id, flags)
+    s.opaque_data = opaque_data
+
+
+def goaway_init(s, stream_id, last_stream_id, error_code, additional_data, flags):
+    base_init(s, stream_id, flags)
+    s.last_stream_id = last_stream_id
+    s.error_code = error_code
+    s.additional_data = additional_data
+
+
+def window_init(s, stream_id, window_increment, flags):
+    base_init(s, stream_id, flags)
+    s.window_increment = window_increment
+
+
+def cont_init(s, stream_id, data, flags):
+    base_init(s, stream_id, flags)
+    s.data = data
+
+
+def altsvc_init(s, stream_id, origin, field, flags):
+    base_init(s, stream_id, flags)
+    if not isinstance(origin, bytes):
+        raise invalid_data("AltSvc origin must be a bytestring.")
+    if not isinstance(field, bytes):
+        raise invalid_data("AltSvc field must be a bytestring.")
+    s.origin = origin
+    s.field = field
+
+
+def ext_init(s, typ, stream_id, flag_byte, body, flags):
+    base_init(s, stream_id, flags)
+    s.type = typ
+    s.flag_byte = flag_byte
+    s.body = body
+
+
+# ---- shared
+def serialize(s):
+    body = s.serialize_body()
+    body_len = len(body)
+    s.body_len = body_len
+    defined = s.defined_flags
+    fl = s.flags
+    flags = 0
+    for item in defined:
+        name, bit = unpack2(item)
+        if isinstance(name, str):
+            hit = flag_in(fl, name)
+        else:
+            hit = name in fl
+        if hit:
+            v = operator.index(bit)
+            if not _I64_MIN <= v <= _I64_MAX:
+                raise OverflowError("Python int too large to convert to C long")
+            flags |= v
+    typ = s.type
+    sid = and_mask(s.stream_id, 0x7FFFFFFF)
+    t = pack_u8(typ)
+    f = pack_u8(flags)
+    sid = pack_u32(sid)
+    header = make_header((body_len >> 8) & 0xFFFF, body_len & 0xFF, t, f, sid)
+    return header_plus(header, body)
+
+
+def ext_serialize(s):
+    flags = s.flag_byte
+    bl = s.body_len
+    hi = shr_mask(bl, 8, 0xFFFF)
+    lo = and_mask(bl, 0xFF)
+    typ = s.type
+    sid = and_mask(s.stream_id, 0x7FFFFFFF)
+    header = make_header(pack_u16(hi), pack_u8(lo), pack_u8(typ), pack_u8(flags), pack_u32(sid))
+    return header_plus(header, s.body)
+
+
+def serialize_padding_data(s):
+    p = padding_prefix(s)
+    if p is not None:
+        return bytes((p,))
+    return b""
+
+
+def parse_padding_data(s, data):
+    return parse_padding(s, data_new(data))
+
+
+def serialize_priority_data(s):
+    return priority_bytes(s)
+
+
+def parse_priority_data(s, data):
+    return parse_priority(s, data_new(data))
+
+
+def flow_controlled_length(s):
+    padding_len = 0
+    if flag_in(s.flags, "PADDED"):
+        padding_len = s.pad_length + 1
+    dlen = len(s.data)
+    return dlen + padding_len
+
+
+# ---- DATA
+def data_serialize_body(s):
+    pre = padding_prefix(s)
+    n = pad_count(s)
+    data = s.data
+    if isinstance(data, memoryview):
+        data = data.tobytes()
+        s.data = data
+    out = bytearray()
+    if pre is not None:
+        out.append(pre)
+    join_item(data, 1, out)
+    out += bytes(n)
+    return bytes(out)
+
+
+def data_parse_body(s, data):
+    d = data_new(data)
+    p = parse_padding(s, d)
+    n = d.len()
+    pad = s.pad_length
+    stop = len_minus(n, pad)
+    s.data = d.tobytes(p, stop)
+    s.body_len = n
+    check_pad(pad, n)
+
+
+# ---- PRIORITY
+def priority_parse_body(s, data):
+    d = data_new(data)
+    n = d.len()
+    if n > 5:
+        raise invalid_frame(f"PRIORITY must have 5 byte body: actual length {n}.")
+    parse_priority(s, d)
+    s.body_len = 5
+
+
+# ---- RST_STREAM
+def rst_serialize_body(s):
+    v = pack_u32(s.error_code)
+    return v.to_bytes(4, "big")
+
+
+def rst_parse_body(s, data):
+    d = data_new(data)
+    n = d.len()
+    if n != 4:
+        raise invalid_frame(f"RST_STREAM must have 4 byte body: actual length {n}.")
+    r = d.raw_full(4)
+    if r is None:
+        raise invalid_frame("Invalid RST_STREAM body")
+    s.error_code = u32(r, 0)
+    s.body_len = 4
+
+
+# ---- SETTINGS
 def _settings_push(out, k, v):
     km = and_mask(k, 0xFF)
     a = pack_u16(km)
@@ -485,414 +721,246 @@ def _settings_push(out, k, v):
     out += b.to_bytes(4, "big")
 
 
-class FrameBase:
-    __slots__ = ()
+def settings_serialize_body(s):
+    settings = s.settings
+    out = bytearray()
+    if type(settings) is dict:
+        for k, v in settings.items():
+            _settings_push(out, k, v)
+    else:
+        for item in settings.items():
+            k, v = unpack2(item)
+            _settings_push(out, k, v)
+    return bytes(out)
 
-    # ---- constructors
-    def _frame_init(self, stream_id, flags):
-        base_init(self, stream_id, flags)
 
-    def _data_init(self, stream_id, data, pad_length, flags):
-        base_init(self, stream_id, flags)
-        self.pad_length = pad_length
-        self.data = data
+def settings_parse_body(s, data):
+    d = data_new(data)
+    if flag_in(s.flags, "ACK"):
+        n = d.len()
+        if n > 0:
+            raise invalid_data(f"SETTINGS ack frame must not have payload: got {n} bytes")
+    body_len = 0
+    n = d.len()
+    i = 0
+    while i < n:
+        r = d.raw(i, i + 6, 6)
+        if r is None:
+            raise invalid_frame("Invalid SETTINGS body")
+        s.settings[u16(r, 0)] = u32(r, 2)
+        body_len += 6
+        i += 6
+    s.body_len = body_len
 
-    def _headers_init(self, stream_id, data, pad_length, depends_on, stream_weight, exclusive, flags):
-        base_init(self, stream_id, flags)
-        self.depends_on = depends_on
-        self.stream_weight = stream_weight
-        self.exclusive = exclusive
-        self.pad_length = pad_length
-        self.data = data
 
-    def _priority_init(self, stream_id, depends_on, stream_weight, exclusive, flags):
-        base_init(self, stream_id, flags)
-        self.depends_on = depends_on
-        self.stream_weight = stream_weight
-        self.exclusive = exclusive
+# ---- PUSH_PROMISE
+def push_serialize_body(s):
+    pre = padding_prefix(s)
+    n = pad_count(s)
+    psid = pack_u32(s.promised_stream_id)
+    data = s.data
+    out = bytearray()
+    if pre is not None:
+        out.append(pre)
+    out += psid.to_bytes(4, "big")
+    join_item(data, 2, out)
+    out += bytes(n)
+    return bytes(out)
 
-    def _rst_init(self, stream_id, error_code, flags):
-        base_init(self, stream_id, flags)
-        self.error_code = error_code
 
-    def _settings_init(self, stream_id, settings, flags):
-        base_init(self, stream_id, flags)
-        if settings and "ACK" in flags:
-            raise invalid_data("Settings must be empty if ACK flag is set.")
-        if settings:
-            self.settings = settings
-        else:
-            self.settings = {}
+def push_parse_body(s, data):
+    d = data_new(data)
+    p = parse_padding(s, d)
+    r = d.raw(p, p + 4, 4)
+    if r is None:
+        raise invalid_frame("Invalid PUSH_PROMISE body")
+    psid = u32(r, 0)
+    s.promised_stream_id = psid
+    n = d.len()
+    pad = s.pad_length
+    stop = len_minus(n, pad)
+    s.data = d.tobytes(p + 4, stop)
+    s.body_len = n
+    if psid == 0 or psid % 2 != 0:
+        raise invalid_data(f"Invalid PUSH_PROMISE promised stream id: {psid}")
+    check_pad(pad, n)
 
-    def _push_init(self, stream_id, promised_stream_id, data, pad_length, flags):
-        base_init(self, stream_id, flags)
-        self.pad_length = pad_length
-        self.promised_stream_id = promised_stream_id
-        self.data = data
 
-    def _ping_init(self, stream_id, opaque_data, flags):
-        base_init(self, stream_id, flags)
-        self.opaque_data = opaque_data
+# ---- PING
+_PLUS = "unsupported operand type(s) for +:"
 
-    def _goaway_init(self, stream_id, last_stream_id, error_code, additional_data, flags):
-        base_init(self, stream_id, flags)
-        self.last_stream_id = last_stream_id
-        self.error_code = error_code
-        self.additional_data = additional_data
 
-    def _window_init(self, stream_id, window_increment, flags):
-        base_init(self, stream_id, flags)
-        self.window_increment = window_increment
-
-    def _cont_init(self, stream_id, data, flags):
-        base_init(self, stream_id, flags)
-        self.data = data
-
-    def _altsvc_init(self, stream_id, origin, field, flags):
-        base_init(self, stream_id, flags)
-        if not isinstance(origin, bytes):
-            raise invalid_data("AltSvc origin must be a bytestring.")
-        if not isinstance(field, bytes):
-            raise invalid_data("AltSvc field must be a bytestring.")
-        self.origin = origin
-        self.field = field
-
-    def _ext_init(self, typ, stream_id, flag_byte, body, flags):
-        base_init(self, stream_id, flags)
-        self.type = typ
-        self.flag_byte = flag_byte
-        self.body = body
-
-    # ---- shared
-    def _not_implemented(self, *_args):
-        raise NotImplementedError()
-
-    def _parse_flags(self, flag_byte):
-        return parse_flags(self, flag_byte)
-
-    def _serialize(self):
-        body = self.serialize_body()
-        body_len = len(body)
-        self.body_len = body_len
-        defined = self.defined_flags
-        fl = self.flags
-        flags = 0
-        for item in defined:
-            name, bit = unpack2(item)
-            if isinstance(name, str):
-                hit = flag_in(fl, name)
-            else:
-                hit = name in fl
-            if hit:
-                v = operator.index(bit)
-                if not _I64_MIN <= v <= _I64_MAX:
-                    raise OverflowError("int too big to convert")
-                flags |= v
-        typ = self.type
-        sid = and_mask(self.stream_id, 0x7FFFFFFF)
-        t = pack_u8(typ)
-        f = pack_u8(flags)
-        sid = pack_u32(sid)
-        header = make_header((body_len >> 8) & 0xFFFF, body_len & 0xFF, t, f, sid)
-        return header_plus(header, body)
-
-    def _ext_serialize(self):
-        flags = self.flag_byte
-        bl = self.body_len
-        hi = shr_mask(bl, 8, 0xFFFF)
-        lo = and_mask(bl, 0xFF)
-        typ = self.type
-        sid = and_mask(self.stream_id, 0x7FFFFFFF)
-        header = make_header(pack_u16(hi), pack_u8(lo), pack_u8(typ), pack_u8(flags), pack_u32(sid))
-        return header_plus(header, self.body)
-
-    def _serialize_padding_data(self):
-        p = padding_prefix(self)
-        if p is not None:
-            return bytes((p,))
-        return b""
-
-    def _parse_padding_data(self, data):
-        return parse_padding(self, data_new(data))
-
-    def _serialize_priority_data(self):
-        return priority_bytes(self)
-
-    def _parse_priority_data(self, data):
-        return parse_priority(self, data_new(data))
-
-    def _flow_controlled_length(self):
-        padding_len = 0
-        if flag_in(self.flags, "PADDED"):
-            padding_len = self.pad_length + 1
-        dlen = len(self.data)
-        return dlen + padding_len
-
-    # ---- DATA
-    def _data_serialize_body(self):
-        pre = padding_prefix(self)
-        n = pad_count(self)
-        data = self.data
-        if isinstance(data, memoryview):
-            data = data.tobytes()
-            self.data = data
-        out = bytearray()
-        if pre is not None:
-            out.append(pre)
-        join_item(data, 1, out)
-        out += bytes(n)
+def ping_serialize_body(s):
+    od = s.opaque_data
+    n = len(od)
+    if n > 8:
+        raise invalid_frame(f"PING frame may not have more than 8 bytes of data, got {n}")
+    if isinstance(od, bytes) and type(od) is bytes:
+        out = bytearray(8)
+        out[:n] = od
         return bytes(out)
-
-    def _data_parse_body(self, data):
-        d = data_new(data)
-        p = parse_padding(self, d)
-        n = d.len()
-        pad = self.pad_length
-        stop = len_minus(n, pad)
-        self.data = d.tobytes(p, stop)
-        self.body_len = n
-        check_pad(pad, n)
-
-    # ---- PRIORITY
-    def _priority_parse_body(self, data):
-        d = data_new(data)
-        n = d.len()
-        if n > 5:
-            raise invalid_frame(f"PRIORITY must have 5 byte body: actual length {n}.")
-        parse_priority(self, d)
-        self.body_len = 5
-
-    # ---- RST_STREAM
-    def _rst_serialize_body(self):
-        v = pack_u32(self.error_code)
-        return v.to_bytes(4, "big")
-
-    def _rst_parse_body(self, data):
-        d = data_new(data)
-        n = d.len()
-        if n != 4:
-            raise invalid_frame(f"RST_STREAM must have 4 byte body: actual length {n}.")
-        r = d.raw_full()
-        if len(r) != 4:
-            raise invalid_frame("Invalid RST_STREAM body")
-        self.error_code = u32(r, 0)
-        self.body_len = 4
-
-    # ---- SETTINGS
-    def _settings_serialize_body(self):
-        settings = self.settings
-        out = bytearray()
-        if type(settings) is dict:
-            for k, v in settings.items():
-                _settings_push(out, k, v)
-        else:
-            for item in settings.items():
-                k, v = unpack2(item)
-                _settings_push(out, k, v)
-        return bytes(out)
-
-    def _settings_parse_body(self, data):
-        d = data_new(data)
-        if flag_in(self.flags, "ACK"):
-            n = d.len()
-            if n > 0:
-                raise invalid_data(f"SETTINGS ack frame must not have payload: got {n} bytes")
-        body_len = 0
-        n = d.len()
-        i = 0
-        while i < n:
-            r = d.raw(i, i + 6)
-            if len(r) != 6:
-                raise invalid_frame("Invalid SETTINGS body")
-            self.settings[u16(r, 0)] = u32(r, 2)
-            body_len += 6
-            i += 6
-        self.body_len = body_len
-
-    # ---- PUSH_PROMISE
-    def _push_serialize_body(self):
-        pre = padding_prefix(self)
-        n = pad_count(self)
-        psid = pack_u32(self.promised_stream_id)
-        data = self.data
-        out = bytearray()
-        if pre is not None:
-            out.append(pre)
-        out += psid.to_bytes(4, "big")
-        join_item(data, 2, out)
-        out += bytes(n)
-        return bytes(out)
-
-    def _push_parse_body(self, data):
-        d = data_new(data)
-        p = parse_padding(self, d)
-        r = d.raw(p, p + 4)
-        if len(r) != 4:
-            raise invalid_frame("Invalid PUSH_PROMISE body")
-        psid = u32(r, 0)
-        self.promised_stream_id = psid
-        n = d.len()
-        pad = self.pad_length
-        stop = len_minus(n, pad)
-        self.data = d.tobytes(p + 4, stop)
-        self.body_len = n
-        if psid == 0 or psid % 2 != 0:
-            raise invalid_data(f"Invalid PUSH_PROMISE promised stream id: {psid}")
-        check_pad(pad, n)
-
-    # ---- PING
-    def _ping_serialize_body(self):
-        od = self.opaque_data
-        n = len(od)
-        if n > 8:
-            raise invalid_frame(f"PING frame may not have more than 8 bytes of data, got {n}")
-        if isinstance(od, bytes) and type(od) is bytes:
-            out = bytearray(8)
-            out[:n] = od
-            return bytes(out)
-        zeros = bytes(8 - n)
-        try:
-            m = od.__iadd__
-        except Exception:
-            m = None
-        if m is not None:
-            r = m(zeros)
-            if r is not NotImplemented:
-                return r
+    zeros = bytes(8 - n)
+    try:
+        m = od.__iadd__
+    except Exception:
+        m = None
+    if m is not None:
+        r = m(zeros)
+        if r is not NotImplemented:
+            return r
+    # `data += ...` names the operator `+=` when no operand supports it.
+    try:
         return od + zeros
+    except TypeError as e:
+        msg = str(e)
+        if msg.startswith(_PLUS):
+            raise TypeError("unsupported operand type(s) for +=:" + msg[len(_PLUS):]) from None
+        raise
 
-    def _ping_parse_body(self, data):
-        d = data_new(data)
-        n = d.len()
-        if n != 8:
-            raise invalid_frame(f"PING frame must have 8 byte length: got {n}")
-        self.opaque_data = d.tobytes_full()
-        self.body_len = 8
 
-    # ---- GOAWAY
-    def _goaway_serialize_body(self):
-        lsid = and_mask(self.last_stream_id, 0x7FFFFFFF)
-        ec = self.error_code
-        a = pack_u32(lsid)
-        b = pack_u32(ec)
-        head = bytearray(8)
-        head[:4] = a.to_bytes(4, "big")
-        head[4:] = b.to_bytes(4, "big")
-        ad = self.additional_data
-        if isinstance(ad, bytes):
-            out = bytearray()
-            out += head
-            out += ad
-            return bytes(out)
-        return bytes(head) + ad
+def ping_parse_body(s, data):
+    d = data_new(data)
+    n = d.len()
+    if n != 8:
+        raise invalid_frame(f"PING frame must have 8 byte length: got {n}")
+    s.opaque_data = d.tobytes_full()
+    s.body_len = 8
 
-    def _goaway_parse_body(self, data):
-        d = data_new(data)
-        r = d.raw(0, 8)
-        if len(r) != 8:
-            raise invalid_frame("Invalid GOAWAY body.")
-        self.last_stream_id = u32(r, 0)
-        self.error_code = u32(r, 4)
-        n = d.len()
-        self.body_len = n
-        if n > 8:
-            self.additional_data = d.tobytes(8, None)
 
-    # ---- WINDOW_UPDATE
-    def _window_serialize_body(self):
-        v = and_mask(self.window_increment, 0x7FFFFFFF)
-        return pack_u32(v).to_bytes(4, "big")
-
-    def _window_parse_body(self, data):
-        d = data_new(data)
-        n = d.len()
-        if n > 4:
-            raise invalid_frame(f"WINDOW_UPDATE frame must have 4 byte length: got {n}")
-        r = d.raw_full()
-        if len(r) != 4:
-            raise invalid_frame("Invalid WINDOW_UPDATE body")
-        v = u32(r, 0)
-        self.window_increment = v
-        if not 1 <= v <= 0x7FFFFFFF:
-            raise invalid_data("WINDOW_UPDATE increment must be between 1 to 2^31-1")
-        self.body_len = 4
-
-    # ---- HEADERS
-    def _headers_serialize_body(self):
-        pre = padding_prefix(self)
-        n = pad_count(self)
-        if flag_in(self.flags, "PRIORITY"):
-            prio = priority_bytes(self)
-        else:
-            prio = None
-        data = self.data
+# ---- GOAWAY
+def goaway_serialize_body(s):
+    lsid = and_mask(s.last_stream_id, 0x7FFFFFFF)
+    ec = s.error_code
+    a = pack_u32(lsid)
+    b = pack_u32(ec)
+    head = bytearray(8)
+    head[:4] = a.to_bytes(4, "big")
+    head[4:] = b.to_bytes(4, "big")
+    ad = s.additional_data
+    if isinstance(ad, bytes):
         out = bytearray()
-        if pre is not None:
-            out.append(pre)
-        if prio is not None:
-            out += prio
-        join_item(data, 2, out)
-        out += bytes(n)
+        out += head
+        out += ad
         return bytes(out)
+    return bytes(head) + ad
 
-    def _headers_parse_body(self, data):
-        d0 = data_new(data)
-        p = parse_padding(self, d0)
-        d = d0.sub(p)
-        if flag_in(self.flags, "PRIORITY"):
-            q = parse_priority(self, d)
-        else:
-            q = 0
-        n = d.len()
-        self.body_len = n
-        pad = self.pad_length
-        stop = len_minus(n, pad)
-        self.data = d.tobytes(q, stop)
-        check_pad(pad, n)
 
-    # ---- CONTINUATION
-    def _cont_serialize_body(self):
-        return self.data
+def goaway_parse_body(s, data):
+    d = data_new(data)
+    r = d.raw(0, 8, 8)
+    if r is None:
+        raise invalid_frame("Invalid GOAWAY body.")
+    s.last_stream_id = u32(r, 0)
+    s.error_code = u32(r, 4)
+    n = d.len()
+    s.body_len = n
+    if n > 8:
+        s.additional_data = d.tobytes(8, None)
 
-    def _cont_parse_body(self, data):
-        d = data_new(data)
-        self.data = d.tobytes_full()
-        self.body_len = d.len()
 
-    # ---- ALTSVC
-    def _altsvc_serialize_body(self):
-        origin = self.origin
-        olen = pack_u16(len(origin))
-        field = self.field
-        out = bytearray()
-        out += olen.to_bytes(2, "big")
-        join_item(origin, 1, out)
-        join_item(field, 2, out)
-        return bytes(out)
+# ---- WINDOW_UPDATE
+def window_serialize_body(s):
+    v = and_mask(s.window_increment, 0x7FFFFFFF)
+    return pack_u32(v).to_bytes(4, "big")
 
-    def _altsvc_parse_body(self, data):
-        d = data_new(data)
-        r = d.raw(0, 2)
-        if len(r) != 2:
-            raise invalid_frame("Invalid ALTSVC frame body.")
-        olen = u16(r, 0)
-        origin = d.tobytes(2, 2 + olen)
-        self.origin = origin
-        if len(origin) != olen:
-            raise invalid_frame("Invalid ALTSVC frame body.")
-        self.field = d.tobytes(2 + olen, None)
-        self.body_len = d.len()
 
-    # ---- extension
-    def _ext_parse_body(self, data):
-        d = data_new(data)
-        self.body = d.tobytes_full()
-        self.body_len = d.len()
+def window_parse_body(s, data):
+    d = data_new(data)
+    n = d.len()
+    if n > 4:
+        raise invalid_frame(f"WINDOW_UPDATE frame must have 4 byte length: got {n}")
+    r = d.raw_full(4)
+    if r is None:
+        raise invalid_frame("Invalid WINDOW_UPDATE body")
+    v = u32(r, 0)
+    s.window_increment = v
+    if not 1 <= v <= 0x7FFFFFFF:
+        raise invalid_data("WINDOW_UPDATE increment must be between 1 to 2^31-1")
+    s.body_len = 4
+
+
+# ---- HEADERS
+def headers_serialize_body(s):
+    pre = padding_prefix(s)
+    n = pad_count(s)
+    if flag_in(s.flags, "PRIORITY"):
+        prio = priority_bytes(s)
+    else:
+        prio = None
+    data = s.data
+    out = bytearray()
+    if pre is not None:
+        out.append(pre)
+    if prio is not None:
+        out += prio
+    join_item(data, 2, out)
+    out += bytes(n)
+    return bytes(out)
+
+
+def headers_parse_body(s, data):
+    d0 = data_new(data)
+    p = parse_padding(s, d0)
+    d = d0.sub(p)
+    if flag_in(s.flags, "PRIORITY"):
+        q = parse_priority(s, d)
+    else:
+        q = 0
+    n = d.len()
+    s.body_len = n
+    pad = s.pad_length
+    stop = len_minus(n, pad)
+    s.data = d.tobytes(q, stop)
+    check_pad(pad, n)
+
+
+# ---- CONTINUATION
+def cont_serialize_body(s):
+    return s.data
+
+
+def cont_parse_body(s, data):
+    d = data_new(data)
+    s.data = d.tobytes_full()
+    s.body_len = d.len()
+
+
+# ---- ALTSVC
+def altsvc_serialize_body(s):
+    origin = s.origin
+    olen = pack_u16(len(origin))
+    field = s.field
+    out = bytearray()
+    out += olen.to_bytes(2, "big")
+    join_item(origin, 1, out)
+    join_item(field, 2, out)
+    return bytes(out)
+
+
+def altsvc_parse_body(s, data):
+    d = data_new(data)
+    r = d.raw(0, 2, 2)
+    if r is None:
+        raise invalid_frame("Invalid ALTSVC frame body.")
+    olen = u16(r, 0)
+    origin = d.tobytes(2, 2 + olen)
+    s.origin = origin
+    if len(origin) != olen:
+        raise invalid_frame("Invalid ALTSVC frame body.")
+    s.field = d.tobytes(2 + olen, None)
+    s.body_len = d.len()
+
+
+# ---- extension
+def ext_parse_body(s, data):
+    d = data_new(data)
+    s.body = d.tobytes_full()
+    s.body_len = d.len()
 
 
 def parse_frame_header(header, strict=None):
-    raw = buffer_bytes(header)
-    if len(raw) != 9:
+    raw = struct_view(header, 9)
+    if raw is None:
         raise invalid_frame("Invalid frame header")
     length = (raw[0] << 16) | (raw[1] << 8) | raw[2]
     typ = raw[3]
@@ -931,10 +999,11 @@ def parse_frame_header(header, strict=None):
 
 
 def init(flags_cls, invalid_data, invalid_frame, invalid_padding, unknown_frame, struct_error,
-         frames, ext_cls, flag_cls, classes):
+         unpack, frames, ext_cls, flag_cls, classes):
     global _state_set, _flags_cls, _invalid_data, _invalid_frame, _invalid_padding, _unknown_frame
-    global _struct_error, _frames, _ext_cls, _flag_cls, _classes, _frame_new
-    frame_new = FrameBase.__new__
+    global _struct_error, _unpack, _frames, _ext_cls, _flag_cls, _classes, _frame_new
+    # object.__new__: no class of the package defines its own.
+    frame_new = ext_cls.__new__
     classes = list(classes)
     if _state_set:
         return
@@ -945,6 +1014,7 @@ def init(flags_cls, invalid_data, invalid_frame, invalid_padding, unknown_frame,
     _invalid_padding = invalid_padding
     _unknown_frame = unknown_frame
     _struct_error = struct_error
+    _unpack = unpack
     _frames = frames
     _ext_cls = ext_cls
     _flag_cls = flag_cls
