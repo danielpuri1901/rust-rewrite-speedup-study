@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "h11"
+version = "0.16.0"
+description = "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1 (Rust port)"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+[tool.maturin]
+python-source = "python"
+module-name = "h11._core"
+features = ["pyo3/extension-module"]
