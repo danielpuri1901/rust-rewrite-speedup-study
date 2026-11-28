@@ -4,7 +4,8 @@
 use pyo3::exceptions::PyIndexError;
 use pyo3::prelude::*;
 use pyo3::sync::GILOnceCell;
-use pyo3::types::{PyList, PyString};
+use pyo3::types::{PyBytes, PyList, PyString};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use regex::Regex;
 use std::sync::OnceLock;
 
@@ -44,16 +45,76 @@ fn to_py(py: Python<'_>, e: E) -> PyErr {
     match e {
         E::Py(e) => e,
         E::Index => PyIndexError::new_err("list index out of range"),
-        E::Parse(msg) => match cls(py).perr.call1(py, (msg,)) {
-            Ok(v) => PyErr::from_value(v.into_bound(py)),
+        E::Parse(msg) => match pstr(py, &msg, BASE.load(Ordering::Relaxed)).and_then(|m| cls(py).perr.bind(py).call1((m,))) {
+            Ok(v) => PyErr::from_value(v),
             Err(e) => e,
         },
     }
 }
 
+// Lone surrogates: Python maps them to a free private-use block at BASE before
+// calling in; strings read from objects map the same way, results map back.
+static BASE: AtomicU32 = AtomicU32::new(0);
+static HIT: AtomicBool = AtomicBool::new(false);
+
+fn in_block(c: u32, base: u32) -> bool {
+    base != 0 && c >= base && c < base + 0x800
+}
+
+/// Python str of `s` with the private block turned back into surrogates.
+fn pstr<'py>(py: Python<'py>, s: &str, base: u32) -> PyResult<Bound<'py, PyAny>> {
+    if !s.chars().any(|c| in_block(c as u32, base)) {
+        return Ok(PyString::new(py, s).into_any());
+    }
+    let mut buf = Vec::with_capacity(s.len() * 4);
+    for c in s.chars() {
+        let mut u = c as u32;
+        if in_block(u, base) {
+            u = u - base + 0xD800;
+        }
+        buf.extend_from_slice(&u.to_le_bytes());
+    }
+    PyBytes::new(py, &buf).call_method1("decode", ("utf-32-le", "surrogatepass"))
+}
+
+/// Set the private block base (0 = off); returns whether a read string collided with it.
+#[pyfunction]
+fn sur(base: u32) -> bool {
+    BASE.store(base, Ordering::Relaxed);
+    HIT.swap(false, Ordering::Relaxed)
+}
+
+/// Turn the private block back into surrogates in a parse or compose result.
+#[pyfunction]
+fn unsur<'py>(obj: Bound<'py, PyAny>, base: u32) -> PyResult<Bound<'py, PyAny>> {
+    let py = obj.py();
+    if let Ok(s) = obj.downcast::<PyString>() {
+        return pstr(py, &s.to_cow()?, base);
+    }
+    if let Ok(l) = obj.downcast::<PyList>() {
+        for i in 0..l.len() {
+            l.set_item(i, unsur(l.get_item(i)?, base)?)?;
+        }
+        return Ok(obj);
+    }
+    let names: &[&str] = if obj.is_instance(cls(py).doc.bind(py))? {
+        &["short_description", "long_description", "meta"]
+    } else {
+        &["args", "description", "arg_name", "type_name", "default", "return_name", "version", "snippet"]
+    };
+    for &name in names {
+        if let Ok(v) = obj.getattr(name) {
+            if v.is_instance_of::<PyString>() || v.is_instance_of::<PyList>() {
+                obj.setattr(name, unsur(v, base)?)?;
+            }
+        }
+    }
+    Ok(obj)
+}
+
 fn repr(py: Python<'_>, s: &str) -> String {
-    PyString::new(py, s)
-        .repr()
+    pstr(py, s, BASE.load(Ordering::Relaxed))
+        .and_then(|p| p.repr())
         .map(|r| r.to_string())
         .unwrap_or_default()
 }
@@ -64,8 +125,13 @@ fn is_space(c: char) -> bool {
     c.is_whitespace() || ('\x1c'..='\x1f').contains(&c)
 }
 
+/// Python's `\\w` (str.isalnum() or "_") with the Unicode 15.1 tables of CPython 3.13.
 fn is_word(c: char) -> bool {
-    c.is_alphanumeric() || c == '_'
+    if c.is_ascii() {
+        return c.is_ascii_alphanumeric() || c == '_';
+    }
+    let mut b = [0u8; 4];
+    word_class().is_match(c.encode_utf8(&mut b))
 }
 
 fn strip(s: &str) -> &str {
@@ -361,7 +427,8 @@ macro_rules! re {
 }
 
 re!(google_typed_arg, r"^[\s\x1c-\x1f]*(.+?)[\s\x1c-\x1f]*\([\s\x1c-\x1f]*(.*[^\s\x1c-\x1f]+)[\s\x1c-\x1f]*\)");
-re!(rest_deprecation, r"(?i)^(v?((?:\d+)(?:\.[0-9a-z\.]+))) (.+)");
+re!(word_class, r"[[\p{L}\p{N}]&&\p{Age=V15_1}]");
+re!(rest_deprecation, r"^([vV]?((?:[\d&&\p{Age=V15_1}]+)(?:\.[0-9a-zA-Z\.\x{130}\x{131}\x{17F}\x{212A}]+))) (.+)");
 re!(epy_param, r"(param|keyword|type)([\s\x1c-\x1f]+[_A-z][_A-z0-9]*\??):");
 re!(epy_attr, r"(ivar|cvar|var)([\s\x1c-\x1f]+[_A-z][_A-z0-9]*\??):");
 re!(epy_raise, r"(raise)([\s\x1c-\x1f]+[_A-z][_A-z0-9]*\??)?:");
@@ -570,7 +637,12 @@ fn google_impl(py: Python<'_>, text: &str, secs: &[GSection], colon: bool) -> R<
         }
     }
     for (si, chunk) in chunks {
-        let sec = &secs[si];
+        g_chunk(py, &secs[si], chunk, &mut metas)?;
+    }
+    Ok((d, metas))
+}
+
+fn g_chunk(py: Python<'_>, sec: &GSection, chunk: &str, metas: &mut Vec<M>) -> R<()> {
         let ilen: usize = chunk
             .char_indices()
             .find(|&(_, c)| !is_space(c))
@@ -580,7 +652,7 @@ fn google_impl(py: Python<'_>, text: &str, secs: &[GSection], colon: bool) -> R<
         if sec.ty == 0 || sec.ty == 2 {
             let part = cleandoc(chunk);
             metas.push(g_build_meta(py, &part, sec)?);
-            continue;
+            return Ok(());
         }
         let mut cm: Vec<(usize, usize)> = Vec::new();
         let mut last = 0usize;
@@ -606,8 +678,17 @@ fn google_impl(py: Python<'_>, text: &str, secs: &[GSection], colon: bool) -> R<
             let part = chunk[cm[j].1..end].trim_matches('\n');
             metas.push(g_build_meta(py, part, sec)?);
         }
+    Ok(())
+}
+
+#[pyfunction]
+fn google_finish(py: Python<'_>, desc: &str, chunks: Vec<(String, String, i64, String)>) -> PyResult<PyObject> {
+    let d = split_desc(desc);
+    let mut metas = Vec::new();
+    for (title, key, ty, chunk) in chunks {
+        g_chunk(py, &GSection { title, key, ty }, &chunk, &mut metas).map_err(|e| to_py(py, e))?;
     }
-    Ok((d, metas))
+    build_doc(py, 1, Some(d), metas)
 }
 
 #[pyfunction]
@@ -958,22 +1039,34 @@ fn numpy_parse(py: Python<'_>, text: Option<&str>, sections: Vec<(String, String
         }
     }
     let desc_end = matches.first().map_or(text.len(), |m| m.0);
-    let d = split_desc(&text[..desc_end]);
-    let mut metas = Vec::new();
+    let mut items = Vec::new();
     for j in 0..matches.len() {
         let (_, start, si) = matches[j];
         let end = matches.get(j + 1).map_or(text.len(), |n| n.0);
         let s = &sections[si];
-        let body = &text[start..end];
-        if s.2 < 0 {
-            for item in s.4.bind(py).call_method1("parse", (body,))?.try_iter()? {
+        items.push((s.2, s.1.as_str(), &s.4, &text[start..end]));
+    }
+    np_finish(py, &text[..desc_end], items)
+}
+
+fn np_finish(py: Python<'_>, desc: &str, items: Vec<(i64, &str, &PyObject, &str)>) -> PyResult<PyObject> {
+    let d = split_desc(desc);
+    let mut metas = Vec::new();
+    for (kind, key, obj, body) in items {
+        if kind < 0 {
+            for item in obj.bind(py).call_method1("parse", (body,))?.try_iter()? {
                 metas.push(M::Obj(item?.unbind()));
             }
         } else {
-            metas.extend(np_section(s.2, &s.1, body));
+            metas.extend(np_section(kind, key, body));
         }
     }
     build_doc(py, 2, Some(d), metas)
+}
+
+#[pyfunction]
+fn numpy_finish(py: Python<'_>, desc: &str, items: Vec<(i64, String, PyObject, String)>) -> PyResult<PyObject> {
+    np_finish(py, desc, items.iter().map(|(k, key, o, b)| (*k, key.as_str(), o, b.as_str())).collect())
 }
 
 // ---------- ReST ----------
@@ -1253,10 +1346,27 @@ fn epydoc_parse(py: Python<'_>, text: Option<&str>) -> PyResult<PyObject> {
 // ---------- composing ----------
 
 fn ostr(o: &Bound<'_, PyAny>) -> PyResult<String> {
-    if let Ok(s) = o.downcast::<PyString>() {
+    let s = match o.downcast::<PyString>() {
+        Ok(s) => s.clone(),
+        Err(_) => o.str()?,
+    };
+    let base = BASE.load(Ordering::Relaxed);
+    if base == 0 {
         return Ok(s.to_cow()?.into_owned());
     }
-    Ok(o.str()?.to_cow()?.into_owned())
+    let raw = s.call_method1("encode", ("utf-32-le", "surrogatepass"))?;
+    let mut out = String::new();
+    for q in raw.downcast::<PyBytes>()?.as_bytes().chunks_exact(4) {
+        let mut u = u32::from_le_bytes([q[0], q[1], q[2], q[3]]);
+        if in_block(u, base) {
+            HIT.store(true, Ordering::Relaxed);
+        }
+        if (0xD800..0xE000).contains(&u) {
+            u = u - 0xD800 + base;
+        }
+        out.push(char::from_u32(u).unwrap_or('\u{FFFD}'));
+    }
+    Ok(out)
 }
 
 fn truthy(o: &Bound<'_, PyAny>) -> PyResult<bool> {
@@ -1376,7 +1486,7 @@ fn arg0(meta: &Bound<'_, PyAny>) -> PyResult<String> {
 }
 
 fn meta_title(py: Python<'_>, a0: &str) -> PyResult<String> {
-    ostr(&PyString::new(py, &a0.replace('_', "")).call_method0("title")?)
+    PyString::new(py, &a0.replace('_', "")).call_method0("title")?.extract()
 }
 
 #[pyfunction]
@@ -1703,9 +1813,13 @@ fn init(
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(init, m)?)?;
+    m.add_function(wrap_pyfunction!(sur, m)?)?;
+    m.add_function(wrap_pyfunction!(unsur, m)?)?;
     m.add_function(wrap_pyfunction!(google_parse, m)?)?;
     m.add_function(wrap_pyfunction!(numpy_parse, m)?)?;
     m.add_function(wrap_pyfunction!(numpy_section, m)?)?;
+    m.add_function(wrap_pyfunction!(numpy_finish, m)?)?;
+    m.add_function(wrap_pyfunction!(google_finish, m)?)?;
     m.add_function(wrap_pyfunction!(rest_parse, m)?)?;
     m.add_function(wrap_pyfunction!(rest_compose, m)?)?;
     m.add_function(wrap_pyfunction!(epydoc_parse, m)?)?;

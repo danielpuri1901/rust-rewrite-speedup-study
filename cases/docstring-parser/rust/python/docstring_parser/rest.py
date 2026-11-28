@@ -3,7 +3,7 @@
 import typing as T
 
 from . import _core
-from .common import _RS, Docstring, RenderingStyle
+from .common import _RS, _call, Docstring, RenderingStyle
 
 
 
@@ -12,7 +12,7 @@ def parse(text: T.Optional[str]) -> Docstring:
 
     :returns: parsed docstring
     """
-    return _core.rest_parse(text or None)
+    return _call(_core.rest_parse, text or None)
 
 
 def compose(
@@ -27,4 +27,4 @@ def compose(
     :param indent: the characters used as indentation in the docstring string
     :returns: docstring text
     """
-    return _core.rest_compose(docstring, _RS.get(rendering_style, 0), indent)
+    return _call(_core.rest_compose, docstring, _RS.get(rendering_style, 0), indent)

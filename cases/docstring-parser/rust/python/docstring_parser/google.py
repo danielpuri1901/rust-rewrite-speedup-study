@@ -1,5 +1,6 @@
 """Google-style docstring parsing."""
 
+import inspect
 import re
 import typing as T
 from collections import namedtuple
@@ -13,6 +14,8 @@ from .common import (
     DocstringReturns,
     RenderingStyle,
     _RS,
+    _call,
+    _snap,
 )
 
 
@@ -83,6 +86,8 @@ class GoogleParser:
             + "[ \t\r\f\v]*$",
             flags=re.M,
         )
+        self._colon = bool(colon)
+        self._fast = _snap(self.sections, self.sections)
 
     def add_section(self, section: Section):
         """Add or replace a section.
@@ -98,8 +103,29 @@ class GoogleParser:
 
         :returns: parsed docstring
         """
-        return _core.google_parse(
-            text or None, _spec(self.sections), bool(self.title_colon)
+        if not text or self._fast == self.sections:
+            return _call(
+                _core.google_parse, text or None, _spec(self.sections), self._colon
+            )
+        text = inspect.cleandoc(text)
+        match = self.titles_re.search(text)
+        start = match.start() if match else len(text)
+        meta = text[start:]
+        found = list(self.titles_re.finditer(meta))
+        chunks = {}
+        for match, nxt in zip(found, found[1:] + [None]):
+            title = match.group(1)
+            if title in self.sections:
+                det = meta[match.end() : nxt.start() if nxt else None]
+                unknown = re.search(r"\n\S", det)
+                chunks[title] = det[: unknown.start() if unknown else None]
+        return _call(
+            _core.google_finish,
+            text[:start],
+            [
+                (t, self.sections[t].key, int(self.sections[t].type), c.strip("\n"))
+                for t, c in chunks.items()
+            ],
         )
 
 
@@ -114,7 +140,7 @@ def parse(text: T.Optional[str]) -> Docstring:
     """
     if DEFAULT_SECTIONS != _DEFAULT[0]:
         return GoogleParser().parse(text)
-    return _core.google_parse(text or None, _DEFAULT[1], True)
+    return _call(_core.google_parse, text or None, _DEFAULT[1], True)
 
 
 _DEFAULT = (
@@ -135,4 +161,4 @@ def compose(
     :param indent: the characters used as indentation in the docstring string
     :returns: docstring text
     """
-    return _core.google_compose(docstring, _RS.get(rendering_style, 0), indent)
+    return _call(_core.google_compose, docstring, _RS.get(rendering_style, 0), indent)

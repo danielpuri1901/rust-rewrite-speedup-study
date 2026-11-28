@@ -250,3 +250,44 @@ _core.init(
         DocstringStyle.EPYDOC,
     ],
 )
+
+
+def _tr(obj, func):
+    """Copy ``obj`` with ``func`` applied to every string inside it."""
+    if isinstance(obj, str):
+        return func(obj)
+    if type(obj) in (list, tuple):
+        return type(obj)(_tr(x, func) for x in obj)
+    return obj
+
+
+def _call(func, *args):
+    """Call the Rust core; lone surrogates go through a free private block."""
+    try:
+        return func(*args)
+    except UnicodeEncodeError:
+        pass
+    seen: T.List[str] = []
+    _tr(args, seen.append)
+    used = {ord(c) >> 11 for c in "".join(seen)}
+    for block in range(0x1E0, 0x220):
+        if block in used:
+            continue
+        base = block << 11
+        fwd = {0xD800 + k: base + k for k in range(0x800)}
+        _core.sur(base)
+        try:
+            out = func(*_tr(args, lambda s: s.translate(fwd)))
+        finally:
+            hit = _core.sur(0)
+        if not hit:
+            return _core.unsur(out, base)
+    return func(*args)
+
+
+def _snap(sections, titles):
+    """Sections copy when every title is plain text, so Rust may match it."""
+    for t in titles:
+        if not (t == t.strip() and t.replace(" ", "").isalnum()):
+            return None
+    return dict(sections)
