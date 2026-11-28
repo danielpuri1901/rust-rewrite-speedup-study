@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | h11 complete: py-twin accepted; first main library has all arms
+- What: the referee passed `h11-py-twin` (verdict `5423f14e5ae8`, 9 minutes, 0 hard and 0 soft). `h11` now has `rust`, `py-opt` and `py-twin` accepted, all on the first attempt. `docstring-parser-py-opt` started at 15:56 UTC next to `docstring-parser-rust` (started 15:44 UTC).
+- Why: the twin copies the rust arm's Python layer and replaces the extension with `_core.py`, function by function. Its implementer saw it run 4 to 7 times slower than the original. If the benchmark confirms that, the Rust design is a worse design for Python on this library, the design factor is below 1, and the language factor is larger than the total speedup. That is a result the four-arm design could not show.
+- Next: verdicts for the two `docstring-parser` arms, then its twin; then `sortedcontainers`.
+
 ## [2026-11-28] feat | h11: rust and py-opt accepted on the first attempt; all six oracles in referee-v4
 - What: the referee passed `h11-rust` (verdict `2ed86fd652d6`, 36 minutes) and `h11-py-opt` (verdict `fe32d5199050`, 37 minutes), both with 78 tests and 12,000 fuzz cases, 0 hard and 0 soft. Both were squashed to `main` together and tagged. `oracle.lock` now points at `referee-v4`, which holds verified oracles for all six libraries (`docs/strength/main-libraries.md`). `cases/<library>/SURFACE.md` and `workloads-sample.py` exist for every main library. `h11-py-twin` and `docstring-parser-rust` started at 15:44 UTC.
 - Why: the hybrid rule worked as intended for `h11`: the rust arm keeps 260 of 822 statement lines in Python (limit 411) and moved the buffer, readers, writers, header handling and state machine into Rust. Both blind arms were merged only after both verdicts, which is the new merge order. The implementers' own numbers (rust 2.5 to 4.5 times, py-opt 1.6 to 3.2 times) suggest a much smaller gap between Rust and optimized Python than on the pilot; only the benchmark decides.

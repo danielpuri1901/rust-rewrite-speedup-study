@@ -13,15 +13,15 @@ Stopped once at 13:50 UTC by the disk kill rule; restarted at 14:03 UTC with 19 
 Timing runs on this laptop (fallback): the GitHub Actions account has no credits (Daniel, 2026-11-28).
 Daniel is not in the loop. Do not wait for him.
 
-## Accepted by the referee (5 arms)
+## Accepted by the referee (6 arms; main libraries complete: 1 of 5)
 - `mdurl` (pilot, judged under `referee-v1`): `rust` `25981d44908e`, `py-opt` `f4ada327b903`, `py-twin` `33422be04367`. All first attempt.
-- `h11` (main 1, judged under `referee-v3`): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python), `py-opt` `fe32d5199050`. Both first attempt.
+- `h11` (main 1, complete): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python) and `py-opt` `fe32d5199050` under `referee-v3`, `py-twin` `5423f14e5ae8` under `referee-v4`. All first attempt.
 All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `runs/verdicts/`; rows in `runs/attempts.jsonl`.
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `impl-h11-py-twin-1` (30 minute box) and `impl-docstring-parser-rust-1` (60 minute box, hybrid limit 466 statement lines) started 15:44 UTC, attempt 1.
-- Next in the queue: `docstring-parser-py-opt` (start it when the twin's slot is free; keep it off `main` until its sibling is final), then `sortedcontainers`, `hyperframe`, `jmespath`.
+- `impl-docstring-parser-rust-1` started 15:44 UTC and `impl-docstring-parser-py-opt-1` started 15:56 UTC, 60 minute boxes, attempt 1. The rust arm is a hybrid with a limit of 466 statement lines in Python. Keep both off `main` until both are final.
+- Next in the queue: `docstring-parser-py-twin` after both blind arms are merged, then `sortedcontainers`, `hyperframe`, `jmespath`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
 
