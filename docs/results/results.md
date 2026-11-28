@@ -52,9 +52,10 @@ Statement lines in the Python layer of each rust arm against the original (docst
 |---|---|---|---|
 | mdurl | 297 | 34 | 11% |
 | h11 | 822 | 260 | 32% |
-| docstring-parser | 933 | 357 | 38% |
+| docstring-parser | 933 | 416 | 45% |
 | sortedcontainers | 1391 | 666 | 48% |
 | hyperframe | 440 | 205 | 47% |
+| jmespath | 977 | 341 | 35% |
 
 ## Summary over the main libraries
 
@@ -62,21 +63,25 @@ No main library has a full result yet.
 
 ## Attempts
 
-| library | arm | attempts | minutes | accepted | verdict |
-|---|---|---|---|---|---|
-| docstring-parser | py-opt | 1 | 37 | yes | cbcc9498c683 |
-| docstring-parser | py-twin | 1 | 9 | yes | 5bec019ae228 |
-| docstring-parser | rust | 1 | 39 | yes | b131827afa15 |
-| h11 | py-opt | 1 | 37 | yes | fe32d5199050 |
-| h11 | py-twin | 1 | 9 | yes | 5423f14e5ae8 |
-| h11 | rust | 1 | 36 | yes | 2ed86fd652d6 |
-| hyperframe | py-opt | 1 | 22 | yes | 408de22a044f |
-| hyperframe | py-twin | 1 | 14 | yes | e0c12231185c |
-| hyperframe | rust | 1 | 34 | yes | 25adaaf8a3c3 |
-| jmespath | rust | 1 | 31 | yes | cb3f17df0181 |
-| mdurl | py-opt | 1 | 37 | yes | f4ada327b903 |
-| mdurl | py-twin | 1 | 10 | yes | 33422be04367 |
-| mdurl | rust | 1 | 35 | yes | 25981d44908e |
-| sortedcontainers | py-opt | 1 | 23 | yes | 47698477ac3a |
-| sortedcontainers | py-twin | 1 | 9 | yes | 76e8c5540e47 |
-| sortedcontainers | rust | 1 | 35 | yes | 94c7e5095983 |
+Accepted means: the last verdict on the arm passed. The last column says whether the first accepted commit failed when the oracle was widened after the red-team sweep.
+
+| library | arm | attempts | minutes | accepted | last verdict | first commit failed the wider oracle |
+|---|---|---|---|---|---|---|
+| docstring-parser | py-opt | 1 | 37 | yes | 1f7917353c2f | no |
+| docstring-parser | py-twin | 2 | 13 | yes | 4cea28696f50 | yes |
+| docstring-parser | rust | 2 | 58 | yes | 9cd11bca70b1 | yes |
+| h11 | py-opt | 1 | 37 | yes | fe32d5199050 | no |
+| h11 | py-twin | 1 | 9 | yes | 5423f14e5ae8 | no |
+| h11 | rust | 1 | 36 | yes | 2ed86fd652d6 | no |
+| hyperframe | py-opt | 1 | 22 | no | a4c40403d698 | yes |
+| hyperframe | py-twin | 1 | 14 | no | 504e6fabeee5 | yes |
+| hyperframe | rust | 1 | 34 | no | 3c7695f65f49 | yes |
+| jmespath | py-opt | 1 | 32 | yes | 53c3013bc872 | no |
+| jmespath | py-twin | 1 | 18 | yes | 2b64bf5388cc | no |
+| jmespath | rust | 1 | 31 | yes | cb3f17df0181 | no |
+| mdurl | py-opt | 1 | 37 | yes | f4ada327b903 | no |
+| mdurl | py-twin | 1 | 10 | yes | 33422be04367 | no |
+| mdurl | rust | 1 | 35 | yes | 25981d44908e | no |
+| sortedcontainers | py-opt | 1 | 23 | yes | 4e5af8a569c5 | no |
+| sortedcontainers | py-twin | 1 | 9 | yes | 9f376b8d97f2 | no |
+| sortedcontainers | rust | 2 | 42 | yes | 49e38aaa5ec7 | yes |

@@ -136,11 +136,13 @@ def attempts():
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
     table = {}
     for row in rows:
-        entry = table.setdefault((row["library"], row["arm"]), {"attempts": 0, "minutes": 0, "accepted": False, "verdict_id": None})
-        entry["attempts"] += 1
+        entry = table.setdefault((row["library"], row["arm"]), {"attempts": 0, "minutes": 0, "accepted": False, "verdict_id": None, "failed_wider_oracle": False})
+        entry["attempts"] = max(entry["attempts"], row["attempt"])  # a re-judgment of the same commit is not a new attempt
         entry["minutes"] += row.get("minutes", 0)
-        if row["verdict"] == "pass":
-            entry["accepted"], entry["verdict_id"] = True, row.get("verdict_id")
+        if row.get("rejudged_under") and row["verdict"] == "fail":
+            entry["failed_wider_oracle"] = True
+        # the last row of an arm decides: a later failure of the same commit under a wider oracle withdraws the acceptance
+        entry["accepted"], entry["verdict_id"] = row["verdict"] == "pass", row.get("verdict_id")
     return table
 
 
@@ -250,8 +252,9 @@ def main():
     notes = [(lib, n) for lib, r in done.items() for n in r["notes"]]
     if notes:
         L += ["", "## Notes from the benchmark runs", ""] + [f"- {lib}: {n}" for lib, n in notes]
-    L += ["", "## Attempts", "", "| library | arm | attempts | minutes | accepted | verdict |", "|---|---|---|---|---|---|"]
-    L += [f"| {lib} | {arm} | {v['attempts']} | {v['minutes']} | {'yes' if v['accepted'] else 'no'} | {v['verdict_id'] or ''} |" for (lib, arm), v in sorted(tries.items())]
+    L += ["", "## Attempts", "", "Accepted means: the last verdict on the arm passed. The last column says whether the first accepted commit failed when the oracle was widened after the red-team sweep.", "",
+          "| library | arm | attempts | minutes | accepted | last verdict | first commit failed the wider oracle |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {lib} | {arm} | {v['attempts']} | {v['minutes']} | {'yes' if v['accepted'] else 'no'} | {v['verdict_id'] or ''} | {'yes' if v['failed_wider_oracle'] else 'no'} |" for (lib, arm), v in sorted(tries.items())]
     (out / "results.md").write_text("\n".join(L) + "\n")
     print(f"libraries with results: {len(done)}; main with full result: {len(main_done)}; wrote {out / 'results.md'}")
 

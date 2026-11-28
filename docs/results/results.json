@@ -23,8 +23,8 @@
   },
   "docstring-parser": {
    "original_statements": 933,
-   "rust_python_statements": 357,
-   "share": 0.38263665594855306
+   "rust_python_statements": 416,
+   "share": 0.44587352625937837
   },
   "sortedcontainers": {
    "original_statements": 1391,
@@ -35,6 +35,11 @@
    "original_statements": 440,
    "rust_python_statements": 205,
    "share": 0.4659090909090909
+  },
+  "jmespath": {
+   "original_statements": 977,
+   "rust_python_statements": 341,
+   "share": 0.3490276356192426
   }
  },
  "attempts": {
@@ -42,97 +47,127 @@
    "attempts": 1,
    "minutes": 35,
    "accepted": true,
-   "verdict_id": "25981d44908e"
+   "verdict_id": "25981d44908e",
+   "failed_wider_oracle": false
   },
   "mdurl/py-opt": {
    "attempts": 1,
    "minutes": 37,
    "accepted": true,
-   "verdict_id": "f4ada327b903"
+   "verdict_id": "f4ada327b903",
+   "failed_wider_oracle": false
   },
   "mdurl/py-twin": {
    "attempts": 1,
    "minutes": 10,
    "accepted": true,
-   "verdict_id": "33422be04367"
+   "verdict_id": "33422be04367",
+   "failed_wider_oracle": false
   },
   "h11/rust": {
    "attempts": 1,
    "minutes": 36,
    "accepted": true,
-   "verdict_id": "2ed86fd652d6"
+   "verdict_id": "2ed86fd652d6",
+   "failed_wider_oracle": false
   },
   "h11/py-opt": {
    "attempts": 1,
    "minutes": 37,
    "accepted": true,
-   "verdict_id": "fe32d5199050"
+   "verdict_id": "fe32d5199050",
+   "failed_wider_oracle": false
   },
   "h11/py-twin": {
    "attempts": 1,
    "minutes": 9,
    "accepted": true,
-   "verdict_id": "5423f14e5ae8"
+   "verdict_id": "5423f14e5ae8",
+   "failed_wider_oracle": false
   },
   "docstring-parser/rust": {
-   "attempts": 1,
-   "minutes": 39,
+   "attempts": 2,
+   "minutes": 58,
    "accepted": true,
-   "verdict_id": "b131827afa15"
+   "verdict_id": "9cd11bca70b1",
+   "failed_wider_oracle": true
   },
   "docstring-parser/py-opt": {
    "attempts": 1,
    "minutes": 37,
    "accepted": true,
-   "verdict_id": "cbcc9498c683"
+   "verdict_id": "1f7917353c2f",
+   "failed_wider_oracle": false
   },
   "docstring-parser/py-twin": {
-   "attempts": 1,
-   "minutes": 9,
+   "attempts": 2,
+   "minutes": 13,
    "accepted": true,
-   "verdict_id": "5bec019ae228"
+   "verdict_id": "4cea28696f50",
+   "failed_wider_oracle": true
   },
   "sortedcontainers/rust": {
-   "attempts": 1,
-   "minutes": 35,
+   "attempts": 2,
+   "minutes": 42,
    "accepted": true,
-   "verdict_id": "94c7e5095983"
+   "verdict_id": "49e38aaa5ec7",
+   "failed_wider_oracle": true
   },
   "sortedcontainers/py-opt": {
    "attempts": 1,
    "minutes": 23,
    "accepted": true,
-   "verdict_id": "47698477ac3a"
+   "verdict_id": "4e5af8a569c5",
+   "failed_wider_oracle": false
   },
   "sortedcontainers/py-twin": {
    "attempts": 1,
    "minutes": 9,
    "accepted": true,
-   "verdict_id": "76e8c5540e47"
+   "verdict_id": "9f376b8d97f2",
+   "failed_wider_oracle": false
   },
   "hyperframe/rust": {
    "attempts": 1,
    "minutes": 34,
-   "accepted": true,
-   "verdict_id": "25adaaf8a3c3"
+   "accepted": false,
+   "verdict_id": "3c7695f65f49",
+   "failed_wider_oracle": true
   },
   "hyperframe/py-opt": {
    "attempts": 1,
    "minutes": 22,
-   "accepted": true,
-   "verdict_id": "408de22a044f"
+   "accepted": false,
+   "verdict_id": "a4c40403d698",
+   "failed_wider_oracle": true
   },
   "hyperframe/py-twin": {
    "attempts": 1,
    "minutes": 14,
-   "accepted": true,
-   "verdict_id": "e0c12231185c"
+   "accepted": false,
+   "verdict_id": "504e6fabeee5",
+   "failed_wider_oracle": true
   },
   "jmespath/rust": {
    "attempts": 1,
    "minutes": 31,
    "accepted": true,
-   "verdict_id": "cb3f17df0181"
+   "verdict_id": "cb3f17df0181",
+   "failed_wider_oracle": false
+  },
+  "jmespath/py-opt": {
+   "attempts": 1,
+   "minutes": 32,
+   "accepted": true,
+   "verdict_id": "53c3013bc872",
+   "failed_wider_oracle": false
+  },
+  "jmespath/py-twin": {
+   "attempts": 1,
+   "minutes": 18,
+   "accepted": true,
+   "verdict_id": "2b64bf5388cc",
+   "failed_wider_oracle": false
   }
  }
 }
