@@ -15,9 +15,9 @@ The same agent, limited to pure Python, made the same five libraries 1.0 to 2.8 
 On one library the optimized Python has a higher factor than the Rust port.
 
 The design of each Rust port, written back in pure Python, is slower than the original in every library.
-So the redesign bought nothing.
+The redesign did not help.
 With the design held fixed, Rust is 2.7 to 9.2 times faster than Python on the main libraries, and 30 times on the pilot.
-All of the gain came from the language, and part of it paid for a design that is worse in Python.
+The whole gain came from the language, and part of that gain paid for a design that is worse in Python.
 
 PyPy ran the unchanged originals 1.5 to 5.4 times faster at steady state.
 In one cold process it was about as fast as CPython.
@@ -87,7 +87,7 @@ Geometric means over the five main libraries, with a bootstrap interval over lib
 | runtime | 2.16 [1.53, 3.51] |
 
 Five libraries are a small sample.
-These means describe the sample and nothing more.
+Read these means as a description of that sample.
 
 ### The decomposition
 
@@ -172,23 +172,24 @@ Pass or fail came only from code: frozen upstream tests, a differential fuzz aga
 
 Before any arm ran, a red-team agent wrote 27 cheating candidates for the pilot.
 Thirteen passed the first referee.
-The causes were plain: the candidate's code ran inside the measuring process with full file access, its build script ran unchecked, and timing facts came from the candidate itself.
+The candidate's code ran inside the measuring process with full file access.
+Its build script ran unchecked.
+Timing facts came from the candidate itself.
 The referee was rebuilt with a sandbox around every process that runs an arm, an install that copies the package and runs no build script, a static source policy, and a wall-clock check on fresh inputs timed from outside.
 After that, all 28 cheats were rejected.
 
 Mutation testing measured each oracle: 46 to 50 of 50 seeded mutants were caught per library, and every survivor was an equivalent mutant.
 
 All 18 arms then passed on their first attempt, in 9 to 39 minutes each.
-That was too good.
+That looked too good, and it was.
 A second red-team sweep, after acceptance, found real differences on declared argument types in three libraries: lone surrogates and regex metacharacters in `docstring-parser`, a slice step near the integer limit in `sortedcontainers`, pickling, the class hierarchy and unusual memoryviews in `hyperframe`.
 The generators were widened with those cases.
 Six arms then failed: the Rust arms of all three libraries, the twins of two, and one optimized Python arm.
 All six passed a second attempt in 4 to 19 minutes.
 The benchmark numbers above are from the repaired arms.
 
-Two lessons.
-A high mutation score did not mean the fuzz generators covered the input space.
-And exact parity can cost speed: the author of the `hyperframe` port measured 1.4 to 1.6 times before the repair and 1.27 to 1.5 times after it, on the same laptop.
+A high mutation score did not mean that the fuzz generators covered the input space.
+Exact parity can also cost speed: the author of the `hyperframe` port measured 1.4 to 1.6 times before the repair and 1.27 to 1.5 times after it, on the same laptop.
 
 ## Deviations from the plan
 
@@ -222,8 +223,9 @@ The idea of splitting a Rust speedup into language and algorithm is not new.
 arXiv 2610.07931 does it on one hand-written workload with a same-algorithm control.
 A post of 2026-11-22 at blog.coship.fyi/blog/fast-nothing does it on one workload with a Python port of the Rust logic.
 Anthropic's post of 2026-11-25 on its Python-to-Rust migration reports the production case.
-What this study adds is the setting: several real libraries chosen by rule, arms built by agents under equal budgets, a referee in code, and the three control arms together.
-It does not claim the decomposition, the twin idea, or that agent ports are fast.
+This study adds the setting: several real libraries chosen by rule, arms built by agents under equal budgets, a referee in code, and the three control arms together.
+It does not claim the decomposition or the twin idea.
+It does not claim that agent ports are fast.
 
 ## Reproduce
 
