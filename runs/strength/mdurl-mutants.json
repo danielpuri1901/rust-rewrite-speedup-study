@@ -1,0 +1,501 @@
+{
+ "library": "mdurl",
+ "seed": 0,
+ "fuzz_seeds": [
+  "1",
+  "2",
+  "3",
+  "4359786234841570851",
+  "3794491390518816587",
+  "8961647558973926207"
+ ],
+ "cases_per_seed": 3000,
+ "sites": 348,
+ "mutants": 50,
+ "upstream_tests": 188,
+ "caught": 47,
+ "caught_by_tests": 37,
+ "caught_by_fuzz": 47,
+ "strength": 0.94,
+ "survivors": [
+  {
+   "mutant": 24,
+   "file": "mdurl/_encode.py",
+   "line": 76,
+   "kind": "dropped statement",
+   "source": "i += 1  # JS for loop statement3",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 29,
+   "file": "mdurl/_parse.py",
+   "line": 94,
+   "kind": "constant",
+   "source": "\"gopher\": True,",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 48,
+   "file": "mdurl/_encode.py",
+   "line": 77,
+   "kind": "dropped statement",
+   "source": "continue",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  }
+ ],
+ "rows": [
+  {
+   "mutant": 0,
+   "file": "mdurl/_format.py",
+   "line": 27,
+   "kind": "dropped statement",
+   "source": "return result",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 1,
+   "file": "mdurl/_parse.py",
+   "line": 297,
+   "kind": "constant",
+   "source": "def url_parse(url: URL | str, *, slashes_denote_host: bool = False) -> URL:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 2,
+   "file": "mdurl/_decode.py",
+   "line": 102,
+   "kind": "dropped statement",
+   "source": "i += 3  # emulate JS for loop statement3",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 3,
+   "file": "mdurl/_encode.py",
+   "line": 55,
+   "kind": "dropped statement",
+   "source": "code = ord(string[i])",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 4,
+   "file": "mdurl/_parse.py",
+   "line": 180,
+   "kind": "comparison",
+   "source": "if host_end == -1:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 5,
+   "file": "mdurl/_parse.py",
+   "line": 277,
+   "kind": "dropped statement",
+   "source": "self.search = rest[qm:]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 6,
+   "file": "mdurl/_parse.py",
+   "line": 119,
+   "kind": "dropped statement",
+   "source": "rest = url",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 7,
+   "file": "mdurl/_encode.py",
+   "line": 70,
+   "kind": "comparison",
+   "source": "if code >= 0xD800 and code <= 0xDFFF:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 8,
+   "file": "mdurl/_parse.py",
+   "line": 271,
+   "kind": "comparison",
+   "source": "if hash != -1:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 9,
+   "file": "mdurl/_encode.py",
+   "line": 72,
+   "kind": "constant",
+   "source": "next_code = ord(string[i + 1])",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 10,
+   "file": "mdurl/_parse.py",
+   "line": 175,
+   "kind": "comparison",
+   "source": "if hec != -1 and (host_end == -1 or hec < host_end):",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 11,
+   "file": "mdurl/_decode.py",
+   "line": 86,
+   "kind": "constant",
+   "source": "b2 = int(seq[i + 4 : i + 6], 16)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 12,
+   "file": "mdurl/_parse.py",
+   "line": 149,
+   "kind": "dropped statement",
+   "source": "rest = rest[2:]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 13,
+   "file": "mdurl/_decode.py",
+   "line": 87,
+   "kind": "constant",
+   "source": "b3 = int(seq[i + 7 : i + 9], 16)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 14,
+   "file": "mdurl/_encode.py",
+   "line": 79,
+   "kind": "dropped statement",
+   "source": "i += 1  # JS for loop statement3",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 15,
+   "file": "mdurl/_decode.py",
+   "line": 82,
+   "kind": "dropped statement",
+   "source": "continue",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 16,
+   "file": "mdurl/_parse.py",
+   "line": 199,
+   "kind": "comparison",
+   "source": "if hec != -1 and (host_end == -1 or hec < host_end):",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 17,
+   "file": "mdurl/_encode.py",
+   "line": 34,
+   "kind": "dropped statement",
+   "source": "cache[ord(exclude[i])] = exclude[i]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 18,
+   "file": "mdurl/_parse.py",
+   "line": 225,
+   "kind": "dropped statement",
+   "source": "hostparts = self.hostname.split(\".\")",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 19,
+   "file": "mdurl/_parse.py",
+   "line": 235,
+   "kind": "dropped statement",
+   "source": "k = len(part)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 20,
+   "file": "mdurl/_decode.py",
+   "line": 90,
+   "kind": "comparison",
+   "source": "if (b2 & 0xC0) == 0x80 and (b3 & 0xC0) == 0x80 and (b4 & 0xC0) == 0x80:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 21,
+   "file": "mdurl/_encode.py",
+   "line": 79,
+   "kind": "constant",
+   "source": "i += 1  # JS for loop statement3",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 22,
+   "file": "mdurl/_decode.py",
+   "line": 84,
+   "kind": "comparison",
+   "source": "if (b1 & 0xF8) == 0xF0 and (i + 9 < l):",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 23,
+   "file": "mdurl/_decode.py",
+   "line": 53,
+   "kind": "comparison",
+   "source": "if (b1 & 0xE0) == 0xC0 and (i + 3 < l):",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 24,
+   "file": "mdurl/_encode.py",
+   "line": 76,
+   "kind": "dropped statement",
+   "source": "i += 1  # JS for loop statement3",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 25,
+   "file": "mdurl/_parse.py",
+   "line": 211,
+   "kind": "dropped statement",
+   "source": "self.parse_host(host)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 26,
+   "file": "mdurl/_parse.py",
+   "line": 200,
+   "kind": "dropped statement",
+   "source": "host_end = hec",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 27,
+   "file": "mdurl/_decode.py",
+   "line": 91,
+   "kind": "dropped statement",
+   "source": "all_bytes = bytes((b1, b2, b3, b4))",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 28,
+   "file": "mdurl/_encode.py",
+   "line": 73,
+   "kind": "constant",
+   "source": "if next_code >= 0xDC00 and next_code <= 0xDFFF:",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 29,
+   "file": "mdurl/_parse.py",
+   "line": 94,
+   "kind": "constant",
+   "source": "\"gopher\": True,",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 30,
+   "file": "mdurl/_encode.py",
+   "line": 62,
+   "kind": "constant",
+   "source": "i += 1  # JS for loop statement3",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 31,
+   "file": "mdurl/_parse.py",
+   "line": 149,
+   "kind": "constant",
+   "source": "rest = rest[2:]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 32,
+   "file": "mdurl/_parse.py",
+   "line": 267,
+   "kind": "constant",
+   "source": "self.hostname = self.hostname[1:-1]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 33,
+   "file": "mdurl/_decode.py",
+   "line": 62,
+   "kind": "constant",
+   "source": "result += \"\\ufffd\" * 2",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 34,
+   "file": "mdurl/_parse.py",
+   "line": 150,
+   "kind": "constant",
+   "source": "self.slashes = True",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 35,
+   "file": "mdurl/_parse.py",
+   "line": 98,
+   "kind": "constant",
+   "source": "\"ftp:\": True,",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 36,
+   "file": "mdurl/_parse.py",
+   "line": 192,
+   "kind": "dropped statement",
+   "source": "rest = rest[at_sign + 1 :]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 37,
+   "file": "mdurl/_encode.py",
+   "line": 82,
+   "kind": "dropped statement",
+   "source": "result += encode_uri_component(string[i])",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 38,
+   "file": "mdurl/_decode.py",
+   "line": 88,
+   "kind": "dropped statement",
+   "source": "b4 = int(seq[i + 10 : i + 12], 16)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 39,
+   "file": "mdurl/_parse.py",
+   "line": 125,
+   "kind": "constant",
+   "source": "if not slashes_denote_host and len(url.split(\"#\")) == 1:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 40,
+   "file": "mdurl/_decode.py",
+   "line": 43,
+   "kind": "dropped statement",
+   "source": "i = 0",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 41,
+   "file": "mdurl/_decode.py",
+   "line": 81,
+   "kind": "dropped statement",
+   "source": "i += 3  # emulate JS for loop statement3",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 42,
+   "file": "mdurl/_parse.py",
+   "line": 302,
+   "kind": "dropped statement",
+   "source": "return URL(",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 43,
+   "file": "mdurl/_parse.py",
+   "line": 199,
+   "kind": "constant",
+   "source": "if hec != -1 and (host_end == -1 or hec < host_end):",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 44,
+   "file": "mdurl/_parse.py",
+   "line": 237,
+   "kind": "comparison",
+   "source": "while j < k:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 45,
+   "file": "mdurl/_decode.py",
+   "line": 18,
+   "kind": "dropped statement",
+   "source": "decode_cache[exclude] = cache",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 46,
+   "file": "mdurl/_parse.py",
+   "line": 175,
+   "kind": "comparison",
+   "source": "if hec != -1 and (host_end == -1 or hec < host_end):",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 47,
+   "file": "mdurl/_parse.py",
+   "line": 289,
+   "kind": "dropped statement",
+   "source": "port = port_match.group()",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 48,
+   "file": "mdurl/_encode.py",
+   "line": 77,
+   "kind": "dropped statement",
+   "source": "continue",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 49,
+   "file": "mdurl/_encode.py",
+   "line": 85,
+   "kind": "dropped statement",
+   "source": "return result",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  }
+ ]
+}
