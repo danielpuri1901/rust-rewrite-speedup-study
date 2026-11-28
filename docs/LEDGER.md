@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | analysis script reworked for a design factor below 1
+- What: `scripts/analyze.py` now reports, per library, the five factors with the range over runs, a verdict per factor against the library's A/A noise band (faster, slower, not distinguishable), the decomposition in log2 units with an identity check, the pre-registered language share with a flag where it is not meaningful, factors per size and per benchmark, and the statement lines that each rust arm keeps in Python.
+- Why: the twins of the main libraries run slower than the originals in development numbers, so the design factor is below 1 and the language share exceeds 1. A share above 100% misleads, and the M3 research gate advised to lead with log2 terms that add up. On the pilot's smoke manifest the script gives total 15.0, design 0.54, language 30.1, and marks the share as not meaningful.
+- Next: fill it with real data from the benchmark block.
+
 ## [2026-11-28] feat | hyperframe complete; jmespath rust passed and held; M3 research gate
 - What: the referee passed `hyperframe-py-twin` (verdict `e0c12231185c`, 14 minutes) and `jmespath-rust` (verdict `cb3f17df0181`, commit `85c55ed`, 31 minutes, 992 tests, 9,000 fuzz cases), both with 0 hard and 0 soft. Four main libraries are complete. `jmespath-rust` stays on branch `worktree-agent-a357e0c9e1af3fa14` until `jmespath-py-opt` (started 18:11 UTC) is final. The M3 research gate wrote `docs/research/2026-11-28-m3-*.md`: novelty holds at the narrowed claim. A red-team sweep of the four complete main libraries is running.
 - Why: 15 verdicts, 15 passes on the first attempt. That is itself a finding to treat with care: either the briefs and fast checks make first-attempt passes easy, or the oracles are weaker than the mutants suggest. The twin implementer for `hyperframe` reported two divergences of the accepted rust arm that the referee does not see (`docs/HELD.md`), which supports the second reading for that library. The sweep is the check on this.
