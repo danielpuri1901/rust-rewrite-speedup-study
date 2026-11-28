@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | docstring-parser rust arm passed; held off main until its sibling is final
+- What: the referee passed `docstring-parser-rust` on commit `460593e` (verdict `b131827afa15`, 39 minutes, 254 tests, 18,000 fuzz cases, 0 hard and 0 soft). The attempt row and the verdict file are committed. The arm itself stays on its branch `worktree-agent-a346b8b77fc6b8ac9`. `sortedcontainers-rust` started at 16:26 UTC.
+- Why: the merge order rule keeps an accepted blind arm off `main` while its sibling still works, so that a retry of `docstring-parser-py-opt` could never start in a tree with the rust arm. The free slot went to the next library's rust arm, which is the long pole: its port has to drive live Python lists from Rust because the tests and the fuzz read the internal layout.
+- Next: verdict for `docstring-parser-py-opt`, then merge both and start `docstring-parser-py-twin`.
+
 ## [2026-11-28] feat | h11 complete: py-twin accepted; first main library has all arms
 - What: the referee passed `h11-py-twin` (verdict `5423f14e5ae8`, 9 minutes, 0 hard and 0 soft). `h11` now has `rust`, `py-opt` and `py-twin` accepted, all on the first attempt. `docstring-parser-py-opt` started at 15:56 UTC next to `docstring-parser-rust` (started 15:44 UTC).
 - Why: the twin copies the rust arm's Python layer and replaces the extension with `_core.py`, function by function. Its implementer saw it run 4 to 7 times slower than the original. If the benchmark confirms that, the Rust design is a worse design for Python on this library, the design factor is below 1, and the language factor is larger than the total speedup. That is a result the four-arm design could not show.

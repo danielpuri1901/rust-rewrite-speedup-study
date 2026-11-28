@@ -20,7 +20,9 @@ All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `ru
 Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
 ## In progress (M3)
-- `impl-docstring-parser-rust-1` started 15:44 UTC and `impl-docstring-parser-py-opt-1` started 15:56 UTC, 60 minute boxes, attempt 1. The rust arm is a hybrid with a limit of 466 statement lines in Python. Keep both off `main` until both are final.
+- `docstring-parser-rust`: PASSED, verdict `b131827afa15`, commit `460593e` on branch `worktree-agent-a346b8b77fc6b8ac9` (hybrid, 357 statement lines in Python). Not merged yet: merge it together with `docstring-parser-py-opt` when that arm is accepted or blocked (`git merge --squash <commit>`, trailers, tag `accepted/docstring-parser-rust`; the attempt row is already written).
+- `impl-docstring-parser-py-opt-1` started 15:56 UTC, 60 minute box, attempt 1.
+- `impl-sortedcontainers-rust-1` started 16:26 UTC, 60 minute box, attempt 1, hybrid limit 695 statement lines. `sortedcontainers-py-opt` has not started; start it when a slot is free and keep both off `main` until both are final.
 - Next in the queue: `docstring-parser-py-twin` after both blind arms are merged, then `sortedcontainers`, `hyperframe`, `jmespath`.
 - Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
 - M2 is closed except for the official pilot benchmark (the smoke run passed).
