@@ -1,0 +1,108 @@
+# h11 py-twin notes
+
+The Python layer of the Rust arm (`cases/h11/rust/python/h11/*.py`) is copied unchanged.
+`h11/_core.py` takes the place of the Rust extension `h11._core` and mirrors `src/lib.rs` function by function, in the same order.
+
+## Rust item to Python item
+
+- `HEADERS`, `LPE`, `RPE`, `REQUEST`, `INFO`, `RESPONSE`, `DATA`, `EOM` (GILOnceCell statics) -> module globals of the same names
+- `init` -> `init`
+- `get` -> direct read of the module global
+- `make_err` -> `make_err`
+- `lpe` -> `lpe`
+- `bytes_repr` -> `bytes_repr`
+- `bytearray_repr` -> `bytearray_repr`
+- `is_tchar` -> `is_tchar`
+- `is_vchar` -> `is_vchar`
+- `is_field_vchar` -> `is_field_vchar`
+- `is_ws` -> `is_ws`
+- `is_token` -> `is_token`
+- `strip_ws` -> `strip_ws`
+- `is_field_value` -> `is_field_value`
+- `title` -> `title`
+- `u8::is_ascii_digit`, `is_ascii_alphabetic`, `is_ascii_alphanumeric`, `is_ascii_hexdigit` -> functions of the same names
+- `bytesify` -> `bytesify`
+- `struct Normalizer` -> `class Normalizer` (`new` -> `__init__`, `push`, `finish`)
+- `header_row` -> `header_row`
+- `unpack2` -> `unpack2`
+- `normalize_pairs` -> `normalize_pairs`
+- `normalize_and_validate` -> `normalize_and_validate`
+- `comma_values` -> `comma_values` (same list fast path and generic path)
+- `get_comma_header` -> `get_comma_header`
+- `set_comma_header` -> `set_comma_header`
+- `version_lt_11` -> `version_lt_11`
+- `has_expect_100_continue` -> `has_expect_100_continue`
+- `struct ReceiveBuffer` -> `class ReceiveBuffer` (`buf` -> `buf_len` plus offset indexing, `advance`, `take_vec`, `clamp`, `at_most`, `next_line_raw`, `lines_raw`, `__iadd__`, `__bool__`, `__len__`, `__bytes__`, `maybe_extract_at_most`, `maybe_extract_next_line`, `maybe_extract_lines`, `is_next_line_obviously_invalid_request_line`)
+- `parse_header_line` -> `parse_header_line`
+- `decode_header_lines` -> `decode_header_lines` (the `take_while` count is `_leading_ws`)
+- `is_http_version` -> `is_http_version`
+- `parse_request_line` -> `parse_request_line`
+- `parse_status_line` -> `parse_status_line`
+- `obviously_invalid` -> `obviously_invalid`
+- `maybe_read_from_IDLE_client` -> `maybe_read_from_IDLE_client`
+- `maybe_read_from_SEND_RESPONSE_server` -> `maybe_read_from_SEND_RESPONSE_server`
+- `expect_nothing` -> `expect_nothing`
+- `OBJ_NEW`, `new_obj` -> `OBJ_NEW`, `new_obj`
+- `new_data` -> `new_data`
+- `new_eom` -> `new_eom`
+- `struct ContentLengthReader` -> `class ContentLengthReader`
+- `parse_chunk_header` -> `parse_chunk_header`
+- `struct ChunkedReader` -> `class ChunkedReader`
+- `struct Http10Reader` -> `class Http10Reader`
+- `obsolete_line_fold` -> `obsolete_line_fold`
+- `pybytes_of` -> `pybytes_of`
+- `write_headers` -> `write_headers`
+- `check_version_11` -> `check_version_11`
+- `write_request` -> `write_request`
+- `write_any_response` -> `write_any_response`
+- `enum Body` -> constants `BODY_CHUNKED`, `BODY_LENGTH`, `BODY_HTTP10` in a mutable `[tag, length]` list
+- `body_write` -> `body_write`
+- `struct ChunkedWriter` -> `class ChunkedWriter`
+- `struct ContentLengthWriter` -> `class ContentLengthWriter`
+- `struct Http10Writer` -> `class Http10Writer`
+- `_keep_alive` -> `_keep_alive`
+- `_body_framing` -> `_body_framing`
+- `OBJ_SETATTR`, `set_field` -> `OBJ_SETATTR`, `set_field`
+- `headers_arg` -> `headers_arg`
+- `init_request` -> `init_request`
+- `init_response` -> `init_response`
+- `init_data` -> `init_data`
+- `init_eom` -> `init_eom`
+- `clean_up_response` -> `clean_up_response`
+- `SENT` and the index constants `CLIENT` .. `CLOSED_EVENT` -> the same names
+- `init_state` -> `init_state`
+- `sent` -> `sent`
+- `sent_index` -> `sent_index`
+- `enum Ev` -> constants `EV_REQUEST` .. `EV_OTHER`
+- `ev_kind` -> `ev_kind`
+- `event_transition` -> `event_transition`
+- `state_transition` -> `state_transition`
+- `struct ConnectionState` -> `class ConnectionState` (`fire_state`, `fire_event`, `new` -> `__init__`, `process_error`, `process_keep_alive_disabled`, `process_client_switch_proposal`, `process_event`, `_fire_state_triggered_transitions`, `start_next_cycle`)
+- `READERS`, `WRITERS`, `init_io` -> the same names
+- `cstate_states` -> `cstate_states`
+- `get_io_object` -> `get_io_object`
+- `respond_to_state_changes` -> `respond_to_state_changes`
+- `respond_our` -> `respond_our`
+- `respond_their` -> `respond_their`
+- `process_event` -> `process_event`
+- `NEED_DATA`, `PAUSED`, `init_flow` -> the same names
+- `process_error` -> `process_error`
+- `next_event_inner` -> `next_event_inner`
+- `next_event` -> `next_event`
+- `send_inner` -> `send_inner`
+- `send_with_data_passthrough` -> `send_with_data_passthrough`
+- `send` -> `send`
+- `#[pymodule] _core` -> the module `h11/_core.py`
+
+## Where the twin differs and why
+
+- Slices: a Rust `&data[start..]` is a free view. Python has no free sub-slice of a `bytearray` that still lets the buffer grow, so `ReceiveBuffer` keeps the offset `start` and indexes `data` directly. Smaller sub-slices (`line[:colon]`, `out[s..e]`) are copies in Python.
+- Rust standard slice methods map to the matching built-in methods: `windows(2).position` and `iter().position` -> `bytearray.find`, `split` -> `bytes.split`, `to_ascii_lowercase` -> `bytes.lower`, `Vec::drain(..n)` -> `del data[:n]`, `Vec::dedup` after `sort` -> a loop that drops repeats. Hand-written Rust loops stay Python loops.
+- `GILOnceCell` statics -> module globals assigned once with a `global` statement (the first value wins, as with `GILOnceCell::set`).
+- `#[pyclass(module = ...)]` -> `__module__` set in the class body; `__slots__` so instances have no `__dict__`, like a pyclass.
+- `match` on `(role, state, ev, pair)` -> an `if` chain in the same arm order; `matches!(c, ...)` -> tuple membership.
+- `enum Body` with `Length(i128)` -> a mutable `[tag, length]` list. `ContentLengthWriter` writes the length back in `finally`, because the Rust code stores it back even when `body_write` returns an error.
+- `Cow` in `decode_header_lines`: Python slices are already owned copies, so a continuation line extends the copy in place.
+- pyo3 argument extraction is not reproduced: no `OverflowError` for `i128`/`isize` arguments, no strict `bytes` check for `&[u8]` names, no strict `bool` setter for `keep_alive`, no `downcast` to `ReceiveBuffer`/`ConnectionState`. Python ints have no bound, so the `isize::MAX` clamp is kept as an explicit constant `ISIZE_MAX`.
+- `Vec::clear` keeps capacity in Rust; `bytearray.clear` frees it in Python.
+- Errors re-raised inside an `except` block get Python exception chaining (`__context__`), which the Rust `PyErr` path does not set; class, message and attributes are the same.
