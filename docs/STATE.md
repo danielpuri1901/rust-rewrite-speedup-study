@@ -23,8 +23,9 @@ Referee now: `referee-v3` at the commit in `oracle.lock` (oracles for `mdurl`, `
 ## In progress
 - M2 is closed except for the official pilot benchmark: research gate done (novelty narrowed), red-team sweep done (findings in `docs/HELD.md`), retro written in `docs/LEDGER.md`. No rerun of the pilot.
 - M3: `impl-h11-py-opt-1` and `impl-h11-rust-1` started 15:04 UTC, 60 minute boxes, attempt 1. The rust brief allows a hybrid with at most 411 statement lines in Python.
-- A benchmark smoke run for `mdurl` is running under load (not a result). Staged arms: `$TMPDIR/bench-arms-mdurl` with `SOURCE.json`.
-- Helper `oracle-hyperframe` writes `oracle/hyperframe/` in the referee repository (uncommitted until checked). `jmespath` has no oracle yet.
+- The benchmark smoke run for `mdurl` passed (6 arms, 9 benchmarks, 0 problems, 7 minutes, under load, not a result). Staged arms: `$TMPDIR/bench-arms-mdurl` with `SOURCE.json`; restage from `main` if the folder is gone.
+- The `hyperframe` oracle is verified at referee commit `40aa2dc`, after the tag. Helper `oracle-jmespath` writes `oracle/jmespath/` (uncommitted until checked). Tag `referee-v4` when it is checked and no verdict is pending, then update `oracle.lock`.
+- Public workload samples exist for `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`.
 
 ## Next
 1. When an `h11` arm reports: `scripts/referee.sh h11 <arm> <commit>`. Keep an accepted arm on its branch until the sibling arm is accepted or blocked (merge order rule), then squash both, tag, attempt rows. Then `h11-py-twin` (30 minutes).

@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] infra | benchmark pipeline proven on the pilot; samples and oracles for the main libraries
+- What: a smoke run of the referee's `bench` command timed all six arms of `mdurl` on the laptop in 7 minutes with 0 problems. Runnable public workload samples now exist for `h11`, `docstring-parser`, `sortedcontainers` and `hyperframe` (`cases/<library>/workloads-sample.py`). The `hyperframe` oracle is verified in the referee repository (50 of 50 mutants, commit `40aa2dc`, after the tag `referee-v3`). A helper writes the `jmespath` oracle.
+- Why: the smoke run ran while agents worked, so its numbers are not results; it proves that builds, digests, the wall-clock check and the manifest work with a rust arm. It showed on the pilot: rust 6 to 64 times the original, `py-opt` 1.7 to 15 times, `py-twin` between 0.3 and 1.3 times, PyPy between 0.24 and 3.9 times. If the quiet runs agree, the pilot's speedup is almost all language, and prediction 2 (stay factor under 2) fails on the pilot. The samples give implementers a way to measure without reading the referee.
+- Next: verdicts for the `h11` arms; tag `referee-v4` once the `jmespath` oracle is checked; quiet benchmark runs.
+
 ## [2026-11-28] decision | M2 retro: what the loop got wrong, and what changed
 - What: the pilot `mdurl` has all three built arms accepted on the first attempt (`rust` 35 minutes, `py-opt` 37, `py-twin` 10). The red-team sweep ran about 9.5 million cases per arm and found no divergence on declared types; 11 scripted divergences of the `rust` arm on undeclared types and `str` subclasses are in `docs/HELD.md`. The referee is at `referee-v3`. `h11-py-opt` and `h11-rust` started at 15:04 UTC.
 - Why, as a list of what went wrong and the rule that came out of it:
