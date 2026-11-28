@@ -5,6 +5,11 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-28] Two divergences in the accepted `hyperframe` arms that the referee does not see
+- What: the implementer of `hyperframe-py-twin` reported that the accepted `rust` arm, and the twin that mirrors it, differ from the original in two ways that the referee's generators do not reach. First, a frame header passed as a `memoryview` with the signed-byte format `b` raises `TypeError`, where the original parses it. Second, the frame and flag classes have an extra base class (`FrameBase`, `FlagsBase`) in their class hierarchy.
+- Draft: add to `oracle/hyperframe/fuzz.py` a case that passes headers as `memoryview(...).cast("b")` and a case that records `type(frame).__mro__` names; rerun the verdicts of the three `hyperframe` arms. If the `rust` arm then fails, it needs another attempt and so does its twin.
+- Why held: the oracle of a library does not change after its arms started, and the definition of correct does not change during an unattended run (rule 2). The write-up lists this as a known gap of the `hyperframe` oracle. The orchestrator did not reproduce the two cases itself; they come from the implementer's report.
+
 ## [2026-11-28] Scope of parity: `str` subclasses and undeclared argument types
 - What: the red-team sweep of the accepted `mdurl` arms ran about 9.5 million cases per arm. With the declared argument types (exact `str`, `bool`, `URL`) neither arm differs from the original. The `rust` arm differs in 11 scripted cases that pass a `str` subclass with overridden methods (`strip`, `__len__`, `__getitem__`, `encode`), or `None`, a tuple or bytes where `str` is declared, or an object whose `bool()` changes between calls. `py-opt` matches the original on all of them, because it sends every non-exact type through the original's code.
 - Draft: `runs/redteam/mdurl/README.md` lists each case with input, expected and got; one script per finding sits next to it.
