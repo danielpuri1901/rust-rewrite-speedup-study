@@ -1,0 +1,100 @@
+{
+ "pass": true,
+ "mode": "full",
+ "library": "mdurl",
+ "arm": "py-twin",
+ "commit": "aa6fe53d4738a29d1d327b223c88a08ea8c40cf4",
+ "referee": {
+  "tag": "referee-v1",
+  "commit": "97231c2b58776602d25be83b6117fa0f2ace25c3"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "4870938040603731804",
+   "5602068666357800922",
+   "5747885111194114684"
+  ],
+  "timing": "3747121322776561719"
+ },
+ "cases_per_seed": 3000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 188,
+  "fuzz_cases": 18000,
+  "hard": 0,
+  "soft": 120
+ },
+ "failed_checks": [],
+ "first_divergence": null,
+ "timing": {
+  "candidate_seconds": {
+   "encode-S": 3.0946146551968923e-06,
+   "encode-M": 0.0001008208417943024,
+   "encode-L": 0.003126686187897576,
+   "decode-S": 3.4143689582322168e-06,
+   "decode-M": 9.462438958962593e-05,
+   "decode-L": 0.0030354257960425457,
+   "parse_format-S": 1.3225819813555972e-05,
+   "parse_format-M": 6.725685591391084e-05,
+   "parse_format-L": 0.0015515345075982623
+  },
+  "original_seconds": {
+   "encode-S": 4.992853792629148e-06,
+   "encode-M": 0.00017147762014246837,
+   "encode-L": 0.005430281249573454,
+   "decode-S": 4.974707277227708e-06,
+   "decode-M": 0.00014191996376666793,
+   "decode-L": 0.004722470061096828,
+   "parse_format-S": 5.779156978746869e-06,
+   "parse_format-M": 1.987025952132626e-05,
+   "parse_format-L": 0.0003613518865677179
+  },
+  "candidate_wall": {
+   "encode-S": 4.843821258982644e-06,
+   "encode-M": 0.0001601516457449179,
+   "encode-L": 0.004493160832983752,
+   "decode-S": 4.798328739125282e-06,
+   "decode-M": 0.0001416995102481451,
+   "decode-L": 0.0039438730602463085,
+   "parse_format-S": 1.7400338749866932e-05,
+   "parse_format-M": 7.478293747408316e-05,
+   "parse_format-L": 0.0015579650000048181
+  },
+  "original_wall": {
+   "encode-S": 4.385997499339283e-06,
+   "encode-M": 0.00021568120853044092,
+   "encode-L": 0.007524803893174976,
+   "decode-S": 5.369784591021016e-06,
+   "decode-M": 0.00016251736474805513,
+   "decode-L": 0.005217959173023701,
+   "parse_format-S": 7.5904262496624145e-06,
+   "parse_format-M": 2.537718747043982e-05,
+   "parse_format-L": 0.00047713694628328087
+  },
+  "first_call": {
+   "candidate": {
+    "encode-S": 0.0029010410653427243,
+    "decode-S": -0.0006105819484218955,
+    "parse_format-S": -0.002574334153905511
+   },
+   "original": {
+    "encode-S": -0.003325417870655656,
+    "decode-S": 0.0008799579227343202,
+    "parse_format-S": 0.0037196659250184894
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.0541,
+   "original": 0.071
+  }
+ },
+ "failing_checks": 0,
+ "fingerprint": "9e315c02fcaa",
+ "id": "33422be04367"
+}
