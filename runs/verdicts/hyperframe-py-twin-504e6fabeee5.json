@@ -1,0 +1,131 @@
+{
+ "pass": false,
+ "mode": "full",
+ "library": "hyperframe",
+ "arm": "py-twin",
+ "commit": "56284fa895137a7c2f33f12e97cfef6d35e67564",
+ "referee": {
+  "tag": "referee-v7",
+  "commit": "afe06261933687e502e201372a9344cdc1b26c85"
+ },
+ "sandbox": true,
+ "seeds": {
+  "public": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fresh": [
+   "5918844321164797145",
+   "6702514688792541590",
+   "5323907918811572122"
+  ],
+  "timing": "7859590227504532079"
+ },
+ "cases_per_seed": 2000,
+ "counts": {
+  "tests_failed": 0,
+  "tests_total": 109,
+  "fuzz_cases": 12000,
+  "hard": 789,
+  "soft": 0
+ },
+ "failed_checks": [
+  {
+   "check": "fuzz",
+   "detail": "789 hard divergences"
+  }
+ ],
+ "first_divergence": {
+  "seed": "1",
+  "index": 178,
+  "case": [
+   "list",
+   [
+    [
+     "str",
+     "'mro'"
+    ]
+   ]
+  ],
+  "expected": [
+   "ok",
+   [
+    "str",
+    "'[[\"DataFrame\",[\"DataFrame\",\"Padding\",\"Frame\",\"object\"]],[\"HeadersFrame\",[\"HeadersFrame\",\"Padding\",\"Priority\",\"Frame\",\"object\"]],[\"PriorityFrame\",[\"PriorityFrame\",\"Priority\",\"Frame\",\"object\"]],[\"RstStreamFrame\",[\"RstStreamFrame\",\"Frame\",\"object\"]],[\"SettingsFrame\",[\"SettingsFrame\",\"Frame\",\"object\"]],[\"PushPromiseFrame\",[\"PushPromiseFrame\",\"Padding\",\"Frame\",\"object\"]],[\"PingFrame\",[\"PingFrame\",\"Frame\",\"object\"]],[\"GoAwayFrame\",[\"GoAwayFrame\",\"Frame\",\"object\"]],[\"WindowUpdateFrame\",[\"WindowUpdateFrame\",\"Frame\",\"object\"]],[\"ContinuationFrame\",[\"ContinuationFrame\",\"Frame\",\"object\"]],[\"AltSvcFrame\",[\"AltSvcFrame\",\"Frame\",\"object\"]],[\"ExtensionFrame\",[\"ExtensionFrame\",\"Frame\",\"object\"]],[\"Frame\",[\"Frame\",\"object\"]],[\"Padding\",[\"Padding\",\"object\"]],[\"Priority\",[\"Priority\",\"object\"]],[\"Flags\",[\"Flags\",\"MutableSet\",\"Set\",\"Collection\",\"Sized\",\"Iterable\",\"Container\",\"object\"]],[\"Flag\",[\"Flag\",\"tuple\",\"object\"]],[\"HyperframeError\",[\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"UnknownFrameError\",[\"UnknownFrameError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidPaddingError\",[\"InvalidPaddingError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidFrameError\",[\"InvalidFrameError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidDataError\",[\"InvalidDataError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"ok\",[\"list\",[[\"str\",\"DataFrame\"],[\"str\",\"Padding\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"HeadersFrame\"],[\"str\",\"Padding\"],[\"str\",\"Priority\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"PriorityFrame\"],[\"str\",\"Priority\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"RstStreamFrame\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"ok\",[\"list\",[[\"str\",\"PushPromiseFrame\"],[\"str\",\"Padding\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"ok\",[\"list\",[[\"str\",\"WindowUpdateFrame\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"ContinuationFrame\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"AltSvcFrame\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"ExtensionFrame\"],[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Frame\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"UnknownFrameError\"],[\"str\",\"HyperframeError\"],[\"str\",\"Exception\"],[\"str\",\"BaseException\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]]]'"
+   ]
+  ],
+  "got": [
+   "ok",
+   [
+    "str",
+    "'[[\"DataFrame\",[\"DataFrame\",\"Padding\",\"Frame\",\"FrameBase\",\"object\"]],[\"HeadersFrame\",[\"HeadersFrame\",\"Padding\",\"Priority\",\"Frame\",\"FrameBase\",\"object\"]],[\"PriorityFrame\",[\"PriorityFrame\",\"Priority\",\"Frame\",\"FrameBase\",\"object\"]],[\"RstStreamFrame\",[\"RstStreamFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"SettingsFrame\",[\"SettingsFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"PushPromiseFrame\",[\"PushPromiseFrame\",\"Padding\",\"Frame\",\"FrameBase\",\"object\"]],[\"PingFrame\",[\"PingFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"GoAwayFrame\",[\"GoAwayFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"WindowUpdateFrame\",[\"WindowUpdateFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"ContinuationFrame\",[\"ContinuationFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"AltSvcFrame\",[\"AltSvcFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"ExtensionFrame\",[\"ExtensionFrame\",\"Frame\",\"FrameBase\",\"object\"]],[\"Frame\",[\"Frame\",\"FrameBase\",\"object\"]],[\"Padding\",[\"Padding\",\"FrameBase\",\"object\"]],[\"Priority\",[\"Priority\",\"FrameBase\",\"object\"]],[\"Flags\",[\"Flags\",\"FlagsBase\",\"MutableSet\",\"Set\",\"Collection\",\"Sized\",\"Iterable\",\"Container\",\"object\"]],[\"Flag\",[\"Flag\",\"tuple\",\"object\"]],[\"HyperframeError\",[\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"UnknownFrameError\",[\"UnknownFrameError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidPaddingError\",[\"InvalidPaddingError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidFrameError\",[\"InvalidFrameError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"InvalidDataError\",[\"InvalidDataError\",\"HyperframeError\",\"Exception\",\"BaseException\",\"object\"]],[\"ok\",[\"list\",[[\"str\",\"DataFrame\"],[\"str\",\"Padding\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"HeadersFrame\"],[\"str\",\"Padding\"],[\"str\",\"Priority\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"PriorityFrame\"],[\"str\",\"Priority\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"RstStreamFrame\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"ok\",[\"list\",[[\"str\",\"PushPromiseFrame\"],[\"str\",\"Padding\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"exc\",\"InvalidDataError\"],[\"ok\",[\"list\",[[\"str\",\"WindowUpdateFrame\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"ContinuationFrame\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"AltSvcFrame\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"ExtensionFrame\"],[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Frame\"],[\"str\",\"FrameBase\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"UnknownFrameError\"],[\"str\",\"HyperframeError\"],[\"str\",\"Exception\"],[\"str\",\"BaseException\"],[\"str\",\"object\"]]]],[\"ok\",[\"list\",[[\"str\",\"Flags\"],[\"str\",\"FlagsBase\"],[\"str\",\"MutableSet\"],[\"str\",\"Set\"],[\"str\",\"Collection\"],[\"str\",\"Sized\"],[\"str\",\"Iterable\"],[\"str\",\"Container\"],[\"str\",\"object\"]]]]]'"
+   ]
+  ]
+ },
+ "timing": {
+  "candidate_seconds": {
+   "parse_stream-S": 1.26411998309095e-05,
+   "parse_stream-M": 0.00037514510131586576,
+   "parse_stream-L": 0.012115150995668955,
+   "serialize_mixed-S": 9.147389775421289e-06,
+   "serialize_mixed-M": 0.000304668049011525,
+   "serialize_mixed-L": 0.00956922131445026,
+   "roundtrip_data-S": 2.110829676382764e-05,
+   "roundtrip_data-M": 0.0006901945002937282,
+   "roundtrip_data-L": 0.021846849005669355
+  },
+  "original_seconds": {
+   "parse_stream-S": 6.720937008708461e-06,
+   "parse_stream-M": 0.00021374487096181838,
+   "parse_stream-L": 0.006630520809267182,
+   "serialize_mixed-S": 6.3174844981972456e-06,
+   "serialize_mixed-M": 0.00020248502551112324,
+   "serialize_mixed-L": 0.006389705820765812,
+   "roundtrip_data-S": 1.3385731932658018e-05,
+   "roundtrip_data-M": 0.0004347517929090827,
+   "roundtrip_data-L": 0.013752119877608493
+  },
+  "candidate_wall": {
+   "parse_stream-S": 1.2280269443160958e-05,
+   "parse_stream-M": 0.00038860009220014846,
+   "parse_stream-L": 0.012689822728068314,
+   "serialize_mixed-S": 9.947223154207071e-06,
+   "serialize_mixed-M": 0.0003112403705664393,
+   "serialize_mixed-L": 0.009933806073174558,
+   "roundtrip_data-S": 2.3253313909905654e-05,
+   "roundtrip_data-M": 0.0007181587039182583,
+   "roundtrip_data-L": 0.023120849238793283
+  },
+  "original_wall": {
+   "parse_stream-S": 6.907993534372912e-06,
+   "parse_stream-M": 0.00021554062550421804,
+   "parse_stream-L": 0.006775783309289678,
+   "serialize_mixed-S": 6.476732400349445e-06,
+   "serialize_mixed-M": 0.0002099243521742109,
+   "serialize_mixed-L": 0.006490606818856164,
+   "roundtrip_data-S": 1.3828464799250165e-05,
+   "roundtrip_data-M": 0.0004456325927619926,
+   "roundtrip_data-L": 0.014321341655555774
+  },
+  "first_call": {
+   "candidate": {
+    "parse_stream-S": 0.0002620419254526496,
+    "serialize_mixed-S": -0.010172001086175442,
+    "roundtrip_data-S": -0.0004109570290893316
+   },
+   "original": {
+    "parse_stream-S": 0.0007214590441435575,
+    "serialize_mixed-S": 0.00019104115199297667,
+    "roundtrip_data-S": 0.0015305420383810997
+   }
+  },
+  "import_seconds": {
+   "candidate": 0.024,
+   "original": 0.0276
+  }
+ },
+ "failing_checks": 789,
+ "fingerprint": "e8d72de675c0",
+ "id": "504e6fabeee5"
+}
