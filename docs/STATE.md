@@ -20,9 +20,10 @@ Verdict files are in `runs/verdicts/`. Referee: `referee-v1` at `97231c2`, locke
 
 ## In progress (milestone M2, pilot `mdurl`)
 - `impl-mdurl-py-twin-1` started 14:52 UTC, 30 minute box, attempt 1. Its brief is `prompts/worker.md` with the py-twin rules (follow `cases/mdurl/rust/src/lib.rs` function by function, write `NOTES.md`).
-- `research-m2` writes the two M2 research reports. `redteam-mdurl-sweep` hunts divergences in the accepted arms and writes findings to `runs/redteam/mdurl/`.
+- M2 research gate: done, novelty narrowed; see the newest entry in `docs/DECISIONS.md` (claim wording, merge order for sibling arms, ranges for three repeats).
+- `redteam-mdurl-sweep` hunts divergences in the accepted arms and writes findings to `runs/redteam/mdurl/`.
 - Helper `oracle-hyperframe` writes `oracle/hyperframe/` in the referee repository (uncommitted until checked).
-- Referee repository `main` is at `4e96ba0`, past the tag: verified oracles for `h11` (46 of 50 mutants) and `sortedcontainers` (49 of 50). `docstring-parser` is in the tag (47 of 50). `jmespath` has no oracle yet.
+- Referee repository `main` is at `8fde70a`, past the tag: verified oracles for `h11` (46 of 50 mutants) and `sortedcontainers` (49 of 50). `docstring-parser` is in the tag (47 of 50). `jmespath` has no oracle yet.
 
 ## Next
 1. When `py-twin` reports: `scripts/referee.sh mdurl py-twin <commit>`, then accept or retry as for the other arms.

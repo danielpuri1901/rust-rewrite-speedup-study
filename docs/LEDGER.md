@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] decision | M2 research gate: novelty narrowed, claim and controls adjusted
+- What: two reports in `docs/research/2026-11-28-m2-*.md`. A decision entry narrows the claim and adds three controls. `scripts/analyze.py` shows the range over runs when there are fewer than five. The referee's benchmark manifest records power source and thermal state on macOS (referee commit `8fde70a`, after the tag).
+- Why: the gate found a post of 2026-11-22 that used a Python port of Rust logic as a control on one workload without a referee. The idea of a same-design control is therefore not new; the multi-library, refereed, fixed-budget setting still is, as far as two checks can tell. The merge-order rule closes a real leak: a retry of one blind arm would otherwise start in a tree that holds its accepted sibling.
+- Next: finish the pilot (py-twin verdict, three laptop benchmark runs), read the red-team sweep, write the M2 retro.
+
 ## [2026-11-28] feat | pilot: mdurl rust and py-opt arms accepted on the first attempt
 - What: the referee passed `mdurl-rust` (verdict `25981d44908e`, 35 minutes) and `mdurl-py-opt` (verdict `f4ada327b903`, 37 minutes). Both were squashed to `main` with trailers and tagged `accepted/mdurl-rust` and `accepted/mdurl-py-opt`. Attempt rows are in `runs/attempts.jsonl`. The `sortedcontainers` oracle was verified and committed to the referee (49 of 50 mutants).
 - Why: both arms ran blind to each other under equal 60 minute boxes. The implementers' own numbers suggest a large stay factor for `py-opt` (up to 16 times at the largest size), which runs against prediction 2; only the benchmark runs decide that. The rust arm has 130 soft divergences, which are exception messages that differ while the class matches; the design counts those as soft.
