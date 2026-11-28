@@ -1,0 +1,510 @@
+{
+ "library": "h11",
+ "seed": 0,
+ "fuzz_seeds": [
+  "1",
+  "2",
+  "3",
+  "4774768955171150698",
+  "8619372766207490789",
+  "881363910145504044"
+ ],
+ "cases_per_seed": 2000,
+ "sites": 550,
+ "mutants": 50,
+ "upstream_tests": 78,
+ "caught": 46,
+ "caught_by_tests": 40,
+ "caught_by_fuzz": 45,
+ "strength": 0.92,
+ "survivors": [
+  {
+   "mutant": 16,
+   "file": "h11/_headers.py",
+   "line": 147,
+   "kind": "constant",
+   "source": "headers: Union[Headers, HeaderTypes], _parsed: bool = False",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 26,
+   "file": "h11/_receivebuffer.py",
+   "line": 92,
+   "kind": "constant",
+   "source": "search_start_index = max(0, self._next_line_search - 1)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 28,
+   "file": "h11/_events.py",
+   "line": 128,
+   "kind": "constant",
+   "source": "@dataclass(init=False, frozen=True)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 45,
+   "file": "h11/_connection.py",
+   "line": 565,
+   "kind": "dropped statement",
+   "source": "return None",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  }
+ ],
+ "rows": [
+  {
+   "mutant": 0,
+   "file": "h11/_readers.py",
+   "line": 189,
+   "kind": "constant",
+   "source": "self._reading_trailer = True",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 1,
+   "file": "h11/_receivebuffer.py",
+   "line": 110,
+   "kind": "dropped statement",
+   "source": "self._extract(1)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 2,
+   "file": "h11/_connection.py",
+   "line": 318,
+   "kind": "dropped statement",
+   "source": "self._respond_to_state_changes(old_states, event)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 3,
+   "file": "h11/_headers.py",
+   "line": 111,
+   "kind": "comparison",
+   "source": "return list(self) == list(other)  # type: ignore",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 4,
+   "file": "h11/_writers.py",
+   "line": 58,
+   "kind": "dropped statement",
+   "source": "write(b\"HTTP/1.1 %s %s\\r\\n\" % (status_bytes, response.reason))",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 5,
+   "file": "h11/_state.py",
+   "line": 339,
+   "kind": "comparison",
+   "source": "if self.states[CLIENT] is MIGHT_SWITCH_PROTOCOL:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 6,
+   "file": "h11/_receivebuffer.py",
+   "line": 100,
+   "kind": "dropped statement",
+   "source": "idx = partial_idx + 2",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 7,
+   "file": "h11/_readers.py",
+   "line": 47,
+   "kind": "dropped statement",
+   "source": "match = obs_fold_re.match(line)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 8,
+   "file": "h11/_state.py",
+   "line": 284,
+   "kind": "comparison",
+   "source": "if server_switch_event not in self.pending_switch_proposals:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 9,
+   "file": "h11/_readers.py",
+   "line": 84,
+   "kind": "constant",
+   "source": "request_line_re, lines[0], \"illegal request line: {!r}\", lines[0]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 10,
+   "file": "h11/_events.py",
+   "line": 315,
+   "kind": "constant",
+   "source": "@dataclass(init=False, frozen=True)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 11,
+   "file": "h11/_util.py",
+   "line": 90,
+   "kind": "dropped statement",
+   "source": "msg = msg.format(*format_args)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 12,
+   "file": "h11/_connection.py",
+   "line": 555,
+   "kind": "comparison",
+   "source": "if type(event) is Response:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 13,
+   "file": "h11/_headers.py",
+   "line": 202,
+   "kind": "dropped statement",
+   "source": "saw_transfer_encoding = True",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 14,
+   "file": "h11/_connection.py",
+   "line": 556,
+   "kind": "dropped statement",
+   "source": "event = self._clean_up_response_headers_for_sending(event)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 15,
+   "file": "h11/_connection.py",
+   "line": 539,
+   "kind": "comparison",
+   "source": "if data_list is None:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 16,
+   "file": "h11/_headers.py",
+   "line": 147,
+   "kind": "constant",
+   "source": "headers: Union[Headers, HeaderTypes], _parsed: bool = False",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 17,
+   "file": "h11/_writers.py",
+   "line": 66,
+   "kind": "comparison",
+   "source": "elif type(event) is EndOfMessage:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 18,
+   "file": "h11/_connection.py",
+   "line": 645,
+   "kind": "dropped statement",
+   "source": "headers = set_comma_header(headers, b\"transfer-encoding\", [b\"chunked\"])",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 19,
+   "file": "h11/_readers.py",
+   "line": 124,
+   "kind": "dropped statement",
+   "source": "self._length = length",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 20,
+   "file": "h11/_connection.py",
+   "line": 562,
+   "kind": "dropped statement",
+   "source": "writer = self._writer",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 21,
+   "file": "h11/_connection.py",
+   "line": 313,
+   "kind": "comparison",
+   "source": "if type(event) in (InformationalResponse, Response):",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 22,
+   "file": "h11/_readers.py",
+   "line": 129,
+   "kind": "dropped statement",
+   "source": "return EndOfMessage()",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 23,
+   "file": "h11/_state.py",
+   "line": 348,
+   "kind": "dropped statement",
+   "source": "joint_state = (self.states[CLIENT], self.states[SERVER])",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 24,
+   "file": "h11/_connection.py",
+   "line": 603,
+   "kind": "comparison",
+   "source": "assert type(response) is Response",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 25,
+   "file": "h11/_readers.py",
+   "line": 217,
+   "kind": "dropped statement",
+   "source": "return None",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 26,
+   "file": "h11/_receivebuffer.py",
+   "line": 92,
+   "kind": "constant",
+   "source": "search_start_index = max(0, self._next_line_search - 1)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 27,
+   "file": "h11/_readers.py",
+   "line": 153,
+   "kind": "dropped statement",
+   "source": "self._bytes_to_discard = b\"\"",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 28,
+   "file": "h11/_events.py",
+   "line": 128,
+   "kind": "constant",
+   "source": "@dataclass(init=False, frozen=True)",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 29,
+   "file": "h11/_receivebuffer.py",
+   "line": 109,
+   "kind": "constant",
+   "source": "if self._data[:1] == b\"\\n\":",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 30,
+   "file": "h11/_writers.py",
+   "line": 112,
+   "kind": "dropped statement",
+   "source": "write(b\"0\\r\\n\")",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 31,
+   "file": "h11/_headers.py",
+   "line": 163,
+   "kind": "dropped statement",
+   "source": "name = bytesify(name)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 32,
+   "file": "h11/_connection.py",
+   "line": 193,
+   "kind": "constant",
+   "source": "self._receive_buffer_closed = False",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 33,
+   "file": "h11/_connection.py",
+   "line": 135,
+   "kind": "dropped statement",
+   "source": "return (\"content-length\", (int(content_lengths[0]),))",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 34,
+   "file": "h11/_connection.py",
+   "line": 481,
+   "kind": "dropped statement",
+   "source": "event = self._extract_next_receive_event()",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 35,
+   "file": "h11/_receivebuffer.py",
+   "line": 73,
+   "kind": "dropped statement",
+   "source": "self._multiple_lines_search = 0",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 36,
+   "file": "h11/_connection.py",
+   "line": 90,
+   "kind": "dropped statement",
+   "source": "return True",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 37,
+   "file": "h11/_util.py",
+   "line": 45,
+   "kind": "dropped statement",
+   "source": "self.error_status_hint = error_status_hint",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 38,
+   "file": "h11/_readers.py",
+   "line": 150,
+   "kind": "constant",
+   "source": "self._bytes_in_chunk = 0",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 39,
+   "file": "h11/_headers.py",
+   "line": 108,
+   "kind": "dropped statement",
+   "source": "return bool(self._full_items)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 40,
+   "file": "h11/_readers.py",
+   "line": 59,
+   "kind": "dropped statement",
+   "source": "last = line",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 41,
+   "file": "h11/_connection.py",
+   "line": 204,
+   "kind": "constant",
+   "source": "self.client_is_waiting_for_100_continue = False",
+   "caught_by_tests": false,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 42,
+   "file": "h11/_events.py",
+   "line": 105,
+   "kind": "dropped statement",
+   "source": "object.__setattr__(self, \"http_version\", http_version)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 43,
+   "file": "h11/_events.py",
+   "line": 116,
+   "kind": "comparison",
+   "source": "if self.http_version == b\"1.1\" and host_count == 0:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 44,
+   "file": "h11/_headers.py",
+   "line": 253,
+   "kind": "dropped statement",
+   "source": "return out",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 45,
+   "file": "h11/_connection.py",
+   "line": 565,
+   "kind": "dropped statement",
+   "source": "return None",
+   "caught_by_tests": false,
+   "caught_by_fuzz": false
+  },
+  {
+   "mutant": 46,
+   "file": "h11/_receivebuffer.py",
+   "line": 134,
+   "kind": "constant",
+   "source": "del lines[-2:]",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 47,
+   "file": "h11/_connection.py",
+   "line": 435,
+   "kind": "dropped statement",
+   "source": "event = NEED_DATA",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 48,
+   "file": "h11/_connection.py",
+   "line": 348,
+   "kind": "comparison",
+   "source": "if self.our_state != old_states[self.our_role]:",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  },
+  {
+   "mutant": 49,
+   "file": "h11/_readers.py",
+   "line": 204,
+   "kind": "dropped statement",
+   "source": "return Data(data=data, chunk_start=chunk_start, chunk_end=chunk_end)",
+   "caught_by_tests": true,
+   "caught_by_fuzz": true
+  }
+ ]
+}

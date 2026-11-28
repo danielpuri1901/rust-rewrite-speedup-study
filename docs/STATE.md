@@ -19,13 +19,13 @@ No arm yet. Milestone M1 is done: `referee-v1` at `97231c2` is locked in `oracle
 ## In progress (milestone M2, pilot `mdurl`)
 - Implementers started 14:12 UTC, 60 minute boxes, attempt 1: `impl-mdurl-py-opt-1` and `impl-mdurl-rust-1`, each in its own worktree. Their briefs are `prompts/worker.md` filled with `prompts/filled/mdurl-*.md`.
 - Helper `oracle-sortedcontainers` writes `oracle/sortedcontainers/` in the referee repository (uncommitted until checked).
-- `oracle/docstring-parser/` is verified and in `referee-v1`. `oracle/h11/` is a draft in the tag: fast identity passes, timing identity and mutants not yet run.
+- `oracle/docstring-parser/` is verified and in `referee-v1`. `oracle/h11/` is verified at referee commit `6e5434f` (identity with timing passes, mutants 46 of 50, survivors equivalent); it needs the tag `referee-v2` before `h11` arms start.
 
 ## Next
 1. When an implementer reports: `scripts/referee.sh mdurl <arm> <commit>`. Pass: squash to `main` with trailers, tag `accepted/mdurl-<arm>`, attempt row, push. Fail: attempt row, fresh implementer with the minimized divergence.
 2. After `mdurl-rust` is accepted: `mdurl-py-twin` (30 minute box, brief points at the accepted rust code).
 3. Benchmark on the laptop: copy the accepted arms and `original` to a scratch folder with `SOURCE.json`, run `python3 referee/__main__.py bench --library mdurl --arms-dir DIR --out bench/manifests/mdurl/laptop-N --environment laptop-fallback` three times from the tag clone, with no implementer running. Then `python3 scripts/analyze.py`.
-4. Verify `oracle/h11/` (identity with `--timing`, mutants), commit, tag `referee-v2`, update `oracle.lock` only when no `mdurl` verdict is pending. Then M2 research gate and retro, then `h11` arms.
+4. Check the `sortedcontainers` oracle when its helper reports, commit it, tag `referee-v2`, write `docs/strength/h11.md`, and update `oracle.lock` only when no `mdurl` verdict is pending. Then M2 research gate and retro, then `h11` arms.
 
 ## Open questions
 None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.

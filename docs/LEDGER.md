@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | h11 oracle verified
+- What: `oracle/h11/` in the referee repository passed the identity run with timing and a mutant run: 46 of 50 caught (fuzz alone 45). The report is `runs/strength/h11-mutants.json`. The referee commit is `6e5434f`, after the `referee-v1` tag.
+- Why: the helper that wrote the oracle was stopped by the disk incident before it verified its work, so the orchestrator ran the checks. One survivor suggested that nothing tested whether events are frozen, so the fuzz now tries to set and delete event attributes. The four survivors are equivalent: an overload stub, a search start offset that an earlier check makes harmless, `init=False` on a class that defines its own `__init__`, and an implicit `return None`.
+- Next: tag `referee-v2` with the `h11` and `sortedcontainers` oracles before the `h11` arms start, and write `docs/strength/h11.md`.
+
 ## [2026-11-28] feat | M1 done: referee-v1 locked, pilot arms started
 - What: after the restart the full cheat run rejected 28 of 28 and the mutant run caught 47 of 50 with 3 equivalent survivors. The referee was tagged `referee-v1` (`97231c2`) and locked in `oracle.lock`. `docs/strength/mdurl.md` reports identity, mutants and cheats. The wrappers `scripts/referee.sh` and `scripts/fast-check.sh` run from a clone of the tag. Two implementers started on `mdurl`: `py-opt` and `rust`.
 - Why: the design allows no arm before the referee is proven on the original, on mutants and on cheats. Daniel said during the run that the GitHub Actions account has no credits, so timing moves to the design's laptop fallback with three repeats; the decision entry names the limits.
