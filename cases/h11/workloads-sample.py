@@ -155,12 +155,9 @@ if __name__ == "__main__":
         for size_name, size in SIZES.items():
             data = make(random.Random(f"public:{name}-{size_name}"), size)
             run(data)
-            best = min(_timed(run, data, time) for _ in range(5)) if "_timed" in globals() else None
-            if best is None:
-                times = []
-                for _ in range(5):
-                    start = time.perf_counter()
-                    run(data)
-                    times.append(time.perf_counter() - start)
-                best = min(times)
-            print(f"{name}-{size_name}: {best * 1e3:.3f} ms")
+            times = []
+            for _ in range(5):
+                start = time.perf_counter()
+                run(data)
+                times.append(time.perf_counter() - start)
+            print(f"{name}-{size_name}: {min(times) * 1e3:.3f} ms")
