@@ -13,30 +13,30 @@ Stopped once at 13:50 UTC by the disk kill rule; restarted at 14:03 UTC with 19 
 Timing runs on this laptop (fallback): the GitHub Actions account has no credits (Daniel, 2026-11-28).
 Daniel is not in the loop. Do not wait for him.
 
-## Accepted by the referee (15 arms; main libraries complete: 4 of 5; the minimum for a result is 3)
-- `mdurl` (pilot, judged under `referee-v1`): `rust` `25981d44908e`, `py-opt` `f4ada327b903`, `py-twin` `33422be04367`. All first attempt.
-- `h11` (main 1, complete): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python) and `py-opt` `fe32d5199050` under `referee-v3`, `py-twin` `5423f14e5ae8` under `referee-v4`. All first attempt.
-- `docstring-parser` (main 2, complete): `rust` `b131827afa15` (hybrid, 357 statement lines in Python), `py-opt` `cbcc9498c683`, `py-twin` `5bec019ae228`, all first attempt under `referee-v4`.
-- `sortedcontainers` (main 3, complete): `rust` `94c7e5095983` (hybrid, 666 statement lines in Python), `py-opt` `47698477ac3a`, `py-twin` `76e8c5540e47`, all first attempt under `referee-v4`.
-- `hyperframe` (main 4, complete): `rust` `25adaaf8a3c3` (hybrid, about 210 statement lines in Python), `py-opt` `408de22a044f`, `py-twin` `e0c12231185c`, all first attempt under `referee-v4`. Two divergences that the referee does not see are in `docs/HELD.md`.
-All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `runs/verdicts/`; rows in `runs/attempts.jsonl`.
-Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
+## Accepted by the referee
+First-attempt verdicts: 17 of 17 passed (pilot under `referee-v1`, main libraries under `referee-v3` and `referee-v4`). After the M3 red-team sweep the oracles of three libraries were widened (`referee-v6`, `referee-v7`), and the arms are judged again. Status under the current referee (`referee-v7` in `oracle.lock`):
 
-## In progress (M3)
-- `jmespath-rust`: PASSED, verdict `cb3f17df0181`, commit `85c55ed` on branch `worktree-agent-a357e0c9e1af3fa14` (hybrid, about 466 statement lines in Python, limit 488). Not merged yet: merge it together with `jmespath-py-opt` when that arm is accepted or blocked; the attempt row is already written.
-- `impl-jmespath-py-opt-1` started 18:11 UTC, 60 minute box, attempt 1.
-- Red-team sweep of four main libraries: done, 13 finding scripts in `runs/redteam/`. Helpers `widen-docstring-parser` and `widen-hyperframe-sortedcontainers` add the finding classes to `oracle/<library>/fuzz.py` in the referee repository (uncommitted until checked). Then: commit them as `oracle:` commits, tag `referee-v6`, update `oracle.lock`, run `scripts/referee.sh` again on the accepted commit of each of the nine arms (take the commits from `runs/attempts.jsonl`; they are on `main`, so judge the `main` tree with a fresh branch if the old branch is gone), write attempt rows, and start second attempts (30 minute boxes) for arms that fail. Stop second attempts at 20:45 UTC; unfixed arms are benchmarked as accepted under `referee-v4` and reported with their known divergences.
-- M3 research gate: done, novelty holds. `scripts/analyze.py` already follows its advice (log2 terms, noise-band verdicts, hybrid table). Its advice for the write-up: a prediction table and a deviation table before the results, one cause line per library whose twin is slower than the original, the statement lines left in Python per rust arm, and claims limited to what was measured here.
-- Next in the queue: `jmespath-py-twin` after both blind arms are merged. Then no implementer runs, and the benchmark block starts.
-- Benchmarks run from the `referee-v5` clone (`git clone --branch referee-v5` into `~/.cache/rust-rewrite-study/referee/referee-v5`): it records a different output of the `pypy` arm as a note. Verdicts stay on `referee-v4`.
-- Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
-- M2 is closed except for the official pilot benchmark (the smoke run passed).
+| library | rust | py-opt | py-twin |
+|---|---|---|---|
+| `mdurl` (pilot) | pass `25981d44908e` | pass `f4ada327b903` | pass `33422be04367` |
+| `h11` | pass `2ed86fd652d6` | pass `fe32d5199050` | pass `5423f14e5ae8` |
+| `docstring-parser` | v4 pass; fails the wider oracle in the fast check (110 hard); attempt 2 running | v4 pass; fast check passes under v7; full re-verdict owed | v4 pass; fails the wider oracle in the fast check (47 hard); needs attempt 2 after the rust fix |
+| `sortedcontainers` | attempt 2 pass `49e38aaa5ec7` (attempt 1 fails v6 with 252 hard) | v4 pass; re-verdict under v6 in the background run | v4 pass; re-verdict under v6 in the background run |
+| `hyperframe` | fails v6 (1059 hard); needs attempt 2 | fails v6 (237 hard); needs attempt 2 | fails v6 (789 hard); needs attempt 2 after the rust fix |
+| `jmespath` | pass `cb3f17df0181` | pass `53c3013bc872` | attempt 1 running |
+
+`mdurl`, `h11` and `jmespath` oracles were not widened: the sweep found nothing on declared types for `h11`, and `mdurl` and `jmespath` had no sweep of that kind (`mdurl` findings are all on undeclared types). All accepted arms are on `main`; rows in `runs/attempts.jsonl`; verdict files in `runs/verdicts/`.
+
+## In progress
+- `impl-docstring-parser-rust-2` (40 minute box, started 18:44 UTC) and `impl-jmespath-py-twin-1` (30 minute box, started 18:48 UTC).
+- A background run re-judges `sortedcontainers` `py-opt` and `py-twin` under the wider oracle (expected pass). Still owed: full re-verdicts of the three `docstring-parser` arms under `referee-v7` (commits `460593ec7b`, `b2323577af`, `dc9b4071a6`).
+- Queue for the two implementer slots, in this order: `hyperframe-rust` attempt 2, `hyperframe-py-opt` attempt 2, `docstring-parser-py-twin` attempt 2 (after its rust fix is merged), `hyperframe-py-twin` attempt 2 (after its rust fix is merged). Briefs: as for `sortedcontainers-rust` attempt 2 in the ledger, with the finding classes from `runs/redteam/<library>/README.md` and the smallest divergence from the failing verdict.
+- HARD STOP for second attempts: 20:45 UTC. After that no implementer runs. An arm that is not fixed is benchmarked in its `referee-v4` form and reported as "accepted under v4, fails under the wider oracle" with its known divergences.
 
 ## Next
-1. When an arm reports: `scripts/referee.sh <library> <arm> <commit>`. Pass: keep `py-opt` and `rust` on their branches until both are final, then squash both, tag, attempt rows, push. Fail: attempt row, fresh implementer with the minimized divergence; plateau rule after two attempts without progress.
-2. Keep two implementer slots busy in the pre-registered order.
-3. Benchmarks need a quiet laptop: one block when no implementer runs, at the latest from 21:30 UTC. For each library with accepted arms: stage `original` and the accepted arms from `main` with `SOURCE.json` (see the ledger entry on the pilot), then three runs of `python3 ~/.cache/rust-rewrite-study/referee/referee-v5/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback`, 60 seconds apart. Then `python3 scripts/analyze.py`.
-4. M3 research gate, then M4: results tables, `docs/writeup/`, `docs/HELD.md`.
+1. Verdict for each returning arm with `scripts/referee.sh`; pass: squash to `main`, tag `accepted/<task>-attempt-2`, attempt row. Second attempts of `rust` and `py-opt` may merge at once: both siblings were accepted before.
+2. Benchmark block from 20:45 UTC at the latest, with no implementer running: for each of the six libraries stage `original`, `py-opt`, `rust`, `py-twin` from `main` into a scratch folder with `SOURCE.json` (see the ledger entry on the pilot benchmark), then three runs, 60 seconds apart, of `python3 ~/.cache/rust-rewrite-study/referee/<newest tag>/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback` (clone the newest tag into that cache folder first). Expect about 7 to 10 minutes per run. Then `python3 scripts/analyze.py`.
+3. M4: `docs/writeup/` draft from `docs/results/results.md` (prediction table, deviation table, one cause line per library whose twin is slower, statement lines left in Python, limits), update `docs/HELD.md`, rewrite this file, final message.
 
 ## Open questions
 None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.
