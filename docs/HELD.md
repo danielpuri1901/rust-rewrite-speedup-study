@@ -5,6 +5,16 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-28] The write-up, and everything that would leave the two private repositories
+- What: the draft `docs/writeup/2026-11-28-where-the-speedup-comes-from.md` with the results of the first run. Nothing was published, posted, filed or sent. Both repositories are private.
+- Draft: the file itself. Before any publication: rerun the benchmarks in CI with five jobs per library (the workflow is `.github/workflows/bench.yml` in the referee repository, never run for lack of credits), decide the scope questions below, and read the "Deviations from the plan" and "Limits" sections.
+- Why held: rule 12. Publication, a public repository and any post need Daniel's word.
+
+## [2026-11-28] Orchestrator calls made without Daniel, for review
+- What: 11 entries in `docs/DECISIONS.md` whose title starts with "Orchestrator call", all dated 2026-11-28, plus the entry on laptop timing. The ones that shape the result most: the reading of the selection rule (`cachetools` and `python-multipart` rejected); 60 and 30 minute time boxes; the source policy that limits what an arm may import; the 50% statement-share rule for hybrid rust arms; parity limited to declared, exact argument types; widening three oracles after acceptance and giving six arms a second attempt; laptop timing with three runs.
+- Draft: none needed; each entry has Decision, Why and Rejected.
+- Why held: Daniel was not in the loop. Any of these can be reversed, and some reversals mean new arms or new benchmark runs.
+
 ## [2026-11-28] `jmespath`: the rust arm's recursion limit depends on how deep the caller is
 - What: the original raises `RecursionError` when an expression nests deeper than the interpreter's frame limit allows. The accepted `rust` arm, and the twin that mirrors it, model that limit with a frame counter that assumes a fixed caller depth. The twin's implementer reports cases near the limit where the original succeeds and the arms raise: `'a' + '|b' * 497` called from one function level, and 496 nested parentheses called from module level. The referee's generators call at one fixed depth, so its verdicts pass.
 - Draft: add to `oracle/jmespath/fuzz.py` cases that call `search` and `compile` through 0 to 20 extra Python frames with nesting within 30 levels of the limit; rerun the three verdicts. The orchestrator did not reproduce the two cases itself.

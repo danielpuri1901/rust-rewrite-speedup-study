@@ -5,6 +5,12 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] feat | M4 done: results for six libraries and a draft write-up, held for Daniel
+- What: the benchmark block ended at 22:22 UTC with 18 runs (three per library, six arms each). `docs/results/results.md` holds every table. The draft is `docs/writeup/2026-11-28-where-the-speedup-comes-from.md`. `docs/HELD.md` lists the write-up, the orchestrator calls and four scope or gap items. The referee has a tag `referee-v8` with one change to the benchmark command.
+- Why, in numbers from the results file: on the five main libraries the rust arms are 1.31 to 6.45 times faster than the originals (geometric mean 2.65), the optimized Python arms 1.04 to 2.81 times (1.87), and PyPy 1.46 to 5.37 times at steady state (2.16) and about level in a cold process. Every twin is slower than its original (design factor 0.25 to 0.91), so the language factor (2.67 to 9.21) is larger than the total. Predictions 2, 3 and 4 failed; prediction 1 holds by its formula and is not meaningful. The noise band was within 1% in every library. In four libraries the wall-clock check flagged the `pypy` arm; that is JIT warm-up in one cold process, so the analysis and `referee-v8` record it as a note.
+- What the loop taught, for the next run: a red-team sweep belongs before acceptance, not after it; a mutation score says little about generator coverage; exact parity on Python-level objects is what keeps these ports hybrid and their totals small.
+- Next: Daniel's review of `docs/HELD.md`. Then a CI rerun of the benchmarks with five jobs per library, a sweep of `jmespath` and `mdurl` on declared types, and the open scope questions.
+
 ## [2026-11-28] infra | benchmark block in progress; raw files appear under bench/manifests/ as it runs
 - What: the block writes pyperf results and facts files into `bench/manifests/<library>/laptop-<n>/raw/` while it runs, and the manifest of a run at its end. One commit already holds partial raw files of the first `mdurl` run; the commit after the block replaces them with the complete set.
 - Why: the working tree changes for about two hours without any agent editing it. A folder without `manifest.json` is a run that has not finished, not a result.

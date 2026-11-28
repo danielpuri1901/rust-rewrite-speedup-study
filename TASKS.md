@@ -18,8 +18,8 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | M2-research | M2 | milestone research gate, then loop retro; rerun the pilot if the loop changed | done |
 | M3-main | M3 | for each main library in order: referee files, strength report, arms, benchmark jobs | done |
 | M3-research | M3 | milestone research gate before any write-up | done |
-| M4-analysis | M4 | analysis script that computes every table from `runs/attempts.jsonl` and `bench/manifests/` | todo |
-| M4-writeup | M4 | draft post in `docs/writeup/`, predictions scored, list in `docs/HELD.md` | todo |
+| M4-analysis | M4 | analysis script that computes every table from `runs/attempts.jsonl` and `bench/manifests/` | done |
+| M4-writeup | M4 | draft post in `docs/writeup/`, predictions scored, list in `docs/HELD.md` | done |
 | h11-py-opt | M3 | `py-opt` arm of `h11`, 60 minute box | done |
 | h11-rust | M3 | `rust` arm of `h11`, hybrid, 60 minute box | done |
 | h11-py-twin | M3 | `py-twin` arm of `h11`, after both blind arms are final | done |
@@ -27,4 +27,7 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | sortedcontainers-arms | M3 | three arms of `sortedcontainers` | done |
 | hyperframe-arms | M3 | oracle (helper running), then three arms | done |
 | jmespath-arms | M3 | oracle, then three arms | done |
-| bench-all | M3 | three quiet laptop benchmark runs per library with accepted arms | running |
+| bench-all | M3 | three quiet laptop benchmark runs per library with accepted arms | done |
+| followup-ci-bench | after review | rerun all benchmarks in GitHub Actions with five jobs per library when credits exist | todo |
+| followup-sweeps | after review | red-team sweep of `jmespath` and `mdurl` on declared types; widen `jmespath` for recursion depth | todo |
+| followup-scope | after review | Daniel decides: `str` subclasses in scope, the 50% hybrid rule, the source policy, `cachetools` | todo |

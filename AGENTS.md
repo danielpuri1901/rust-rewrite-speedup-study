@@ -78,6 +78,8 @@ Never continue silently.
 - `scripts/fast-check.sh <library> <arm>` fast check for implementers, run from the root of a worktree. It runs the upstream tests and the public fuzz seeds against the working tree. A pass here is not an acceptance.
 - `scripts/referee.sh <library> <arm> <commit>` full verdict, orchestrator only. It clones the referee at the tag in `oracle.lock`, draws fresh seeds, and copies `verdict.json` to `runs/verdicts/`.
 - Cheats, mutants and the benchmark runner: see the `README.md` of the referee repository.
+- `scripts/bench-library.sh <library> [runs] [ref]` laptop benchmark for one library: stages the arms from git and runs the referee's `bench` command. Run it only on a quiet machine.
+- `python3 scripts/analyze.py` writes `docs/results/results.md` and `results.json` from `bench/manifests/` and `runs/attempts.jsonl`.
 - Rust: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"` and `export CARGO_TARGET_DIR="$HOME/.cache/rust-rewrite-study/target/<library>"`.
 - Python environments: `uv venv --python 3.13` and `uv pip install`. Never the system Python for arm code.
 
@@ -90,6 +92,8 @@ Never continue silently.
 - Temp files: every command that an agent starts deletes what it writes under `$TMPDIR`. Run `df -g ~` before and after any run of mutants, cheats or benchmarks. A helper never runs a private copy of the referee. (2026-11-28: leaked fuzz result files of about 90 MB each filled the disk and fired the kill rule.)
 - Merge order: squash an accepted `py-opt` or `rust` arm to `main` only when the sibling arm of that library is accepted or blocked. `py-twin` starts after that merge. (M2 research gate.)
 - Laptop benchmark runs: no implementer, compiler or referee run at the same time; three repeats, 60 seconds apart; a factor inside the `original-aa` band is "not distinguishable".
+- Red-team sweep before acceptance: after an arm passes the referee and before it counts as accepted, a red-team sweep hunts divergences on declared types; its findings go into the generators first. (M3: 6 of 18 arms passed and were wrong.)
+- The wall-clock check does not judge the `pypy` arm: one cold process measures JIT warm-up.
 - In shell heredocs written by an agent, a `\uXXXX` escape may arrive already decoded. Build unusual characters with `chr()`.
 
 <!-- repo-memory:start -->
