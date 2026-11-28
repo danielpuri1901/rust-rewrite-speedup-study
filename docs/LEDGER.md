@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-28] fix | hyperframe rust and py-opt fixed on attempt 2; the last twin is in work
+- What: `hyperframe-py-opt` attempt 2 passed `referee-v7` (verdict `b89663ada102`, 6 minutes) and `hyperframe-rust` attempt 2 passed (verdict `3fe673805df7`, 14 minutes). Both replaced their arms on `main`. `hyperframe-py-twin` attempt 2 started at 19:23 UTC; it is the only arm that does not pass the current referee. `scripts/bench-library.sh` stages the arms of one library from `main` and runs the benchmark three times.
+- Why: the rust fix removed the extension base classes, so the class hierarchy and pickling are the original's again, and it limits the Rust fast path to contiguous byte buffers. The implementer measured 1.27 to 1.5 times after the fix, against 1.4 to 1.6 before: parity cost a little speed. The `py-opt` fix limits one `struct` shortcut to buffers where it is valid.
+- Next: verdict for the twin, then the benchmark block for all six libraries with no implementer running, `python3 scripts/analyze.py`, and the write-up.
+
 ## [2026-11-28] feat | jmespath complete; docstring-parser passes the wider oracle in all arms
 - What: the referee passed `jmespath-py-twin` (verdict `2b64bf5388cc`, 18 minutes), so all five main libraries have three arms. `docstring-parser-py-twin` attempt 2 passed `referee-v7` (verdict `4cea28696f50`, 4 minutes). `docstring-parser` and `sortedcontainers` now pass the wider oracle in all arms. `hyperframe-rust` attempt 2 (started 19:04 UTC) and `hyperframe-py-opt` attempt 2 (started 19:11 UTC) are running.
 - Why: the twin's second attempt was a copy job plus new counterparts for the changed Rust functions, which is what the twin arm is for. The `jmespath` twin's implementer found that the rust arm's model of the recursion limit depends on the caller's depth; that is in `docs/HELD.md`, because the `jmespath` oracle was not widened in this run.

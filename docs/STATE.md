@@ -22,15 +22,16 @@ First-attempt verdicts: 17 of 17 passed (pilot under `referee-v1`, main librarie
 | `h11` | pass `2ed86fd652d6` | pass `fe32d5199050` | pass `5423f14e5ae8` |
 | `docstring-parser` | attempt 2 pass `9cd11bca70b1` (attempt 1 fails v7 with 1,301 hard) | pass again under the wider oracle `1f7917353c2f` | attempt 2 pass `4cea28696f50` (attempt 1 fails v7 with 566 hard) |
 | `sortedcontainers` | attempt 2 pass `49e38aaa5ec7` (attempt 1 fails v6 with 252 hard) | pass again under the wider oracle `4e5af8a569c5` | pass again under the wider oracle `9f376b8d97f2` |
-| `hyperframe` | fails v6 (1059 hard); needs attempt 2 | fails v6 (237 hard); needs attempt 2 | fails v6 (789 hard); needs attempt 2 after the rust fix |
+| `hyperframe` | attempt 2 pass `3fe673805df7` (attempt 1 fails v6 with 1,059 hard) | attempt 2 pass `b89663ada102` (attempt 1 fails v6 with 237 hard) | attempt 1 fails v6 (789 hard); attempt 2 running |
 | `jmespath` | pass `cb3f17df0181` | pass `53c3013bc872` | pass `2b64bf5388cc` |
 
 `mdurl`, `h11` and `jmespath` oracles were not widened: the sweep found nothing on declared types for `h11`, and `mdurl` and `jmespath` had no sweep of that kind (`mdurl` findings are all on undeclared types). All accepted arms are on `main`; rows in `runs/attempts.jsonl`; verdict files in `runs/verdicts/`.
 
 ## In progress
-- `impl-hyperframe-rust-2` (40 minute box, started 19:04 UTC) and `impl-hyperframe-py-opt-2` (25 minute box, started 19:11 UTC).
+- `impl-hyperframe-py-twin-2` (30 minute box, started 19:23 UTC) is the only implementer running and the only arm that does not pass the current referee.
 - All re-judgments under the wider oracle are done and have attempt rows.
-- Queue: `hyperframe-py-twin` attempt 2, after the `hyperframe` rust fix is merged. Nothing else is queued. A known gap of the `jmespath` oracle (recursion depth) is in `docs/HELD.md`. Briefs: as for `sortedcontainers-rust` attempt 2 in the ledger, with the finding classes from `runs/redteam/<library>/README.md` and the smallest divergence from the failing verdict.
+- Nothing is queued. A known gap of the `jmespath` oracle (recursion depth) is in `docs/HELD.md`.
+- Benchmark block: `scripts/bench-library.sh <library>` for `mdurl`, `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`, `jmespath`, one after the other, with no implementer running. Results land in `bench/manifests/<library>/laptop-<n>/`. Briefs: as for `sortedcontainers-rust` attempt 2 in the ledger, with the finding classes from `runs/redteam/<library>/README.md` and the smallest divergence from the failing verdict.
 - HARD STOP for second attempts: 20:45 UTC. After that no implementer runs. An arm that is not fixed is benchmarked in its `referee-v4` form and reported as "accepted under v4, fails under the wider oracle" with its known divergences.
 
 ## Next
