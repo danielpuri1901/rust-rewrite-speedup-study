@@ -5,4 +5,13 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
-No entries yet.
+## [2026-11-28] Scope of parity: `str` subclasses and undeclared argument types
+- What: the red-team sweep of the accepted `mdurl` arms ran about 9.5 million cases per arm. With the declared argument types (exact `str`, `bool`, `URL`) neither arm differs from the original. The `rust` arm differs in 11 scripted cases that pass a `str` subclass with overridden methods (`strip`, `__len__`, `__getitem__`, `encode`), or `None`, a tuple or bytes where `str` is declared, or an object whose `bool()` changes between calls. `py-opt` matches the original on all of them, because it sends every non-exact type through the original's code.
+- Draft: `runs/redteam/mdurl/README.md` lists each case with input, expected and got; one script per finding sits next to it.
+- Why held: counting these as failures would change what counts as correct. The referee's generators pass only declared, exact types, and that was fixed before any arm ran. Daniel decides whether subclasses belong in scope. If they do, the `mdurl` `rust` arm fails and needs another attempt, and the generators of every library need subclass cases.
+
+## [2026-11-28] Upstream report draft: `mdurl` 0.1.2 keeps a half-built cache after an error
+- What: three behaviors that both blind implementers flagged independently and matched as they are. (1) `encode` and `decode` store the per-`exclude` table in the module cache before filling it. A non-ASCII character in `exclude` raises `IndexError` on the first call, and every later call with the same `exclude` silently uses the partial table. (2) `HOSTLESS_PROTOCOL` and `SLASHED_PROTOCOL` are `defaultdict`s read with `[]`, so every new protocol string adds a key that is never removed. (3) `encode` raises `UnicodeEncodeError` for a `str` that holds a surrogate pair as two code points, where the JavaScript original encodes the pair.
+- Draft: issue title "encode/decode cache is stored before it is filled: an invalid `exclude` raises once, then silently works with a partial table". Body: the three points above with a four-line reproduction for (1): `mdurl.encode("a", "\u00e9")` raises `IndexError`; the same call again returns `"a"`. Suggested fix: fill the table first, then store it; use `.get()` for the protocol tables.
+- Why held: contact with maintainers and upstream issues need Daniel's word.
+

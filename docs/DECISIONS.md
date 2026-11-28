@@ -3,6 +3,17 @@
 Append-only, newest first. One entry per choice that a future session must not reopen by accident.
 Entry format: `## [YYYY-MM-DD] title` then Decision, Why, Rejected.
 
+## [2026-11-28] Orchestrator call: hybrid rust arms for the main libraries (referee-v3)
+- Decision: for `h11`, `docstring-parser` and `sortedcontainers` the Python layer of a `rust` arm may contain loops and real code, but it may hold at most 50% of the original's statement lines (411, 466 and 695 lines). `mdurl` keeps the strict rule (no loops, no `re`). The limit is set in each library's `surface.json` and is in the tag `referee-v3`, before any arm of these libraries started.
+- Why: the upstream tests of these libraries import Python-level internals (`h11._readers`, `h11._state`, a metaclass for sentinels; `SortedList._lists`; the `Docstring` model classes). A wheel with no Python-level logic cannot pass those tests unmodified, and the design says the tests run unmodified. A statement share is a mechanical bound that still forces most of the code into Rust.
+- Rejected: dropping the tests that touch internals (changes what counts as correct), and no limit at all (a rust arm could then be the original plus an empty extension, which the cheat `rust-python-hot-path` shows).
+- For Daniel's review: 50% is a judgment call. The write-up must report, per library, how many statement lines stayed in Python.
+
+## [2026-11-28] Orchestrator call: parity covers declared, exact argument types
+- Decision: the referee compares behavior on the argument types that the signatures declare, as exact built-in types. Subclasses with overridden methods and undeclared types are out of scope. The red-team findings of that kind are listed in `docs/HELD.md` and reported as a limit.
+- Why: this scope was written into the pilot's generators before any arm ran. Widening it after seeing which arm fails would change what counts as correct during an unattended run, which rule 2 forbids.
+- Rejected: failing the accepted `mdurl` `rust` arm on subclass inputs.
+
 ## [2026-11-28] Orchestrator call: novelty is narrowed; the claim and three controls change
 - Decision: the study claims only this: a multi-library, referee-checked, five-arm decomposition with fixed budgets and agent-built arms. It cites arXiv 2610.07931 and the post of 2026-11-22 at blog.coship.fyi/blog/fast-nothing as single-workload prior work for the idea of a same-design Python control. Three controls are added for M3. First, an accepted `py-opt` or `rust` arm is squashed to `main` only when its sibling arm of the same library is accepted or blocked, so that a retry never starts in a tree that holds the sibling. Second, every laptop benchmark manifest records the power source and the thermal state, and repeats are 60 seconds apart. Third, with fewer than five repeats the tables show the median and the range over repeats, not a bootstrap interval, and a factor inside the A/A band is reported as "not distinguishable".
 - Why: the M2 research gate found the 2026-11-22 post, which the M1 check missed. `AGENTS.md` says never to continue silently when novelty changes. The controls come from the same gate's report on campaign practice and laptop timing.
