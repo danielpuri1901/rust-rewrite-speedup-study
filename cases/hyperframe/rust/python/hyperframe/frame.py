@@ -25,10 +25,7 @@ _STREAM_ASSOC_HAS_STREAM = "has-stream"
 _STREAM_ASSOC_NO_STREAM = "no-stream"
 _STREAM_ASSOC_EITHER = "either"
 
-_B = _core.FrameBase
-
-
-class Frame(_B):
+class Frame:
     """
     The base class for all HTTP/2 frames.
     """
@@ -44,7 +41,7 @@ class Frame(_B):
     stream_association = None
 
     def __init__(self, stream_id, flags=()):
-        self._frame_init(stream_id, flags)
+        _core.frame_init(self, stream_id, flags)
 
     def __repr__(self):
         return f"{type(self).__name__}(stream_id={self.stream_id}, flags={self.flags!r}): {self._body_repr()}"
@@ -67,16 +64,13 @@ class Frame(_B):
         return frame, length
 
     parse_frame_header = staticmethod(_core.parse_frame_header)
-    parse_flags = _B._parse_flags
-    serialize = _B._serialize
-    serialize_body = _B._not_implemented
-    parse_body = _B._not_implemented
+    def parse_flags(self, flag_byte): return _core.parse_flags(self, flag_byte)
+    def serialize(self): return _core.serialize(self)
+    def serialize_body(self): raise NotImplementedError
+    def parse_body(self, data): raise NotImplementedError
 
 
-# The mixins derive from FrameBase (not object) so that every frame class has
-# FrameBase.__new__ as its constructor, which lets the Rust header parser
-# create frames directly.
-class Padding(_B):
+class Padding:
     """
     Mixin for frames that contain padding. Defines extra fields that can be
     used and set by frames that can be padded.
@@ -86,8 +80,8 @@ class Padding(_B):
         super().__init__(stream_id, **kwargs)  # type: ignore
         self.pad_length = pad_length
 
-    serialize_padding_data = _B._serialize_padding_data
-    parse_padding_data = _B._parse_padding_data
+    def serialize_padding_data(self): return _core.serialize_padding_data(self)
+    def parse_padding_data(self, data): return _core.parse_padding_data(self, data)
 
     #: .. deprecated:: 5.2.1
     #:    Use self.pad_length instead.
@@ -102,7 +96,7 @@ class Padding(_B):
         return self.pad_length
 
 
-class Priority(_B):
+class Priority:
     """
     Mixin for frames that contain priority data. Defines extra fields that can
     be used and set by frames that contain priority data.
@@ -114,8 +108,8 @@ class Priority(_B):
         self.stream_weight = stream_weight
         self.exclusive = exclusive
 
-    serialize_priority_data = _B._serialize_priority_data
-    parse_priority_data = _B._parse_priority_data
+    def serialize_priority_data(self): return _core.serialize_priority_data(self)
+    def parse_priority_data(self, data): return _core.parse_priority_data(self, data)
 
 
 class DataFrame(Padding, Frame):
@@ -129,10 +123,10 @@ class DataFrame(Padding, Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, data=b"", *, pad_length=0, flags=()):
-        self._data_init(stream_id, data, pad_length, flags)
+        _core.data_init(self, stream_id, data, pad_length, flags)
 
-    serialize_body = _B._data_serialize_body
-    parse_body = _B._data_parse_body
+    def serialize_body(self): return _core.data_serialize_body(self)
+    def parse_body(self, data): return _core.data_parse_body(self, data)
 
     @property
     def flow_controlled_length(self):
@@ -140,7 +134,7 @@ class DataFrame(Padding, Frame):
         The length of the frame that needs to be accounted for when considering
         flow control.
         """
-        return self._flow_controlled_length()
+        return _core.flow_controlled_length(self)
 
 
 class PriorityFrame(Priority, Frame):
@@ -153,13 +147,13 @@ class PriorityFrame(Priority, Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, depends_on=0x0, stream_weight=0x0, exclusive=False, *, flags=()):
-        self._priority_init(stream_id, depends_on, stream_weight, exclusive, flags)
+        _core.priority_init(self, stream_id, depends_on, stream_weight, exclusive, flags)
 
     def _body_repr(self):
         return f"exclusive={self.exclusive}, depends_on={self.depends_on}, stream_weight={self.stream_weight}"
 
-    serialize_body = _B._serialize_priority_data
-    parse_body = _B._priority_parse_body
+    def serialize_body(self): return _core.serialize_priority_data(self)
+    def parse_body(self, data): return _core.priority_parse_body(self, data)
 
 
 class RstStreamFrame(Frame):
@@ -172,13 +166,13 @@ class RstStreamFrame(Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, error_code=0, *, flags=()):
-        self._rst_init(stream_id, error_code, flags)
+        _core.rst_init(self, stream_id, error_code, flags)
 
     def _body_repr(self):
         return f"error_code={self.error_code}"
 
-    serialize_body = _B._rst_serialize_body
-    parse_body = _B._rst_parse_body
+    def serialize_body(self): return _core.rst_serialize_body(self)
+    def parse_body(self, data): return _core.rst_parse_body(self, data)
 
 
 class SettingsFrame(Frame):
@@ -207,13 +201,13 @@ class SettingsFrame(Frame):
     ENABLE_CONNECT_PROTOCOL = 0x08
 
     def __init__(self, stream_id=0, settings=None, *, flags=()):
-        self._settings_init(stream_id, settings, flags)
+        _core.settings_init(self, stream_id, settings, flags)
 
     def _body_repr(self):
         return f"settings={self.settings}"
 
-    serialize_body = _B._settings_serialize_body
-    parse_body = _B._settings_parse_body
+    def serialize_body(self): return _core.settings_serialize_body(self)
+    def parse_body(self, data): return _core.settings_parse_body(self, data)
 
 
 class PushPromiseFrame(Padding, Frame):
@@ -227,13 +221,13 @@ class PushPromiseFrame(Padding, Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, promised_stream_id=0, data=b"", *, pad_length=0, flags=()):
-        self._push_init(stream_id, promised_stream_id, data, pad_length, flags)
+        _core.push_init(self, stream_id, promised_stream_id, data, pad_length, flags)
 
     def _body_repr(self):
         return f"promised_stream_id={self.promised_stream_id}, data={_raw_data_repr(self.data)}"
 
-    serialize_body = _B._push_serialize_body
-    parse_body = _B._push_parse_body
+    def serialize_body(self): return _core.push_serialize_body(self)
+    def parse_body(self, data): return _core.push_parse_body(self, data)
 
 
 class PingFrame(Frame):
@@ -247,13 +241,13 @@ class PingFrame(Frame):
     stream_association = _STREAM_ASSOC_NO_STREAM
 
     def __init__(self, stream_id=0, opaque_data=b"", *, flags=()):
-        self._ping_init(stream_id, opaque_data, flags)
+        _core.ping_init(self, stream_id, opaque_data, flags)
 
     def _body_repr(self):
         return f"opaque_data={self.opaque_data!r}"
 
-    serialize_body = _B._ping_serialize_body
-    parse_body = _B._ping_parse_body
+    def serialize_body(self): return _core.ping_serialize_body(self)
+    def parse_body(self, data): return _core.ping_parse_body(self, data)
 
 
 class GoAwayFrame(Frame):
@@ -267,13 +261,13 @@ class GoAwayFrame(Frame):
     stream_association = _STREAM_ASSOC_NO_STREAM
 
     def __init__(self, stream_id=0, last_stream_id=0, error_code=0, additional_data=b"", *, flags=()):
-        self._goaway_init(stream_id, last_stream_id, error_code, additional_data, flags)
+        _core.goaway_init(self, stream_id, last_stream_id, error_code, additional_data, flags)
 
     def _body_repr(self):
         return f"last_stream_id={self.last_stream_id}, error_code={self.error_code}, additional_data={self.additional_data!r}"
 
-    serialize_body = _B._goaway_serialize_body
-    parse_body = _B._goaway_parse_body
+    def serialize_body(self): return _core.goaway_serialize_body(self)
+    def parse_body(self, data): return _core.goaway_parse_body(self, data)
 
 
 class WindowUpdateFrame(Frame):
@@ -286,13 +280,13 @@ class WindowUpdateFrame(Frame):
     stream_association = _STREAM_ASSOC_EITHER
 
     def __init__(self, stream_id, window_increment=0, *, flags=()):
-        self._window_init(stream_id, window_increment, flags)
+        _core.window_init(self, stream_id, window_increment, flags)
 
     def _body_repr(self):
         return f"window_increment={self.window_increment}"
 
-    serialize_body = _B._window_serialize_body
-    parse_body = _B._window_parse_body
+    def serialize_body(self): return _core.window_serialize_body(self)
+    def parse_body(self, data): return _core.window_parse_body(self, data)
 
 
 class HeadersFrame(Padding, Priority, Frame):
@@ -305,13 +299,13 @@ class HeadersFrame(Padding, Priority, Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, data=b"", *, pad_length=0, depends_on=0x0, stream_weight=0x0, exclusive=False, flags=()):
-        self._headers_init(stream_id, data, pad_length, depends_on, stream_weight, exclusive, flags)
+        _core.headers_init(self, stream_id, data, pad_length, depends_on, stream_weight, exclusive, flags)
 
     def _body_repr(self):
         return f"exclusive={self.exclusive}, depends_on={self.depends_on}, stream_weight={self.stream_weight}, data={_raw_data_repr(self.data)}"
 
-    serialize_body = _B._headers_serialize_body
-    parse_body = _B._headers_parse_body
+    def serialize_body(self): return _core.headers_serialize_body(self)
+    def parse_body(self, data): return _core.headers_parse_body(self, data)
 
 
 class ContinuationFrame(Frame):
@@ -325,13 +319,13 @@ class ContinuationFrame(Frame):
     stream_association = _STREAM_ASSOC_HAS_STREAM
 
     def __init__(self, stream_id, data=b"", *, flags=()):
-        self._cont_init(stream_id, data, flags)
+        _core.cont_init(self, stream_id, data, flags)
 
     def _body_repr(self):
         return f"data={_raw_data_repr(self.data)}"
 
-    serialize_body = _B._cont_serialize_body
-    parse_body = _B._cont_parse_body
+    def serialize_body(self): return _core.cont_serialize_body(self)
+    def parse_body(self, data): return _core.cont_parse_body(self, data)
 
 
 class AltSvcFrame(Frame):
@@ -344,13 +338,13 @@ class AltSvcFrame(Frame):
     stream_association = _STREAM_ASSOC_EITHER
 
     def __init__(self, stream_id, origin=b"", field=b"", *, flags=()):
-        self._altsvc_init(stream_id, origin, field, flags)
+        _core.altsvc_init(self, stream_id, origin, field, flags)
 
     def _body_repr(self):
         return f"origin={self.origin!r}, field={self.field!r}"
 
-    serialize_body = _B._altsvc_serialize_body
-    parse_body = _B._altsvc_parse_body
+    def serialize_body(self): return _core.altsvc_serialize_body(self)
+    def parse_body(self, data): return _core.altsvc_parse_body(self, data)
 
 
 class ExtensionFrame(Frame):
@@ -362,7 +356,7 @@ class ExtensionFrame(Frame):
     stream_association = _STREAM_ASSOC_EITHER
 
     def __init__(self, type, stream_id, flag_byte=0x0, body=b"", *, flags=()):  # noqa: A002
-        self._ext_init(type, stream_id, flag_byte, body, flags)
+        _core.ext_init(self, type, stream_id, flag_byte, body, flags)
 
     def _body_repr(self):
         return f"type={self.type}, flag_byte={self.flag_byte}, body={_raw_data_repr(self.body)}"
@@ -373,8 +367,8 @@ class ExtensionFrame(Frame):
         """
         self.flag_byte = flag_byte
 
-    parse_body = _B._ext_parse_body
-    serialize = _B._ext_serialize
+    def parse_body(self, data): return _core.ext_parse_body(self, data)
+    def serialize(self): return _core.ext_serialize(self)
 
 
 def _raw_data_repr(data):
@@ -394,4 +388,4 @@ _FRAME_CLASSES = [
 #: frame.
 FRAMES = {cls.type: cls for cls in _FRAME_CLASSES}
 
-_core.init(Flags, InvalidDataError, InvalidFrameError, InvalidPaddingError, UnknownFrameError, struct.error, FRAMES, ExtensionFrame, Flag, _FRAME_CLASSES)
+_core.init(Flags, InvalidDataError, InvalidFrameError, InvalidPaddingError, UnknownFrameError, struct.error, struct.unpack, FRAMES, ExtensionFrame, Flag, _FRAME_CLASSES)
