@@ -10,5 +10,16 @@
   "hyperframe": null,
   "jmespath": null
  },
- "attempts": {}
+ "attempts": {
+  "mdurl/rust": {
+   "attempts": 1,
+   "minutes": 35,
+   "accepted": true
+  },
+  "mdurl/py-opt": {
+   "attempts": 1,
+   "minutes": 37,
+   "accepted": true
+  }
+ }
 }

@@ -2,7 +2,7 @@
 
 Written by `scripts/analyze.py`. Do not edit by hand.
 
-Each cell is the median over benchmark jobs of a per-job ratio, with a bootstrap 95% interval over jobs when there are two or more.
+Each cell is the median over benchmark runs of a per-run ratio. In brackets: the range over runs when there are fewer than five, and a bootstrap 95% interval otherwise.
 A per-job ratio is the harmonic mean over the nine benchmarks (three workloads at three sizes) of the per-benchmark speedup.
 The noise column is the original against a second copy of itself in the same job; a factor inside that band is not a result.
 
@@ -28,3 +28,5 @@ No main library has a full result yet.
 
 | library | arm | attempts | minutes | accepted |
 |---|---|---|---|---|
+| mdurl | py-opt | 1 | 37 | yes |
+| mdurl | rust | 1 | 35 | yes |

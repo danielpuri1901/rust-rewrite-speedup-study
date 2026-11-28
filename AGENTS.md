@@ -88,6 +88,8 @@ Never continue silently.
 - A pure arm keeps the original's layout: only the package folder changes. The referee copies that folder and runs no build script of an arm.
 - Arm source follows the referee's source policy (imports, names and attributes that the original does not use are rejected). On `ERROR policy`, change the code.
 - Temp files: every command that an agent starts deletes what it writes under `$TMPDIR`. Run `df -g ~` before and after any run of mutants, cheats or benchmarks. A helper never runs a private copy of the referee. (2026-11-28: leaked fuzz result files of about 90 MB each filled the disk and fired the kill rule.)
+- Merge order: squash an accepted `py-opt` or `rust` arm to `main` only when the sibling arm of that library is accepted or blocked. `py-twin` starts after that merge. (M2 research gate.)
+- Laptop benchmark runs: no implementer, compiler or referee run at the same time; three repeats, 60 seconds apart; a factor inside the `original-aa` band is "not distinguishable".
 - In shell heredocs written by an agent, a `\uXXXX` escape may arrive already decoded. Build unusual characters with `chr()`.
 
 <!-- repo-memory:start -->

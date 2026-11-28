@@ -3,6 +3,12 @@
 Append-only, newest first. One entry per choice that a future session must not reopen by accident.
 Entry format: `## [YYYY-MM-DD] title` then Decision, Why, Rejected.
 
+## [2026-11-28] Orchestrator call: novelty is narrowed; the claim and three controls change
+- Decision: the study claims only this: a multi-library, referee-checked, five-arm decomposition with fixed budgets and agent-built arms. It cites arXiv 2610.07931 and the post of 2026-11-22 at blog.coship.fyi/blog/fast-nothing as single-workload prior work for the idea of a same-design Python control. Three controls are added for M3. First, an accepted `py-opt` or `rust` arm is squashed to `main` only when its sibling arm of the same library is accepted or blocked, so that a retry never starts in a tree that holds the sibling. Second, every laptop benchmark manifest records the power source and the thermal state, and repeats are 60 seconds apart. Third, with fewer than five repeats the tables show the median and the range over repeats, not a bootstrap interval, and a factor inside the A/A band is reported as "not distinguishable".
+- Why: the M2 research gate found the 2026-11-22 post, which the M1 check missed. `AGENTS.md` says never to continue silently when novelty changes. The controls come from the same gate's report on campaign practice and laptop timing.
+- Rejected: stopping the study (the multi-library, refereed setting is still unpublished as far as two checks can tell), and cutting each worktree from a tree with only the original (the worktree tool cuts from `main`; the merge order gives the same isolation for sibling arms).
+- Note on the pilot: `mdurl-py-opt` and `mdurl-rust` both started from a tree without the other arm, and each was merged after it finished, so the pilot arms were blind.
+
 ## [2026-11-28] Timing runs on the laptop: the GitHub Actions account has no credits
 - Decision: all benchmark runs use the design's fallback. The referee's `bench` command runs on this laptop, three repeats per library, while no implementer, compiler or referee run is active. Every table labels these numbers as fallback. The workflow file stays in the referee repository for a later rerun.
 - Why: Daniel, 2026-11-28, during the run: "I don't have enough credits for GitHub actions so you'll have to manually do it". The design already names this fallback.

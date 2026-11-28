@@ -31,9 +31,14 @@ def harmonic(values):
 
 
 def bootstrap(values, fn=statistics.median, rounds=10000):
-    """95% percentile interval of fn over resamples. With one value there is no interval."""
+    """95% percentile interval of fn over resamples. With one value there is no interval.
+
+    With fewer than five values a bootstrap says little, so the interval is the plain range.
+    """
     if len(values) < 2:
         return None
+    if len(values) < 5:
+        return [min(values), max(values)]
     rng = random.Random(0)
     draws = sorted(fn([rng.choice(values) for _ in values]) for _ in range(rounds))
     return [draws[int(0.025 * rounds)], draws[int(0.975 * rounds)]]
@@ -131,7 +136,7 @@ def main():
     (out / "results.json").write_text(json.dumps({"summary": summary, "libraries": results, "attempts": {f"{k[0]}/{k[1]}": v for k, v in tries.items()}}, indent=1))
 
     lines = ["# Results", "", "Written by `scripts/analyze.py`. Do not edit by hand.", "",
-             "Each cell is the median over benchmark jobs of a per-job ratio, with a bootstrap 95% interval over jobs when there are two or more.",
+             "Each cell is the median over benchmark runs of a per-run ratio. In brackets: the range over runs when there are fewer than five, and a bootstrap 95% interval otherwise.",
              "A per-job ratio is the harmonic mean over the nine benchmarks (three workloads at three sizes) of the per-benchmark speedup.",
              "The noise column is the original against a second copy of itself in the same job; a factor inside that band is not a result.", "",
              "| library | role | environment | jobs | total | design | language | stay | runtime (PyPy) | noise | language share |", "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -174,7 +179,7 @@ def demo():
     for b in manifest["benchmarks"]:
         assert abs(r["total"]["per_bench"][b] - r["design"]["per_bench"][b] * r["language"]["per_bench"][b]) < 1e-12
     assert abs(r["total"]["all"] - harmonic([4.0, 80.0])) < 1e-12 and r["total"]["all"] < 8
-    assert bootstrap([1.0]) is None and bootstrap([1.0, 1.0, 1.0]) == [1.0, 1.0]
+    assert bootstrap([1.0]) is None and bootstrap([1.0, 3.0, 2.0]) == [1.0, 3.0]
 
 
 if __name__ == "__main__":
