@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+target/
+.DS_Store
+runs/logs/
+*.log
+.claude/worktrees/
+dist/
+build/
+*.egg-info/
