@@ -13,25 +13,23 @@ Stopped once at 13:50 UTC by the disk kill rule; restarted at 14:03 UTC with 19 
 Timing runs on this laptop (fallback): the GitHub Actions account has no credits (Daniel, 2026-11-28).
 Daniel is not in the loop. Do not wait for him.
 
-## Accepted by the referee
-- `mdurl-rust`: pass `25981d44908e`, attempt 1, 35 minutes (0 hard, 130 soft).
-- `mdurl-py-opt`: pass `f4ada327b903`, attempt 1, 37 minutes (0 hard, 0 soft).
-- `mdurl-py-twin`: pass `33422be04367`, attempt 1, 10 minutes (0 hard, 120 soft).
-All three are on `main` with tags `accepted/mdurl-<arm>`; verdict files are in `runs/verdicts/`. They were judged under `referee-v1`.
-Referee now: `referee-v3` at the commit in `oracle.lock` (oracles for `mdurl`, `h11`, `docstring-parser`, `sortedcontainers`; hybrid rust rule for the three main libraries).
+## Accepted by the referee (5 arms)
+- `mdurl` (pilot, judged under `referee-v1`): `rust` `25981d44908e`, `py-opt` `f4ada327b903`, `py-twin` `33422be04367`. All first attempt.
+- `h11` (main 1, judged under `referee-v3`): `rust` `2ed86fd652d6` (hybrid, 260 statement lines in Python), `py-opt` `fe32d5199050`. Both first attempt.
+All are on `main` with tags `accepted/<library>-<arm>`; verdict files are in `runs/verdicts/`; rows in `runs/attempts.jsonl`.
+Referee now: `referee-v4` in `oracle.lock`, verified oracles for all six libraries (`docs/strength/`).
 
-## In progress
-- M2 is closed except for the official pilot benchmark: research gate done (novelty narrowed), red-team sweep done (findings in `docs/HELD.md`), retro written in `docs/LEDGER.md`. No rerun of the pilot.
-- M3: `impl-h11-py-opt-1` and `impl-h11-rust-1` started 15:04 UTC, 60 minute boxes, attempt 1. The rust brief allows a hybrid with at most 411 statement lines in Python.
-- The benchmark smoke run for `mdurl` passed (6 arms, 9 benchmarks, 0 problems, 7 minutes, under load, not a result). Staged arms: `$TMPDIR/bench-arms-mdurl` with `SOURCE.json`; restage from `main` if the folder is gone.
-- The `hyperframe` oracle is verified at referee commit `40aa2dc`, after the tag. The `jmespath` oracle is verified (50 of 50 mutants). The tag `referee-v4` holds all six oracles; `oracle.lock` still points at `referee-v3` and moves to `referee-v4` as soon as the two `h11` verdicts are done (the `h11` oracle files are the same in both tags).
-- Public workload samples exist for `h11`, `docstring-parser`, `sortedcontainers`, `hyperframe`.
+## In progress (M3)
+- `impl-h11-py-twin-1` (30 minute box) and `impl-docstring-parser-rust-1` (60 minute box, hybrid limit 466 statement lines) started 15:47 UTC, attempt 1.
+- Next in the queue: `docstring-parser-py-opt` (start it when the twin's slot is free; keep it off `main` until its sibling is final), then `sortedcontainers`, `hyperframe`, `jmespath`.
+- Briefs: `prompts/worker.md` filled as in the ledger; each main library has `cases/<library>/SURFACE.md` and `cases/<library>/workloads-sample.py` to point at. Hybrid limits: `h11` 411, `docstring-parser` 466, `sortedcontainers` 695; run the referee's `statement_lines` on the original for `hyperframe` and `jmespath`.
+- M2 is closed except for the official pilot benchmark (the smoke run passed).
 
 ## Next
-1. When an `h11` arm reports: `scripts/referee.sh h11 <arm> <commit>`. Keep an accepted arm on its branch until the sibling arm is accepted or blocked (merge order rule), then squash both, tag, attempt rows. Then `h11-py-twin` (30 minutes).
-2. Keep two implementer slots busy: next library is `docstring-parser` (oracle in the tag; write `cases/docstring-parser/workloads-sample.py` like the `h11` one), then `sortedcontainers`, `hyperframe`, `jmespath`.
-3. Benchmarks need a quiet laptop. Run them in a block when no implementer runs, at the latest from 21:30 UTC: for each library with accepted arms, three runs of `python3 ~/.cache/rust-rewrite-study/referee/<tag>/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback`, 60 seconds apart. Then `python3 scripts/analyze.py`.
-4. M3 research gate, then M4: results tables, `docs/writeup/`, `docs/HELD.md`. Write `docs/strength/<library>.md` for each main library from `runs/strength/`.
+1. When an arm reports: `scripts/referee.sh <library> <arm> <commit>`. Pass: keep `py-opt` and `rust` on their branches until both are final, then squash both, tag, attempt rows, push. Fail: attempt row, fresh implementer with the minimized divergence; plateau rule after two attempts without progress.
+2. Keep two implementer slots busy in the pre-registered order.
+3. Benchmarks need a quiet laptop: one block when no implementer runs, at the latest from 21:30 UTC. For each library with accepted arms: stage `original` and the accepted arms from `main` with `SOURCE.json` (see the ledger entry on the pilot), then three runs of `python3 ~/.cache/rust-rewrite-study/referee/referee-v4/referee/__main__.py bench --library L --arms-dir DIR --out bench/manifests/L/laptop-N --fast --environment laptop-fallback`, 60 seconds apart. Then `python3 scripts/analyze.py`.
+4. M3 research gate, then M4: results tables, `docs/writeup/`, `docs/HELD.md`.
 
 ## Open questions
 None that block. Orchestrator calls for Daniel's review are in `docs/DECISIONS.md`, newest first.
