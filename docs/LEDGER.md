@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-29] docs | both repositories public at Daniel's request, linked from the post
+- What: the study and referee repositories are public on GitHub. The post on danielpuri.com links both instead of saying the code is private. Both READMEs were brought up to date first: the study README had said "no results yet", and the referee README named `referee-v4`.
+- Why: Daniel asked in chat ("public repo it should be public on my website"). Before the switch, a scan of the full history of both repositories found no secrets, no home-folder paths and no email other than Daniel's. The benchmark workflow is manual only and has read-only permissions, so going public starts nothing.
+- Next: the CI rerun with five jobs per library is now free, because standard GitHub runners cost nothing in public repositories. It still waits for Daniel's word.
+
 ## [2026-11-29] docs | write-up published on danielpuri.com at Daniel's request
 - What: a web version of the write-up is `posts/rust-rewrite-speedup.html` in the `danielpuri.com` repository (commit `bac8d8c`), linked from the home page. Every number comes from `docs/results/results.md`.
 - Why: Daniel asked for it in chat. The web version follows the site's writing guide (first person, plain words, tables), is marked preliminary, and keeps first person only for what Daniel did himself: setting up the loop and lacking CI credits. Calls the planning agent made alone are named as such under Limits. A fact check against the run record fixed four errors in the first web draft before it went live.

@@ -29,12 +29,13 @@ All 18 first attempts passed the referee of their time. A red-team sweep after a
 Main libraries, original time over arm time: rust 1.31 to 6.45 (geometric mean 2.65); py-opt 1.04 to 2.81 (1.87); PyPy steady state 1.46 to 5.37 (2.16), cold process about 1; py-twin 0.25 to 0.91, so every twin is slower than its original and the language factor (2.67 to 9.21) is larger than the total. Pilot `mdurl`: rust 14.94, py-opt 4.00, twin 0.54.
 Predictions 2, 3 and 4 failed. Prediction 1 holds by its formula and is not meaningful.
 Draft write-up: `docs/writeup/2026-11-28-where-the-speedup-comes-from.md`. Published version, at Daniel's request on 2026-11-29: https://danielpuri.com/posts/rust-rewrite-speedup.html (labelled preliminary).
+Both repositories are public since 2026-11-29 at Daniel's request, and the post links them.
 
 ## In progress
 Nothing.
 
 ## Next (all need Daniel; see `docs/HELD.md`)
-1. Review the orchestrator calls. The write-up is live on danielpuri.com as a preliminary result; the repositories stay private.
+1. Review the orchestrator calls. The write-up is live on danielpuri.com as a preliminary result, and both repositories are public.
 2. Decide the scope questions: `str` subclasses and undeclared types, the 50% hybrid rule, the source policy, `cachetools` in the selection.
 3. Follow-ups in `TASKS.md`: CI rerun of the benchmarks with five jobs per library, a red-team sweep of `jmespath` and `mdurl` on declared types, the recursion-depth gap of the `jmespath` oracle.
 
@@ -43,7 +44,7 @@ Nothing.
 - Why the PyPy arm of `jmespath` gives different output on one workload.
 
 ## Known broken
-- The GitHub Actions benchmark workflow in the referee repository has never run (no credits).
+- The GitHub Actions benchmark workflow in the referee repository has never run. Credits no longer block it: standard runners are free for public repositories. It still needs Daniel's word and a `submissions/` staging step.
 - Known gaps that the referee does not see are in `docs/HELD.md`: undeclared types in `mdurl` and `h11`, the recursion depth model of the `jmespath` rust arm and twin.
 - `jmespath` and `mdurl` had no red-team sweep on declared types after acceptance.
 - Second attempts started in a tree that held the sibling arm, so blindness rested on the brief for those six attempts.

@@ -5,6 +5,10 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-29] Made public at Daniel's request: both repositories
+- What: on 2026-11-29 Daniel asked in chat for the repository to be public and linked from his website. Both `danielpuri1901/rust-rewrite-speedup-study` and `danielpuri1901/rust-rewrite-referee` are public, and the post links both (site repository commit `809df75`). A scan of the full git history of both found no secrets, tokens, keys or home-folder paths; the only email is Daniel's, which his site already shows. Every upstream library under `cases/*/original/` keeps its license file.
+- Still held: a CI rerun before any wider sharing, the upstream bug report for `mdurl`, and the items below. The CI rerun no longer needs credits, because standard GitHub runners are free for public repositories.
+
 ## [2026-11-29] Published at Daniel's request: the write-up on danielpuri.com
 - What: on 2026-11-29 Daniel asked in chat to put the write-up on danielpuri.com. A web version in his site's voice is live at https://danielpuri.com/posts/rust-rewrite-speedup.html (site repository commit `bac8d8c`), labelled preliminary: one laptop, three runs per library. It links no repository; both study repositories stay private.
 - Still held: making the repositories public, a CI rerun before any wider sharing, and the items below.
