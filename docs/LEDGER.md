@@ -5,6 +5,11 @@ Entry format: `## [YYYY-MM-DD] type | title` then What, Why, Next.
 Types: feat, fix, refactor, docs, infra, decision, backfill.
 Git holds the what. This file holds the why.
 
+## [2026-11-29] docs | write-up published on danielpuri.com at Daniel's request
+- What: a web version of the write-up is `posts/rust-rewrite-speedup.html` in the `danielpuri.com` repository (commit `bac8d8c`), linked from the home page. Every number comes from `docs/results/results.md`.
+- Why: Daniel asked for it in chat. The web version follows the site's writing guide (first person, plain words, tables), is marked preliminary, and keeps first person only for what Daniel did himself: setting up the loop and lacking CI credits. Calls the planning agent made alone are named as such under Limits. A fact check against the run record fixed four errors in the first web draft before it went live.
+- Next: Daniel's review of the remaining items in `docs/HELD.md`.
+
 ## [2026-11-28] feat | M4 done: results for six libraries and a draft write-up, held for Daniel
 - What: the benchmark block ended at 22:22 UTC with 18 runs (three per library, six arms each). `docs/results/results.md` holds every table. The draft is `docs/writeup/2026-11-28-where-the-speedup-comes-from.md`. `docs/HELD.md` lists the write-up, the orchestrator calls and four scope or gap items. The referee has a tag `referee-v8` with one change to the benchmark command.
 - Why, in numbers from the results file: on the five main libraries the rust arms are 1.31 to 6.45 times faster than the originals (geometric mean 2.65), the optimized Python arms 1.04 to 2.81 times (1.87), and PyPy 1.46 to 5.37 times at steady state (2.16) and about level in a cold process. Every twin is slower than its original (design factor 0.25 to 0.91), so the language factor (2.67 to 9.21) is larger than the total. Predictions 2, 3 and 4 failed; prediction 1 holds by its formula and is not meaningful. The noise band was within 1% in every library. In four libraries the wall-clock check flagged the `pypy` arm; that is JIT warm-up in one cold process, so the analysis and `referee-v8` record it as a note.

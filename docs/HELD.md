@@ -5,8 +5,12 @@ Nothing here is sent, filed, posted or made public by an agent.
 
 Entry format: `## [YYYY-MM-DD] title` then What, Draft, Why held.
 
+## [2026-11-29] Published at Daniel's request: the write-up on danielpuri.com
+- What: on 2026-11-29 Daniel asked in chat to put the write-up on danielpuri.com. A web version in his site's voice is live at https://danielpuri.com/posts/rust-rewrite-speedup.html (site repository commit `bac8d8c`), labelled preliminary: one laptop, three runs per library. It links no repository; both study repositories stay private.
+- Still held: making the repositories public, a CI rerun before any wider sharing, and the items below.
+
 ## [2026-11-28] The write-up, and everything that would leave the two private repositories
-- What: the draft `docs/writeup/2026-11-28-where-the-speedup-comes-from.md` with the results of the first run. Nothing was published, posted, filed or sent. Both repositories are private.
+- What: the draft `docs/writeup/2026-11-28-where-the-speedup-comes-from.md` with the results of the first run. On 2026-11-28 nothing was published, posted, filed or sent. Both repositories are private.
 - Draft: the file itself. Before any publication: rerun the benchmarks in CI with five jobs per library (the workflow is `.github/workflows/bench.yml` in the referee repository, never run for lack of credits), decide the scope questions below, and read the "Deviations from the plan" and "Limits" sections.
 - Why held: rule 12. Publication, a public repository and any post need Daniel's word.
 
