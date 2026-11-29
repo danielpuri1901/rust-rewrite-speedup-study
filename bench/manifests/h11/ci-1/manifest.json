@@ -1,0 +1,253 @@
+{
+ "library": "h11",
+ "seed": "3191684643168402497",
+ "fast": false,
+ "environment": "github-actions",
+ "source": {
+  "study_commit": "f4702fcf66f0a1008be4067d8d3016b7159bd3df",
+  "arms": {
+   "original": {
+    "tree": "7a443e0e0458d90335cc49132d90fc4eebfd20f9"
+   },
+   "py-opt": {
+    "tree": "c3ee9bedd6ce156e5575444a0b859cc2d37b22b7"
+   },
+   "rust": {
+    "tree": "ee707232006bb939fbd77bb09654968a6c5492c8"
+   },
+   "py-twin": {
+    "tree": "56956058cd3f6892bf9d04dfba3aaec9a80be761"
+   }
+  }
+ },
+ "host": {},
+ "referee_commit": "cf26cf1a3441327ba7b3953dfc415484555e85b0",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "versions": {
+  "original": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "original-aa": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "pypy": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)] | pyperf 2.11.0",
+  "py-opt": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "rust": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "py-twin": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "request_headers-S",
+  "request_headers-M",
+  "request_headers-L",
+  "chunked_body-S",
+  "chunked_body-M",
+  "chunked_body-L",
+  "pipelined-S",
+  "pipelined-M",
+  "pipelined-L"
+ ],
+ "medians": {
+  "original": {
+   "request_headers-S": 4.27538891601565e-05,
+   "request_headers-M": 0.00015798533105468304,
+   "request_headers-L": 0.0020171535781248195,
+   "chunked_body-S": 4.446209594726608e-05,
+   "chunked_body-M": 0.00018126999707032687,
+   "chunked_body-L": 0.002406414218750541,
+   "pipelined-S": 3.953465454101246e-05,
+   "pipelined-M": 0.0001625696899413831,
+   "pipelined-L": 0.002457592890625193
+  },
+  "original-aa": {
+   "request_headers-S": 4.2828624999999634e-05,
+   "request_headers-M": 0.0001582621469726625,
+   "request_headers-L": 0.0020025211953127453,
+   "chunked_body-S": 4.3738511718745265e-05,
+   "chunked_body-M": 0.00018308506298828076,
+   "chunked_body-L": 0.002387580875000239,
+   "pipelined-S": 3.9820755493163995e-05,
+   "pipelined-M": 0.00015877043798828705,
+   "pipelined-L": 0.0024901927187492845
+  },
+  "pypy": {
+   "request_headers-S": 1.9342906494140485e-05,
+   "request_headers-M": 0.00012687950146483828,
+   "request_headers-L": 0.002588276484374985,
+   "chunked_body-S": 1.3485814331054558e-05,
+   "chunked_body-M": 4.970639135742222e-05,
+   "chunked_body-L": 0.0010879085117188048,
+   "pipelined-S": 1.5003537353515395e-05,
+   "pipelined-M": 6.656855737305345e-05,
+   "pipelined-L": 0.001332622207031342
+  },
+  "py-opt": {
+   "request_headers-S": 2.0991654357910457e-05,
+   "request_headers-M": 5.3429396972656806e-05,
+   "request_headers-L": 0.0005554614277343828,
+   "chunked_body-S": 2.843070812987708e-05,
+   "chunked_body-M": 8.572457910156761e-05,
+   "chunked_body-L": 0.0009658468125000041,
+   "pipelined-S": 2.1574283874510602e-05,
+   "pipelined-M": 8.490161035160093e-05,
+   "pipelined-L": 0.0012952285000000785
+  },
+  "rust": {
+   "request_headers-S": 1.3142849548340371e-05,
+   "request_headers-M": 3.486451550293104e-05,
+   "request_headers-L": 0.0004779839589842405,
+   "chunked_body-S": 1.4072171264648686e-05,
+   "chunked_body-M": 6.380636938475848e-05,
+   "chunked_body-L": 0.0008933375195310234,
+   "pipelined-S": 1.2922796447753515e-05,
+   "pipelined-M": 4.9663358642565436e-05,
+   "pipelined-L": 0.0007775082148435697
+  },
+  "py-twin": {
+   "request_headers-S": 0.00017234590966797025,
+   "request_headers-M": 0.000858614566406235,
+   "request_headers-L": 0.011713560843750415,
+   "chunked_body-S": 9.650178198240822e-05,
+   "chunked_body-M": 0.0003057162656249779,
+   "chunked_body-L": 0.0035776804374982873,
+   "pipelined-S": 0.00014102846191405005,
+   "pipelined-M": 0.0005727828359374243,
+   "pipelined-L": 0.00892301743749968
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "request_headers-S": 4.460488559999476e-05,
+   "request_headers-M": 0.00016063992733336363,
+   "request_headers-L": 0.002034676739999668,
+   "chunked_body-S": 4.5457032199999505e-05,
+   "chunked_body-M": 0.000187740539999974,
+   "chunked_body-L": 0.0023813484050003806,
+   "pipelined-S": 4.0764893099992606e-05,
+   "pipelined-M": 0.00016016527933334146,
+   "pipelined-L": 0.0024201667949995454
+  },
+  "original-aa": {
+   "request_headers-S": 4.403272680000327e-05,
+   "request_headers-M": 0.0001573879276666427,
+   "request_headers-L": 0.0019818432499999973,
+   "chunked_body-S": 4.4189243899984376e-05,
+   "chunked_body-M": 0.00018779347766663553,
+   "chunked_body-L": 0.0024227320599999303,
+   "pipelined-S": 4.0695737199996526e-05,
+   "pipelined-M": 0.00016379215900004358,
+   "pipelined-L": 0.0024949943750004876
+  },
+  "pypy": {
+   "request_headers-S": 4.5451400100000686e-05,
+   "request_headers-M": 0.00021906150666670026,
+   "request_headers-L": 0.0027274900050008456,
+   "chunked_body-S": 4.470261290000508e-05,
+   "chunked_body-M": 0.00015996495633332112,
+   "chunked_body-L": 0.0015815784600005144,
+   "pipelined-S": 4.450809489999301e-05,
+   "pipelined-M": 0.00015437874366667378,
+   "pipelined-L": 0.002543054674999894
+  },
+  "py-opt": {
+   "request_headers-S": 2.1581620300003124e-05,
+   "request_headers-M": 5.626977566669211e-05,
+   "request_headers-L": 0.0005558220000000347,
+   "chunked_body-S": 2.9536800400001085e-05,
+   "chunked_body-M": 9.012986866666021e-05,
+   "chunked_body-L": 0.0009857717250002906,
+   "pipelined-S": 2.238688339999726e-05,
+   "pipelined-M": 8.847001100002672e-05,
+   "pipelined-L": 0.0012976362300003074
+  },
+  "rust": {
+   "request_headers-S": 1.3993465999999444e-05,
+   "request_headers-M": 3.724491666666078e-05,
+   "request_headers-L": 0.000443956260000391,
+   "chunked_body-S": 1.4410464100001264e-05,
+   "chunked_body-M": 6.810616466664973e-05,
+   "chunked_body-L": 0.0008923054500002081,
+   "pipelined-S": 1.3891393900007643e-05,
+   "pipelined-M": 5.247372133332343e-05,
+   "pipelined-L": 0.0007653604550000636
+  },
+  "py-twin": {
+   "request_headers-S": 0.00017280506619998733,
+   "request_headers-M": 0.0008550178233333554,
+   "request_headers-L": 0.012030085815000006,
+   "chunked_body-S": 9.727646479999521e-05,
+   "chunked_body-M": 0.0003180014543333224,
+   "chunked_body-L": 0.0034899460150001004,
+   "pipelined-S": 0.00014108972669999958,
+   "pipelined-M": 0.0005497085963332893,
+   "pipelined-L": 0.008712431179999954
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "request_headers-S": 0.002000707999968654,
+   "chunked_body-S": 0.0010071789999983594,
+   "pipelined-S": 0.0005356679999977132
+  },
+  "original-aa": {
+   "request_headers-S": 3.630399999110523e-05,
+   "chunked_body-S": 0.0001433360000646644,
+   "pipelined-S": -0.00037682800007132755
+  },
+  "pypy": {
+   "request_headers-S": -0.003408845999956611,
+   "chunked_body-S": 0.0007801770000241959,
+   "pipelined-S": -0.00041734000012638717
+  },
+  "py-opt": {
+   "request_headers-S": -0.0003046099998300633,
+   "chunked_body-S": 0.0008794579998721019,
+   "pipelined-S": 0.0009104229999365998
+  },
+  "rust": {
+   "request_headers-S": 3.48720001284164e-05,
+   "chunked_body-S": 0.0003076549999150302,
+   "pipelined-S": -2.148300006865611e-05
+  },
+  "py-twin": {
+   "request_headers-S": 0.002467352999929062,
+   "chunked_body-S": -3.0607000098825665e-05,
+   "pipelined-S": 0.0007383780000509432
+  }
+ },
+ "import_seconds": {
+  "original": 0.0269,
+  "original-aa": 0.0266,
+  "pypy": 0.0455,
+  "py-opt": 0.027,
+  "rust": 0.0256,
+  "py-twin": 0.0262
+ },
+ "problems": [],
+ "notes": [
+  "pypy request_headers-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy chunked_body-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy chunked_body-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy pipelined-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy pipelined-M: the timed loop is much faster than a wall-clock run on fresh inputs"
+ ],
+ "files": {
+  "original-aa.facts.jsonl": "5c10b45f3d7965453aa92a9d7e5227ff82c48f6c564394506078b1d7de1b1a21",
+  "original-aa.json": "683e9acd927ea9292d46fa7a975afcdcd112914d7c3859555f88d3dae89b07e9",
+  "original.facts.jsonl": "5c10b45f3d7965453aa92a9d7e5227ff82c48f6c564394506078b1d7de1b1a21",
+  "original.json": "8c32aaa28e0587df3e865f842c741279ec85a8b89b0bd1fc44e34ab49afe40c9",
+  "py-opt.facts.jsonl": "5c10b45f3d7965453aa92a9d7e5227ff82c48f6c564394506078b1d7de1b1a21",
+  "py-opt.json": "be695603f74cb49ba68ff1840e84a6433403119b7fab4a9959ed5848e3cfba32",
+  "py-twin.facts.jsonl": "5c10b45f3d7965453aa92a9d7e5227ff82c48f6c564394506078b1d7de1b1a21",
+  "py-twin.json": "82adf05f08c45058014f856c21152db5496a76803f0791e41b94d8093ecfcaee",
+  "pypy.facts.jsonl": "3075b26e39dba2cb98d3cf85dc380c4351a800faf643b9b2a94331c8114d691e",
+  "pypy.json": "a48cc830d78fa9bf1c8e666f88b9f0d9aea993f95904110587eaad91df809864",
+  "rust.facts.jsonl": "5c10b45f3d7965453aa92a9d7e5227ff82c48f6c564394506078b1d7de1b1a21",
+  "rust.json": "13d1968699fe03fe2ecdf1b5ef10511f9df660e135bb3d0a5af3edde66d04616"
+ }
+}

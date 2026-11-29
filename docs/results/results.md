@@ -15,11 +15,11 @@ PyPy cold is the original on PyPy against the original on CPython in one fresh p
 | library | role | environment | runs | total (original / rust) | design (original / py-twin) | language (py-twin / rust) | stay (original / py-opt) | runtime (original / PyPy, steady state) | PyPy cold | noise band |
 |---|---|---|---|---|---|---|---|---|---|---|
 | mdurl | pilot | laptop-fallback (fallback) | 3 | 14.94 [14.91, 15.10] | 0.54 [0.54, 0.54] | 30.37 [30.26, 30.55] | 4.00 [3.94, 4.08] | 0.71 [0.71, 0.71] | 0.66 [0.65, 0.66] | 0.99 to 1.01 |
-| h11 | main | laptop-fallback (fallback) | 3 | 3.03 [3.00, 3.04] | 0.25 [0.25, 0.25] | 9.21 [9.14, 9.22] | 2.07 [2.07, 2.07] | 1.65 [1.63, 1.65] | 0.95 [0.94, 0.95] | 1.00 to 1.00 |
-| docstring-parser | main | laptop-fallback (fallback) | 3 | 3.63 [3.62, 3.64] | 0.59 [0.59, 0.59] | 5.85 [5.85, 5.86] | 2.81 [2.79, 2.83] | 1.55 [1.53, 1.56] | 0.83 [0.81, 0.85] | 0.99 to 1.01 |
-| sortedcontainers | main | laptop-fallback (fallback) | 3 | 1.31 [1.31, 1.31] | 0.26 [0.26, 0.27] | 4.48 [4.47, 4.48] | 1.04 [1.03, 1.04] | 1.46 [1.45, 1.46] | 1.14 [1.12, 1.14] | 1.00 to 1.00 |
-| hyperframe | main | laptop-fallback (fallback) | 3 | 1.39 [1.38, 1.40] | 0.52 [0.52, 0.52] | 2.67 [2.66, 2.69] | 1.48 [1.46, 1.49] | 5.37 [5.26, 5.48] | 1.15 [1.13, 1.18] | 0.99 to 1.01 |
-| jmespath | main | laptop-fallback (fallback) | 3 | 6.45 [6.40, 6.49] | 0.91 [0.91, 0.92] | 7.28 [7.25, 7.30] | 2.57 [2.56, 2.59] | 2.37 [2.37, 2.41] | 1.08 [1.06, 1.09] | 0.99 to 1.01 |
+| h11 | main | github-actions | 5 | 3.56 [3.27, 3.66] | 0.31 [0.29, 0.34] | 8.76 [8.57, 8.99] | 2.14 [2.08, 2.17] | 1.85 [1.69, 2.30] | 1.00 [0.96, 1.18] | 0.99 to 1.01 |
+| docstring-parser | main | github-actions | 5 | 3.60 [3.52, 3.97] | 0.60 [0.56, 0.61] | 6.05 [5.60, 6.37] | 2.74 [2.70, 2.82] | 2.04 [1.84, 2.38] | 0.83 [0.77, 0.97] | 0.99 to 1.01 |
+| sortedcontainers | main | github-actions | 5 | 1.20 [1.10, 1.24] | 0.28 [0.27, 0.29] | 3.92 [3.67, 4.20] | 1.04 [1.03, 1.06] | 1.73 [1.64, 1.81] | 1.27 [1.25, 1.32] | 0.97 to 1.03 |
+| hyperframe | main | github-actions | 5 | 1.60 [1.41, 1.61] | 0.53 [0.52, 0.53] | 3.02 [2.70, 3.04] | 1.53 [1.47, 1.54] | 5.52 [5.49, 7.29] | 1.11 [1.08, 1.25] | 0.99 to 1.01 |
+| jmespath | main | github-actions | 5 | 6.90 [6.39, 7.56] | 0.99 [0.97, 1.00] | 7.45 [6.70, 8.20] | 2.51 [2.51, 2.65] | 2.90 [2.65, 3.27] | 1.08 [1.05, 1.31] | 1.00 to 1.00 |
 
 ## Verdict per factor
 
@@ -40,11 +40,11 @@ The language term is measured on the Rust arm's design only.
 | library | log2 total | log2 design | log2 language | largest identity error | language share | share meaningful |
 |---|---|---|---|---|---|---|
 | mdurl | 3.90 | -0.89 | 4.92 | 2.2e-16 | 1.26 [1.26, 1.26] | no |
-| h11 | 1.60 | -1.99 | 3.20 | 2.2e-16 | 2.00 [2.00, 2.01] | no |
-| docstring-parser | 1.86 | -0.76 | 2.55 | 2.2e-16 | 1.37 [1.37, 1.37] | no |
-| sortedcontainers | 0.39 | -1.92 | 2.16 | 2.2e-16 | 5.53 [5.52, 5.56] | no |
-| hyperframe | 0.48 | -0.95 | 1.42 | 2.2e-16 | 2.97 [2.96, 3.04] | no |
-| jmespath | 2.69 | -0.13 | 2.86 | 2.2e-16 | 1.06 [1.06, 1.07] | no |
+| h11 | 1.83 | -1.71 | 3.13 | 2.2e-16 | 1.73 [1.66, 1.84] | no |
+| docstring-parser | 1.85 | -0.73 | 2.60 | 2.2e-16 | 1.36 [1.34, 1.43] | no |
+| sortedcontainers | 0.26 | -1.85 | 1.97 | 2.2e-16 | 7.67 [6.44, 14.08] | no |
+| hyperframe | 0.68 | -0.92 | 1.59 | 3.3e-16 | 2.36 [2.32, 2.87] | no |
+| jmespath | 2.79 | -0.02 | 2.90 | 2.2e-16 | 1.04 [1.03, 1.04] | no |
 
 The language share is ln(language) / ln(total), as pre-registered. It is not meaningful where the design factor is below 1 or the total is not distinguishable from 1: it then exceeds 1 or divides by a number near 0.
 
@@ -57,31 +57,31 @@ The language share is ln(language) / ln(total), as pre-registered. It is not mea
 | mdurl | design | 0.54 | 0.55 | 0.54 |
 | mdurl | language | 24.42 | 31.84 | 38.12 |
 | mdurl | runtime | 2.81 | 0.96 | 0.36 |
-| h11 | total | 2.77 | 3.14 | 3.21 |
-| h11 | stay | 1.74 | 2.20 | 2.37 |
-| h11 | design | 0.26 | 0.25 | 0.24 |
-| h11 | language | 9.84 | 9.17 | 8.68 |
-| h11 | runtime | 1.87 | 1.80 | 1.37 |
-| docstring-parser | total | 3.72 | 3.70 | 3.47 |
-| docstring-parser | stay | 2.40 | 3.11 | 3.05 |
-| docstring-parser | design | 0.69 | 0.55 | 0.55 |
-| docstring-parser | language | 5.29 | 6.42 | 5.96 |
-| docstring-parser | runtime | 1.88 | 1.49 | 1.36 |
-| sortedcontainers | total | 1.22 | 1.33 | 1.40 |
-| sortedcontainers | stay | 1.05 | 1.02 | 1.05 |
-| sortedcontainers | design | 0.27 | 0.25 | 0.28 |
-| sortedcontainers | language | 3.95 | 4.89 | 4.70 |
-| sortedcontainers | runtime | 2.03 | 1.20 | 1.35 |
-| hyperframe | total | 1.38 | 1.39 | 1.39 |
-| hyperframe | stay | 1.48 | 1.49 | 1.49 |
-| hyperframe | design | 0.52 | 0.52 | 0.52 |
-| hyperframe | language | 2.67 | 2.68 | 2.66 |
-| hyperframe | runtime | 5.51 | 5.09 | 5.51 |
-| jmespath | total | 6.50 | 7.00 | 5.95 |
-| jmespath | stay | 2.11 | 2.89 | 2.88 |
-| jmespath | design | 0.87 | 0.92 | 0.95 |
-| jmespath | language | 7.55 | 7.83 | 6.59 |
-| jmespath | runtime | 2.42 | 2.26 | 2.52 |
+| h11 | total | 3.37 | 3.66 | 3.65 |
+| h11 | stay | 1.78 | 2.25 | 2.53 |
+| h11 | design | 0.34 | 0.30 | 0.29 |
+| h11 | language | 9.12 | 8.93 | 8.62 |
+| h11 | runtime | 2.64 | 2.06 | 1.41 |
+| docstring-parser | total | 4.26 | 3.41 | 3.39 |
+| docstring-parser | stay | 2.26 | 3.09 | 3.06 |
+| docstring-parser | design | 0.74 | 0.56 | 0.55 |
+| docstring-parser | language | 6.01 | 6.10 | 5.89 |
+| docstring-parser | runtime | 2.92 | 2.06 | 1.70 |
+| sortedcontainers | total | 1.14 | 1.20 | 1.23 |
+| sortedcontainers | stay | 1.06 | 1.02 | 1.03 |
+| sortedcontainers | design | 0.28 | 0.27 | 0.28 |
+| sortedcontainers | language | 3.66 | 4.31 | 3.95 |
+| sortedcontainers | runtime | 2.43 | 1.39 | 1.58 |
+| hyperframe | total | 1.60 | 1.62 | 1.58 |
+| hyperframe | stay | 1.52 | 1.53 | 1.52 |
+| hyperframe | design | 0.53 | 0.53 | 0.53 |
+| hyperframe | language | 3.01 | 3.05 | 2.97 |
+| hyperframe | runtime | 5.78 | 5.47 | 5.46 |
+| jmespath | total | 7.11 | 8.06 | 5.86 |
+| jmespath | stay | 2.07 | 2.88 | 2.77 |
+| jmespath | design | 0.94 | 1.01 | 1.01 |
+| jmespath | language | 7.82 | 8.45 | 6.39 |
+| jmespath | runtime | 2.92 | 3.17 | 2.58 |
 
 ## Factor per benchmark (median over runs)
 
@@ -96,51 +96,51 @@ The language share is ln(language) / ln(total), as pre-registered. It is not mea
 | mdurl | parse_format-S | 5.87 | 0.28 | 20.65 | 1.69 | 4.02 |
 | mdurl | parse_format-M | 6.96 | 0.29 | 23.81 | 3.98 | 0.48 |
 | mdurl | parse_format-L | 9.79 | 0.27 | 35.97 | 9.27 | 0.27 |
-| h11 | request_headers-S | 2.93 | 0.21 | 13.77 | 1.93 | 1.73 |
-| h11 | request_headers-M | 4.06 | 0.17 | 24.80 | 2.77 | 1.28 |
-| h11 | request_headers-L | 4.68 | 0.15 | 30.32 | 3.14 | 0.92 |
-| h11 | chunked_body-S | 2.69 | 0.39 | 6.91 | 1.55 | 2.05 |
-| h11 | chunked_body-M | 2.77 | 0.57 | 4.93 | 2.16 | 3.04 |
-| h11 | chunked_body-L | 2.77 | 0.63 | 4.38 | 2.48 | 2.20 |
-| h11 | pipelined-S | 2.68 | 0.23 | 11.49 | 1.78 | 1.86 |
-| h11 | pipelined-M | 2.87 | 0.24 | 11.89 | 1.86 | 1.79 |
-| h11 | pipelined-L | 2.78 | 0.23 | 11.73 | 1.84 | 1.51 |
-| docstring-parser | google_parse-S | 3.98 | 0.67 | 5.88 | 2.10 | 1.67 |
-| docstring-parser | google_parse-M | 3.48 | 0.44 | 7.95 | 2.57 | 1.17 |
-| docstring-parser | google_parse-L | 3.16 | 0.44 | 7.24 | 2.53 | 1.03 |
-| docstring-parser | numpydoc_parse-S | 4.94 | 0.67 | 7.36 | 2.59 | 1.89 |
-| docstring-parser | numpydoc_parse-M | 5.21 | 0.57 | 9.10 | 3.80 | 1.48 |
-| docstring-parser | numpydoc_parse-L | 4.90 | 0.57 | 8.57 | 3.77 | 1.44 |
-| docstring-parser | rest_parse_compose-S | 2.85 | 0.74 | 3.86 | 2.59 | 2.12 |
-| docstring-parser | rest_parse_compose-M | 3.05 | 0.71 | 4.33 | 3.22 | 2.07 |
-| docstring-parser | rest_parse_compose-L | 2.92 | 0.72 | 4.01 | 3.08 | 1.85 |
-| sortedcontainers | sortedlist_mixed-S | 1.31 | 0.19 | 6.98 | 1.03 | 2.14 |
-| sortedcontainers | sortedlist_mixed-M | 1.70 | 0.20 | 8.42 | 1.01 | 1.85 |
-| sortedcontainers | sortedlist_mixed-L | 1.91 | 0.24 | 7.79 | 1.09 | 2.38 |
-| sortedcontainers | sorteddict_mixed-S | 1.33 | 0.29 | 4.60 | 1.03 | 2.99 |
-| sortedcontainers | sorteddict_mixed-M | 1.35 | 0.24 | 5.67 | 1.02 | 2.00 |
-| sortedcontainers | sorteddict_mixed-L | 1.35 | 0.25 | 5.45 | 1.04 | 2.03 |
-| sortedcontainers | sortedset_algebra-S | 1.05 | 0.42 | 2.51 | 1.08 | 1.48 |
-| sortedcontainers | sortedset_algebra-M | 1.08 | 0.34 | 3.16 | 1.01 | 0.69 |
-| sortedcontainers | sortedset_algebra-L | 1.13 | 0.37 | 3.06 | 1.02 | 0.77 |
-| hyperframe | parse_stream-S | 1.27 | 0.46 | 2.75 | 1.32 | 8.03 |
-| hyperframe | parse_stream-M | 1.26 | 0.46 | 2.74 | 1.32 | 6.29 |
-| hyperframe | parse_stream-L | 1.25 | 0.47 | 2.66 | 1.32 | 8.88 |
-| hyperframe | serialize_mixed-S | 1.44 | 0.58 | 2.48 | 1.57 | 4.80 |
-| hyperframe | serialize_mixed-M | 1.47 | 0.59 | 2.47 | 1.58 | 4.50 |
-| hyperframe | serialize_mixed-L | 1.45 | 0.58 | 2.48 | 1.57 | 4.04 |
-| hyperframe | roundtrip_data-S | 1.45 | 0.52 | 2.78 | 1.56 | 4.77 |
-| hyperframe | roundtrip_data-M | 1.46 | 0.52 | 2.84 | 1.59 | 4.91 |
-| hyperframe | roundtrip_data-L | 1.49 | 0.52 | 2.89 | 1.60 | 5.40 |
-| jmespath | search_people-S | 7.52 | 0.83 | 9.08 | 1.70 | 2.61 |
-| jmespath | search_people-M | 11.04 | 0.98 | 11.29 | 4.89 | 2.57 |
-| jmespath | search_people-L | 11.08 | 0.99 | 11.09 | 5.64 | 2.97 |
-| jmespath | compile_many-S | 4.63 | 0.77 | 6.02 | 1.55 | 2.03 |
-| jmespath | compile_many-M | 4.38 | 0.77 | 5.68 | 1.55 | 1.82 |
-| jmespath | compile_many-L | 3.33 | 0.79 | 4.24 | 1.46 | 2.02 |
-| jmespath | reuse_compiled-S | 8.87 | 1.07 | 8.28 | 5.25 | 2.70 |
-| jmespath | reuse_compiled-M | 9.09 | 1.08 | 8.39 | 5.37 | 2.62 |
-| jmespath | reuse_compiled-L | 8.69 | 1.13 | 7.70 | 5.60 | 2.73 |
+| h11 | request_headers-S | 3.57 | 0.28 | 12.83 | 2.04 | 2.21 |
+| h11 | request_headers-M | 4.86 | 0.19 | 24.54 | 2.96 | 1.27 |
+| h11 | request_headers-L | 4.99 | 0.18 | 26.80 | 3.85 | 0.82 |
+| h11 | chunked_body-S | 3.31 | 0.52 | 6.45 | 1.54 | 3.30 |
+| h11 | chunked_body-M | 3.08 | 0.62 | 4.89 | 2.21 | 3.65 |
+| h11 | chunked_body-L | 2.94 | 0.67 | 4.51 | 2.59 | 2.70 |
+| h11 | pipelined-S | 3.23 | 0.31 | 10.41 | 1.82 | 2.64 |
+| h11 | pipelined-M | 3.37 | 0.31 | 10.91 | 1.87 | 2.44 |
+| h11 | pipelined-L | 3.47 | 0.31 | 11.23 | 1.88 | 1.87 |
+| docstring-parser | google_parse-S | 4.98 | 0.74 | 7.03 | 2.12 | 2.70 |
+| docstring-parser | google_parse-M | 3.20 | 0.44 | 7.62 | 2.54 | 1.74 |
+| docstring-parser | google_parse-L | 3.23 | 0.43 | 7.52 | 2.53 | 1.40 |
+| docstring-parser | numpydoc_parse-S | 4.90 | 0.71 | 7.01 | 2.24 | 2.85 |
+| docstring-parser | numpydoc_parse-M | 4.66 | 0.59 | 8.30 | 3.73 | 1.90 |
+| docstring-parser | numpydoc_parse-L | 4.46 | 0.57 | 7.93 | 3.83 | 1.62 |
+| docstring-parser | rest_parse_compose-S | 3.35 | 0.76 | 4.60 | 2.46 | 3.26 |
+| docstring-parser | rest_parse_compose-M | 2.88 | 0.71 | 4.16 | 3.23 | 2.81 |
+| docstring-parser | rest_parse_compose-L | 2.90 | 0.71 | 4.00 | 3.07 | 2.26 |
+| sortedcontainers | sortedlist_mixed-S | 1.23 | 0.20 | 6.17 | 1.05 | 2.49 |
+| sortedcontainers | sortedlist_mixed-M | 1.48 | 0.21 | 7.01 | 1.03 | 2.13 |
+| sortedcontainers | sortedlist_mixed-L | 1.56 | 0.25 | 6.17 | 1.03 | 2.80 |
+| sortedcontainers | sorteddict_mixed-S | 1.30 | 0.32 | 4.22 | 1.04 | 3.88 |
+| sortedcontainers | sorteddict_mixed-M | 1.29 | 0.25 | 5.23 | 1.01 | 2.41 |
+| sortedcontainers | sorteddict_mixed-L | 1.23 | 0.26 | 4.80 | 1.02 | 2.49 |
+| sortedcontainers | sortedset_algebra-S | 0.98 | 0.40 | 2.45 | 1.10 | 1.77 |
+| sortedcontainers | sortedset_algebra-M | 0.94 | 0.37 | 2.78 | 1.01 | 0.79 |
+| sortedcontainers | sortedset_algebra-L | 1.00 | 0.35 | 2.69 | 1.01 | 0.86 |
+| hyperframe | parse_stream-S | 1.46 | 0.47 | 3.08 | 1.35 | 8.42 |
+| hyperframe | parse_stream-M | 1.48 | 0.48 | 3.08 | 1.35 | 7.67 |
+| hyperframe | parse_stream-L | 1.44 | 0.48 | 3.04 | 1.34 | 8.20 |
+| hyperframe | serialize_mixed-S | 1.60 | 0.59 | 2.74 | 1.62 | 4.92 |
+| hyperframe | serialize_mixed-M | 1.61 | 0.59 | 2.80 | 1.63 | 4.41 |
+| hyperframe | serialize_mixed-L | 1.56 | 0.59 | 2.70 | 1.63 | 4.43 |
+| hyperframe | roundtrip_data-S | 1.76 | 0.54 | 3.25 | 1.64 | 5.38 |
+| hyperframe | roundtrip_data-M | 1.76 | 0.54 | 3.28 | 1.64 | 5.36 |
+| hyperframe | roundtrip_data-L | 1.75 | 0.55 | 3.20 | 1.64 | 5.02 |
+| jmespath | search_people-S | 7.22 | 0.90 | 7.98 | 1.68 | 2.98 |
+| jmespath | search_people-M | 13.10 | 1.13 | 11.51 | 5.12 | 3.43 |
+| jmespath | search_people-L | 13.15 | 1.14 | 11.47 | 6.05 | 3.66 |
+| jmespath | compile_many-S | 5.02 | 0.76 | 6.57 | 1.55 | 2.58 |
+| jmespath | compile_many-M | 4.68 | 0.78 | 5.98 | 1.57 | 3.34 |
+| jmespath | compile_many-L | 2.87 | 0.80 | 3.61 | 1.42 | 1.90 |
+| jmespath | reuse_compiled-S | 11.99 | 1.28 | 9.37 | 4.75 | 3.24 |
+| jmespath | reuse_compiled-M | 12.08 | 1.23 | 9.85 | 4.86 | 2.94 |
+| jmespath | reuse_compiled-L | 11.60 | 1.21 | 9.68 | 4.60 | 2.72 |
 
 ## Python left in the rust arms
 
@@ -158,28 +158,56 @@ Statement lines in the Python layer of each rust arm against the original (docst
 ## Summary over the main libraries
 
 Main libraries with a full result: 5.
-Median language share as pre-registered: 2.00 (meaningful in 0 of 5 libraries).
-Geometric mean of the total factor: 2.65 [1.59, 4.41].
-Geometric mean of the design factor: 0.45 [0.30, 0.69].
-Geometric mean of the language factor: 5.42 [3.64, 7.66].
-Geometric mean of the stay factor: 1.87 [1.34, 2.55].
-Geometric mean of the runtime factor: 2.16 [1.53, 3.51].
+Median language share as pre-registered: 1.73 (meaningful in 0 of 5 libraries).
+Geometric mean of the total factor: 2.79 [1.58, 4.66].
+Geometric mean of the design factor: 0.48 [0.33, 0.71].
+Geometric mean of the language factor: 5.42 [3.81, 7.62].
+Geometric mean of the stay factor: 1.88 [1.34, 2.52].
+Geometric mean of the runtime factor: 2.54 [1.84, 3.85].
 
 | prediction | held |
 |---|---|
 | 1 median language share at least 0.7 | yes |
 | 2 stay factor under 2 for most libraries | no |
-| 3 PyPy beats py-opt on most libraries | no |
+| 3 PyPy beats py-opt on most libraries | yes |
 | 4 rust speedup at S under half of the speedup at L, for most libraries | no |
 
 ## Notes from the benchmark runs
 
+- h11: pypy chunked_body-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- h11: pypy chunked_body-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- h11: pypy pipelined-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- h11: pypy pipelined-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- h11: pypy request_headers-S: the timed loop is much faster than a wall-clock run on fresh inputs
 - h11: pypy: in 4 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)
+- docstring-parser: pypy google_parse-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- docstring-parser: pypy google_parse-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- docstring-parser: pypy numpydoc_parse-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- docstring-parser: pypy rest_parse_compose-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- docstring-parser: pypy rest_parse_compose-S: the timed loop is much faster than a wall-clock run on fresh inputs
 - docstring-parser: pypy: in 3 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)
+- sortedcontainers: pypy sorteddict_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- sortedcontainers: pypy sortedlist_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy parse_stream-L: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy parse_stream-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy parse_stream-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy roundtrip_data-L: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy roundtrip_data-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy roundtrip_data-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy serialize_mixed-L: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy serialize_mixed-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- hyperframe: pypy serialize_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs
 - hyperframe: pypy: in 9 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)
+- jmespath: pypy compile_many-L: the timed loop is much faster than a wall-clock run on fresh inputs
+- jmespath: pypy compile_many-M: the timed loop is much faster than a wall-clock run on fresh inputs
+- jmespath: pypy compile_many-S: the timed loop is much faster than a wall-clock run on fresh inputs
+- jmespath: pypy reuse_compiled-S: the timed loop is much faster than a wall-clock run on fresh inputs
 - jmespath: pypy search_people-L: output differs from the original under the timing harness
+- jmespath: pypy search_people-L: the timed loop is much faster than a wall-clock run on fresh inputs
 - jmespath: pypy search_people-M: output differs from the original under the timing harness
+- jmespath: pypy search_people-M: the timed loop is much faster than a wall-clock run on fresh inputs
 - jmespath: pypy search_people-S: output differs from the original under the timing harness
+- jmespath: pypy search_people-S: the timed loop is much faster than a wall-clock run on fresh inputs
 - jmespath: pypy: in 4 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)
 - jmespath: pypy: in 6 of 9 benchmarks a cold process on fresh inputs is more than twice as slow per call as the steady state that pyperf reports (JIT warm-up)
 

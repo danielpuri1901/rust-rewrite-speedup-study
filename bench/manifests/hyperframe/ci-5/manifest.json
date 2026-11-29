@@ -1,0 +1,257 @@
+{
+ "library": "hyperframe",
+ "seed": "7618322614504048503",
+ "fast": false,
+ "environment": "github-actions",
+ "source": {
+  "study_commit": "f4702fcf66f0a1008be4067d8d3016b7159bd3df",
+  "arms": {
+   "original": {
+    "tree": "b7d8f5d672bc1f6a1194e30dd4f792f3e15ba8a1"
+   },
+   "py-opt": {
+    "tree": "bd6193133ce5e97762385e7eac159f02f9bf9344"
+   },
+   "rust": {
+    "tree": "9f3afd7e0e3529c780c5b220bfd5e8284f35e5ab"
+   },
+   "py-twin": {
+    "tree": "e3a9ebe993952ae1d663bab35c9b4a8961052558"
+   }
+  }
+ },
+ "host": {},
+ "referee_commit": "cf26cf1a3441327ba7b3953dfc415484555e85b0",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "versions": {
+  "original": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "original-aa": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "pypy": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)] | pyperf 2.11.0",
+  "py-opt": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "rust": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "py-twin": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "parse_stream-S",
+  "parse_stream-M",
+  "parse_stream-L",
+  "serialize_mixed-S",
+  "serialize_mixed-M",
+  "serialize_mixed-L",
+  "roundtrip_data-S",
+  "roundtrip_data-M",
+  "roundtrip_data-L"
+ ],
+ "medians": {
+  "original": {
+   "parse_stream-S": 8.733533843994102e-06,
+   "parse_stream-M": 0.0002818404697265686,
+   "parse_stream-L": 0.00893024706250145,
+   "serialize_mixed-S": 8.622750518799682e-06,
+   "serialize_mixed-M": 0.00026584388574224516,
+   "serialize_mixed-L": 0.008551945499998936,
+   "roundtrip_data-S": 1.9627184326173608e-05,
+   "roundtrip_data-M": 0.0006280311093751489,
+   "roundtrip_data-L": 0.019823511374994496
+  },
+  "original-aa": {
+   "parse_stream-S": 8.67344979858407e-06,
+   "parse_stream-M": 0.0002817836796875084,
+   "parse_stream-L": 0.008960931062500066,
+   "serialize_mixed-S": 8.667964965819452e-06,
+   "serialize_mixed-M": 0.00026529594531243816,
+   "serialize_mixed-L": 0.008579380062503361,
+   "roundtrip_data-S": 1.9564660217283314e-05,
+   "roundtrip_data-M": 0.0006372123320312895,
+   "roundtrip_data-L": 0.019923622062499646
+  },
+  "pypy": {
+   "parse_stream-S": 1.0375946617126233e-06,
+   "parse_stream-M": 3.67384329833971e-05,
+   "parse_stream-L": 0.001106815082031476,
+   "serialize_mixed-S": 1.7512143783565692e-06,
+   "serialize_mixed-M": 6.148609399417304e-05,
+   "serialize_mixed-L": 0.0019641939687495835,
+   "roundtrip_data-S": 4.242855606077095e-06,
+   "roundtrip_data-M": 0.00011710181396484831,
+   "roundtrip_data-L": 0.0039471580312486765
+  },
+  "py-opt": {
+   "parse_stream-S": 6.524175354003826e-06,
+   "parse_stream-M": 0.00020638524804689196,
+   "parse_stream-L": 0.006624159406250385,
+   "serialize_mixed-S": 5.169240875243543e-06,
+   "serialize_mixed-M": 0.0001609307080078226,
+   "serialize_mixed-L": 0.005247140828124941,
+   "roundtrip_data-S": 1.1742795806884282e-05,
+   "roundtrip_data-M": 0.00037143156640617736,
+   "roundtrip_data-L": 0.012078000937499667
+  },
+  "rust": {
+   "parse_stream-S": 5.97529708862201e-06,
+   "parse_stream-M": 0.00018890022363281245,
+   "parse_stream-L": 0.006199711140625119,
+   "serialize_mixed-S": 5.169305191040155e-06,
+   "serialize_mixed-M": 0.00016169587792969065,
+   "serialize_mixed-L": 0.005386100031250507,
+   "roundtrip_data-S": 1.1081377960204392e-05,
+   "roundtrip_data-M": 0.00034742250195318736,
+   "roundtrip_data-L": 0.011346315406250085
+  },
+  "py-twin": {
+   "parse_stream-S": 1.8501995910646246e-05,
+   "parse_stream-M": 0.0005918399160155796,
+   "parse_stream-L": 0.01890900131249751,
+   "serialize_mixed-S": 1.4430453674316168e-05,
+   "serialize_mixed-M": 0.00045429314062506165,
+   "serialize_mixed-L": 0.014729021249991092,
+   "roundtrip_data-S": 3.6848501708985903e-05,
+   "roundtrip_data-M": 0.0011532633320312513,
+   "roundtrip_data-L": 0.036304405625003255
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "parse_stream-S": 9.126354866665072e-06,
+   "parse_stream-M": 0.00029233631000004655,
+   "parse_stream-L": 0.0092941982727263,
+   "serialize_mixed-S": 8.712611311112696e-06,
+   "serialize_mixed-M": 0.00028752290388890997,
+   "serialize_mixed-L": 0.008695214381817674,
+   "roundtrip_data-S": 2.058171231111222e-05,
+   "roundtrip_data-M": 0.0006437190394444138,
+   "roundtrip_data-L": 0.020773095654544705
+  },
+  "original-aa": {
+   "parse_stream-S": 9.013955622221046e-06,
+   "parse_stream-M": 0.00029048805000002174,
+   "parse_stream-L": 0.009247754618180889,
+   "serialize_mixed-S": 8.61661782222048e-06,
+   "serialize_mixed-M": 0.00028244482611108245,
+   "serialize_mixed-L": 0.008583250418182201,
+   "roundtrip_data-S": 2.0321339333334737e-05,
+   "roundtrip_data-M": 0.0006491235800000242,
+   "roundtrip_data-L": 0.02085713521818103
+  },
+  "pypy": {
+   "parse_stream-S": 1.802339084444308e-05,
+   "parse_stream-M": 0.0002645675444445159,
+   "parse_stream-L": 0.008751983145450802,
+   "serialize_mixed-S": 1.1560431133329984e-05,
+   "serialize_mixed-M": 0.00025217101333333225,
+   "serialize_mixed-L": 0.0071150674181808425,
+   "roundtrip_data-S": 1.1916957822222685e-05,
+   "roundtrip_data-M": 0.0003128113472220977,
+   "roundtrip_data-L": 0.008838765672726368
+  },
+  "py-opt": {
+   "parse_stream-S": 6.958510822227658e-06,
+   "parse_stream-M": 0.00021270206666675526,
+   "parse_stream-L": 0.0066387722545476376,
+   "serialize_mixed-S": 5.442725333331408e-06,
+   "serialize_mixed-M": 0.00017735208444441417,
+   "serialize_mixed-L": 0.005509533109092114,
+   "roundtrip_data-S": 1.2584570666664755e-05,
+   "roundtrip_data-M": 0.00040222492055565657,
+   "roundtrip_data-L": 0.012591136090912352
+  },
+  "rust": {
+   "parse_stream-S": 6.419522399998338e-06,
+   "parse_stream-M": 0.00020277018722216175,
+   "parse_stream-L": 0.006408995727274073,
+   "serialize_mixed-S": 5.6274776222229165e-06,
+   "serialize_mixed-M": 0.00017900313722230343,
+   "serialize_mixed-L": 0.005354417363638607,
+   "roundtrip_data-S": 1.2140158199998849e-05,
+   "roundtrip_data-M": 0.00037057040166675706,
+   "roundtrip_data-L": 0.011870886254548003
+  },
+  "py-twin": {
+   "parse_stream-S": 1.895282231111095e-05,
+   "parse_stream-M": 0.000607930149444529,
+   "parse_stream-L": 0.01924470947272477,
+   "serialize_mixed-S": 1.4775822777776032e-05,
+   "serialize_mixed-M": 0.0004747975655556679,
+   "serialize_mixed-L": 0.01488141647272724,
+   "roundtrip_data-S": 3.759130355555903e-05,
+   "roundtrip_data-M": 0.0011579786961111596,
+   "roundtrip_data-L": 0.036689762890905926
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "parse_stream-S": 0.00029837100009899586,
+   "serialize_mixed-S": 0.00024161200008165906,
+   "roundtrip_data-S": -0.00010189900001478236
+  },
+  "original-aa": {
+   "parse_stream-S": 5.05399999610745e-05,
+   "serialize_mixed-S": 0.000367004000054294,
+   "roundtrip_data-S": 0.00018531000000621134
+  },
+  "pypy": {
+   "parse_stream-S": 8.193999997274659e-05,
+   "serialize_mixed-S": 0.001526545000160695,
+   "roundtrip_data-S": 0.0020930069999849366
+  },
+  "py-opt": {
+   "parse_stream-S": 7.132099995033059e-05,
+   "serialize_mixed-S": 0.00017612000010558404,
+   "roundtrip_data-S": 0.0004189710000446212
+  },
+  "rust": {
+   "parse_stream-S": 1.1888999779330334e-05,
+   "serialize_mixed-S": 7.696800025769335e-05,
+   "roundtrip_data-S": 0.0003746540000975074
+  },
+  "py-twin": {
+   "parse_stream-S": 5.048200000601355e-05,
+   "serialize_mixed-S": 0.0002829110001130175,
+   "roundtrip_data-S": 0.0005963559999599966
+  }
+ },
+ "import_seconds": {
+  "original": 0.0085,
+  "original-aa": 0.0083,
+  "pypy": 0.0161,
+  "py-opt": 0.0086,
+  "rust": 0.0083,
+  "py-twin": 0.0083
+ },
+ "problems": [],
+ "notes": [
+  "pypy parse_stream-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy parse_stream-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy parse_stream-L: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy serialize_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy serialize_mixed-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy serialize_mixed-L: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy roundtrip_data-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy roundtrip_data-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy roundtrip_data-L: the timed loop is much faster than a wall-clock run on fresh inputs"
+ ],
+ "files": {
+  "original-aa.facts.jsonl": "70a0b9134f69a579ca53526067137e43d9b12403df496e621fceb58ab436eda2",
+  "original-aa.json": "c714a1f8da31db0790009f4d884df8c62c6987af34c7235a322a35d71241f26c",
+  "original.facts.jsonl": "70a0b9134f69a579ca53526067137e43d9b12403df496e621fceb58ab436eda2",
+  "original.json": "31bbef297e643605916064a0604f5781d338cf501b27f3cb78ad8621e34e802e",
+  "py-opt.facts.jsonl": "70a0b9134f69a579ca53526067137e43d9b12403df496e621fceb58ab436eda2",
+  "py-opt.json": "c9fe5a21793120fa796f2d3d80f89e9eb2b9ef421fc88bac4df52493879c1d4c",
+  "py-twin.facts.jsonl": "70a0b9134f69a579ca53526067137e43d9b12403df496e621fceb58ab436eda2",
+  "py-twin.json": "aa69be7dd1d068b77929c6e2c41fe4bacee5f92ab16175bce62feb4acc62dafc",
+  "pypy.facts.jsonl": "652b497e3dc3567a6cf8ac21edfeef2c074ae48d208b3cda0e3e9c9b5b49c988",
+  "pypy.json": "8cc8749819f5fab2599c07770445ea17e020d694671c80ee4bac8b8e78629a43",
+  "rust.facts.jsonl": "70a0b9134f69a579ca53526067137e43d9b12403df496e621fceb58ab436eda2",
+  "rust.json": "04f95fa41f515e9cf6c5e6195debb8d7ffb66ddfd2b28580af3cb2e2c75a9f7e"
+ }
+}

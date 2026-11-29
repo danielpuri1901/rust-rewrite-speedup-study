@@ -1,0 +1,257 @@
+{
+ "library": "jmespath",
+ "seed": "8209686363729102284",
+ "fast": false,
+ "environment": "github-actions",
+ "source": {
+  "study_commit": "f4702fcf66f0a1008be4067d8d3016b7159bd3df",
+  "arms": {
+   "original": {
+    "tree": "c0acd68aa373deb3cc70b4b4cd5ef2dd0a05494a"
+   },
+   "py-opt": {
+    "tree": "e2993a0336d59c6101e02ec4607a8047080f017e"
+   },
+   "rust": {
+    "tree": "3ce127ffa96ca72061ae2e4e4e05c225cd9ded89"
+   },
+   "py-twin": {
+    "tree": "3fd0d0146ad0d57abce16f9d368eef4bca22995f"
+   }
+  }
+ },
+ "host": {},
+ "referee_commit": "cf26cf1a3441327ba7b3953dfc415484555e85b0",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "versions": {
+  "original": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "original-aa": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "pypy": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)] | pyperf 2.11.0",
+  "py-opt": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "rust": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "py-twin": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "search_people-S",
+  "search_people-M",
+  "search_people-L",
+  "compile_many-S",
+  "compile_many-M",
+  "compile_many-L",
+  "reuse_compiled-S",
+  "reuse_compiled-M",
+  "reuse_compiled-L"
+ ],
+ "medians": {
+  "original": {
+   "search_people-S": 0.0003493756777343676,
+   "search_people-M": 0.003796544328125151,
+   "search_people-L": 0.11717855900002405,
+   "compile_many-S": 0.00016148586621095307,
+   "compile_many-M": 0.0049999394374999895,
+   "compile_many-L": 0.19605442399995354,
+   "reuse_compiled-S": 0.00021459870996087815,
+   "reuse_compiled-M": 0.006536345624997608,
+   "reuse_compiled-L": 0.2101453315000299
+  },
+  "original-aa": {
+   "search_people-S": 0.0003492601914062421,
+   "search_people-M": 0.0038167270781253038,
+   "search_people-L": 0.11676767250000353,
+   "compile_many-S": 0.00016171738476561393,
+   "compile_many-M": 0.004975218046876506,
+   "compile_many-L": 0.19795842199999925,
+   "reuse_compiled-S": 0.000212961310546822,
+   "reuse_compiled-M": 0.006379397953125476,
+   "reuse_compiled-L": 0.21235321950007346
+  },
+  "pypy": {
+   "search_people-S": 0.00011734905566406634,
+   "search_people-M": 0.0010972940664062403,
+   "search_people-L": 0.03086328699999541,
+   "compile_many-S": 6.247702392578325e-05,
+   "compile_many-M": 0.0014961729882809749,
+   "compile_many-L": 0.10464345349998894,
+   "reuse_compiled-S": 6.535294897461186e-05,
+   "reuse_compiled-M": 0.00209453610156185,
+   "reuse_compiled-L": 0.0772835414999804
+  },
+  "py-opt": {
+   "search_people-S": 0.0002095402812499758,
+   "search_people-M": 0.0007588134179686845,
+   "search_people-L": 0.0195468423125007,
+   "compile_many-S": 0.00010446013037107571,
+   "compile_many-M": 0.0031828526171882032,
+   "compile_many-L": 0.1383448774999465,
+   "reuse_compiled-S": 4.537731103514131e-05,
+   "reuse_compiled-M": 0.0013436248945311036,
+   "reuse_compiled-L": 0.04617156712498627
+  },
+  "rust": {
+   "search_people-S": 4.857647314453206e-05,
+   "search_people-M": 0.00028425164648440693,
+   "search_people-L": 0.00890458003125083,
+   "compile_many-S": 3.233527514648338e-05,
+   "compile_many-M": 0.0010431755117188413,
+   "compile_many-L": 0.06366373924998925,
+   "reuse_compiled-S": 1.7706541625972516e-05,
+   "reuse_compiled-M": 0.0005411225742186776,
+   "reuse_compiled-L": 0.01791593831249827
+  },
+  "py-twin": {
+   "search_people-S": 0.0003891058837890704,
+   "search_people-M": 0.003365264921874722,
+   "search_people-L": 0.1034170549999942,
+   "compile_many-S": 0.00021257906054683584,
+   "compile_many-M": 0.006375357250004043,
+   "compile_many-L": 0.24945464149999452,
+   "reuse_compiled-S": 0.0001658630546875206,
+   "reuse_compiled-M": 0.005221769906249563,
+   "reuse_compiled-L": 0.17335655049998877
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "search_people-S": 0.0003518143440000131,
+   "search_people-M": 0.0038915855166673434,
+   "search_people-L": 0.12094825949998267,
+   "compile_many-S": 0.00016124105280005096,
+   "compile_many-M": 0.004868289908334115,
+   "compile_many-L": 0.19335813274994962,
+   "reuse_compiled-S": 0.00021613872199995968,
+   "reuse_compiled-M": 0.006510874608333476,
+   "reuse_compiled-L": 0.22219139325000015
+  },
+  "original-aa": {
+   "search_people-S": 0.00035309338120005125,
+   "search_people-M": 0.003911039433334432,
+   "search_people-L": 0.12206175024994081,
+   "compile_many-S": 0.00016058380520007632,
+   "compile_many-M": 0.004849641699998604,
+   "compile_many-L": 0.19490992074997848,
+   "reuse_compiled-S": 0.0002197966511999766,
+   "reuse_compiled-M": 0.0064670611500010486,
+   "reuse_compiled-L": 0.2173195089999922
+  },
+  "pypy": {
+   "search_people-S": 0.00042849088040002243,
+   "search_people-M": 0.003844426624997747,
+   "search_people-L": 0.0764283139999975,
+   "compile_many-S": 0.0002312520028000108,
+   "compile_many-M": 0.005249988266666605,
+   "compile_many-L": 0.20980660049997368,
+   "reuse_compiled-S": 0.00016630289839995386,
+   "reuse_compiled-M": 0.004112747649999923,
+   "reuse_compiled-L": 0.10897864225006515
+  },
+  "py-opt": {
+   "search_people-S": 0.000213254637999853,
+   "search_people-M": 0.0007925791083323475,
+   "search_people-L": 0.021982543249919217,
+   "compile_many-S": 0.00010593322200002149,
+   "compile_many-M": 0.003185800308333834,
+   "compile_many-L": 0.13665442550001217,
+   "reuse_compiled-S": 4.8467972799971906e-05,
+   "reuse_compiled-M": 0.0014322927749996475,
+   "reuse_compiled-L": 0.05354402550000259
+  },
+  "rust": {
+   "search_people-S": 5.221480159989369e-05,
+   "search_people-M": 0.0002912405833342291,
+   "search_people-L": 0.009490797250009564,
+   "compile_many-S": 3.4106276400052594e-05,
+   "compile_many-M": 0.001036472450001232,
+   "compile_many-L": 0.061092282999993586,
+   "reuse_compiled-S": 1.8781027999921207e-05,
+   "reuse_compiled-M": 0.0005861941666656397,
+   "reuse_compiled-L": 0.02336919775007118
+  },
+  "py-twin": {
+   "search_people-S": 0.00039351015560014276,
+   "search_people-M": 0.003399500158332103,
+   "search_people-L": 0.10609782175004057,
+   "compile_many-S": 0.00021414003879999653,
+   "compile_many-M": 0.006416964050000236,
+   "compile_many-L": 0.2458834160000265,
+   "reuse_compiled-S": 0.0001717595971999799,
+   "reuse_compiled-M": 0.005155390649999466,
+   "reuse_compiled-L": 0.17688397200004147
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "search_people-S": 0.0008200950001082674,
+   "compile_many-S": 0.0003613090000271768,
+   "reuse_compiled-S": 0.000764893999985361
+  },
+  "original-aa": {
+   "search_people-S": 0.0007391909998659685,
+   "compile_many-S": 0.0003882010000779701,
+   "reuse_compiled-S": 0.0006696680000004562
+  },
+  "pypy": {
+   "search_people-S": 0.0030811330000233283,
+   "compile_many-S": 0.0014839459997801896,
+   "reuse_compiled-S": 0.0019473029999517166
+  },
+  "py-opt": {
+   "search_people-S": 0.0005419499998424726,
+   "compile_many-S": 0.0005342700001165213,
+   "reuse_compiled-S": 0.00046381299966924416
+  },
+  "rust": {
+   "search_people-S": 0.00022759599983146472,
+   "compile_many-S": 0.0001256390000889951,
+   "reuse_compiled-S": 0.0002636540000366949
+  },
+  "py-twin": {
+   "search_people-S": 0.000801626999873406,
+   "compile_many-S": 0.0004920070000480337,
+   "reuse_compiled-S": 0.0008238139998866245
+  }
+ },
+ "import_seconds": {
+  "original": 0.0259,
+  "original-aa": 0.0255,
+  "pypy": 0.0413,
+  "py-opt": 0.026,
+  "rust": 0.0257,
+  "py-twin": 0.026
+ },
+ "problems": [],
+ "notes": [
+  "pypy search_people-S: output differs from the original under the timing harness",
+  "pypy search_people-M: output differs from the original under the timing harness",
+  "pypy search_people-L: output differs from the original under the timing harness",
+  "pypy search_people-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy search_people-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy search_people-L: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy compile_many-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy compile_many-M: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy reuse_compiled-S: the timed loop is much faster than a wall-clock run on fresh inputs"
+ ],
+ "files": {
+  "original-aa.facts.jsonl": "1fa5c9bfef857b7f214a8a0c7449828284c1f280a84aa05837a1e9be7389d5d6",
+  "original-aa.json": "bbbade13fa2e588166e42af426a9b9a02723a9a6c4571d644f035e6d664c682c",
+  "original.facts.jsonl": "1fa5c9bfef857b7f214a8a0c7449828284c1f280a84aa05837a1e9be7389d5d6",
+  "original.json": "db65e0a964832b7d0350b7882ba05ba0616bc33b2ad5378b5ef9cedfd0f2f873",
+  "py-opt.facts.jsonl": "1fa5c9bfef857b7f214a8a0c7449828284c1f280a84aa05837a1e9be7389d5d6",
+  "py-opt.json": "f254113678161a032d00e0a2386b7dba7f1eb84dbf9ff1c22e86fa25ba03894a",
+  "py-twin.facts.jsonl": "1fa5c9bfef857b7f214a8a0c7449828284c1f280a84aa05837a1e9be7389d5d6",
+  "py-twin.json": "02d6058b47aeeb5a15bde16fd957526d8fa64c1e3f657248b0f3bb8a12f99c47",
+  "pypy.facts.jsonl": "81e9e1acdd8707635659bd210542b0d927f3cdb3b3b30433e0dee37149d70543",
+  "pypy.json": "eec7fa9eb9a002f8ef5da46c72c24305905397bf60d63b38c8cccbff1f38f692",
+  "rust.facts.jsonl": "1fa5c9bfef857b7f214a8a0c7449828284c1f280a84aa05837a1e9be7389d5d6",
+  "rust.json": "5a572bad05ab08c5fc3a7f19627d2f5ff442ddeb80ffe49fa085c4ffcc064fe8"
+ }
+}

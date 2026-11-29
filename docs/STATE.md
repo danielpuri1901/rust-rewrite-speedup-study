@@ -32,7 +32,7 @@ Draft write-up: `docs/writeup/2026-11-28-where-the-speedup-comes-from.md`. Publi
 Both repositories are public since 2026-11-29 at Daniel's request, and the post links them.
 
 ## In progress
-Nothing.
+CI benchmark rerun at Daniel's word (2026-11-29). Five main libraries have five `github-actions` runs each in `bench/manifests/<library>/ci-<job>/` (tag `referee-v9`). mdurl failed on a mis-sized wall-clock check, fixed in `referee-v10`, and is running again (run `46320333434`). After it: analysis, write-up, post, this file.
 
 ## Next (all need Daniel; see `docs/HELD.md`)
 1. Review the orchestrator calls. The write-up is live on danielpuri.com as a preliminary result, and both repositories are public.

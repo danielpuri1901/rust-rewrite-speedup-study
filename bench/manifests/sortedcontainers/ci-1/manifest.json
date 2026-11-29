@@ -1,0 +1,250 @@
+{
+ "library": "sortedcontainers",
+ "seed": "980030580395851386",
+ "fast": false,
+ "environment": "github-actions",
+ "source": {
+  "study_commit": "f4702fcf66f0a1008be4067d8d3016b7159bd3df",
+  "arms": {
+   "original": {
+    "tree": "2b89bcf324970d75652cb39dae5012a0489d1675"
+   },
+   "py-opt": {
+    "tree": "6e65313f5ba1bc465c7e58af70c806bacabbab54"
+   },
+   "rust": {
+    "tree": "9594e1c44c9a98ada27cfa38955c3a4f299e36c0"
+   },
+   "py-twin": {
+    "tree": "8325e96aed9f8198d53f10d78670bd881c8586ae"
+   }
+  }
+ },
+ "host": {},
+ "referee_commit": "cf26cf1a3441327ba7b3953dfc415484555e85b0",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "versions": {
+  "original": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "original-aa": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "pypy": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)] | pyperf 2.11.0",
+  "py-opt": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "rust": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "py-twin": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "sortedlist_mixed-S",
+  "sortedlist_mixed-M",
+  "sortedlist_mixed-L",
+  "sorteddict_mixed-S",
+  "sorteddict_mixed-M",
+  "sorteddict_mixed-L",
+  "sortedset_algebra-S",
+  "sortedset_algebra-M",
+  "sortedset_algebra-L"
+ ],
+ "medians": {
+  "original": {
+   "sortedlist_mixed-S": 5.5098886230467436e-05,
+   "sortedlist_mixed-M": 0.002509612382812332,
+   "sortedlist_mixed-L": 0.14277865799999745,
+   "sorteddict_mixed-S": 0.00010051395800775298,
+   "sorteddict_mixed-M": 0.0033851380624998484,
+   "sorteddict_mixed-L": 0.1554116259999887,
+   "sortedset_algebra-S": 9.671941113278959e-05,
+   "sortedset_algebra-M": 0.002335514609375977,
+   "sortedset_algebra-L": 0.1074836742500338
+  },
+  "original-aa": {
+   "sortedlist_mixed-S": 5.529763305664112e-05,
+   "sortedlist_mixed-M": 0.002515921835937629,
+   "sortedlist_mixed-L": 0.14354574150002009,
+   "sorteddict_mixed-S": 0.00010066795117186222,
+   "sorteddict_mixed-M": 0.0033933095625009457,
+   "sorteddict_mixed-L": 0.15580923750002285,
+   "sortedset_algebra-S": 9.6437608398392e-05,
+   "sortedset_algebra-M": 0.0023560534609377015,
+   "sortedset_algebra-L": 0.10677086649991452
+  },
+  "pypy": {
+   "sortedlist_mixed-S": 1.9252784240722694e-05,
+   "sortedlist_mixed-M": 0.0010403333398436576,
+   "sortedlist_mixed-L": 0.04750308162500261,
+   "sorteddict_mixed-S": 2.1338526428223148e-05,
+   "sorteddict_mixed-M": 0.001213043476562703,
+   "sorteddict_mixed-L": 0.06307583925001836,
+   "sortedset_algebra-S": 5.165576757804047e-05,
+   "sortedset_algebra-M": 0.0029057254218756157,
+   "sortedset_algebra-L": 0.12005381450001096
+  },
+  "py-opt": {
+   "sortedlist_mixed-S": 5.269511425780998e-05,
+   "sortedlist_mixed-M": 0.0024340905781250477,
+   "sortedlist_mixed-L": 0.13435283799998388,
+   "sorteddict_mixed-S": 9.650180517575824e-05,
+   "sorteddict_mixed-M": 0.0033073213437493365,
+   "sorteddict_mixed-L": 0.15221202449998827,
+   "sortedset_algebra-S": 8.79365954590261e-05,
+   "sortedset_algebra-M": 0.002341784015627013,
+   "sortedset_algebra-L": 0.10639408100007586
+  },
+  "rust": {
+   "sortedlist_mixed-S": 4.471210791015534e-05,
+   "sortedlist_mixed-M": 0.0017037165546875954,
+   "sortedlist_mixed-L": 0.08995457424998676,
+   "sorteddict_mixed-S": 7.173371728513844e-05,
+   "sorteddict_mixed-M": 0.002582131570313173,
+   "sorteddict_mixed-L": 0.12686407600000393,
+   "sortedset_algebra-S": 9.733985107418519e-05,
+   "sortedset_algebra-M": 0.002581967406250385,
+   "sortedset_algebra-L": 0.10923465049984316
+  },
+  "py-twin": {
+   "sortedlist_mixed-S": 0.0002810744169921553,
+   "sortedlist_mixed-M": 0.012443624656249597,
+   "sortedlist_mixed-L": 0.5697780509999859,
+   "sorteddict_mixed-S": 0.00031202377343753085,
+   "sorteddict_mixed-M": 0.013713258312499477,
+   "sorteddict_mixed-L": 0.6093776700000149,
+   "sortedset_algebra-S": 0.00025280189453114055,
+   "sortedset_algebra-M": 0.00727024640625018,
+   "sortedset_algebra-L": 0.308452761000126
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "sortedlist_mixed-S": 5.610850587501659e-05,
+   "sortedlist_mixed-M": 0.0026547821000003752,
+   "sortedlist_mixed-L": 0.1447456035000035,
+   "sorteddict_mixed-S": 0.00010422965837500442,
+   "sorteddict_mixed-M": 0.0034360974879991775,
+   "sorteddict_mixed-L": 0.15924427549998654,
+   "sortedset_algebra-S": 9.798525787496715e-05,
+   "sortedset_algebra-M": 0.0022467471719992316,
+   "sortedset_algebra-L": 0.10966647183333104
+  },
+  "original-aa": {
+   "sortedlist_mixed-S": 5.560780300001511e-05,
+   "sortedlist_mixed-M": 0.0026866500560008715,
+   "sortedlist_mixed-L": 0.14325550033333911,
+   "sorteddict_mixed-S": 0.000102501420249979,
+   "sorteddict_mixed-M": 0.0034096346159994935,
+   "sorteddict_mixed-L": 0.15748942566665391,
+   "sortedset_algebra-S": 9.759609425000803e-05,
+   "sortedset_algebra-M": 0.002233877659999962,
+   "sortedset_algebra-L": 0.10977135766665924
+  },
+  "pypy": {
+   "sortedlist_mixed-S": 4.341757387499001e-05,
+   "sortedlist_mixed-M": 0.0015692466119999154,
+   "sortedlist_mixed-L": 0.0727841158333149,
+   "sorteddict_mixed-S": 4.376496450001355e-05,
+   "sorteddict_mixed-M": 0.0015061471799999709,
+   "sorteddict_mixed-L": 0.07843048833334858,
+   "sortedset_algebra-S": 7.732866412496264e-05,
+   "sortedset_algebra-M": 0.003358276312000271,
+   "sortedset_algebra-L": 0.14259819266669638
+  },
+  "py-opt": {
+   "sortedlist_mixed-S": 5.32432863749932e-05,
+   "sortedlist_mixed-M": 0.0025823559760001446,
+   "sortedlist_mixed-L": 0.13463851749997957,
+   "sorteddict_mixed-S": 9.870172537497978e-05,
+   "sorteddict_mixed-M": 0.0033205344520001747,
+   "sorteddict_mixed-L": 0.15464808899999602,
+   "sortedset_algebra-S": 8.909433349998607e-05,
+   "sortedset_algebra-M": 0.002230833192000318,
+   "sortedset_algebra-L": 0.11115188266668004
+  },
+  "rust": {
+   "sortedlist_mixed-S": 4.567408612496138e-05,
+   "sortedlist_mixed-M": 0.0017155463279996184,
+   "sortedlist_mixed-L": 0.09114464766666212,
+   "sorteddict_mixed-S": 7.415809824999542e-05,
+   "sorteddict_mixed-M": 0.00260433335200014,
+   "sorteddict_mixed-L": 0.12680661033330884,
+   "sortedset_algebra-S": 9.80641131250195e-05,
+   "sortedset_algebra-M": 0.0023142755640001267,
+   "sortedset_algebra-L": 0.11074945733332697
+  },
+  "py-twin": {
+   "sortedlist_mixed-S": 0.0002789096187499922,
+   "sortedlist_mixed-M": 0.012384157872000288,
+   "sortedlist_mixed-L": 0.5675105733333415,
+   "sorteddict_mixed-S": 0.00031388566900000114,
+   "sorteddict_mixed-M": 0.013800822015999983,
+   "sorteddict_mixed-L": 0.6048797938333337,
+   "sortedset_algebra-S": 0.00025500961500000583,
+   "sortedset_algebra-M": 0.007253302243999314,
+   "sortedset_algebra-L": 0.311884148166655
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "sortedlist_mixed-S": 0.0004988230000435578,
+   "sorteddict_mixed-S": 0.0005863859998953558,
+   "sortedset_algebra-S": 0.0002565589998084761
+  },
+  "original-aa": {
+   "sortedlist_mixed-S": 0.0005433569999695465,
+   "sorteddict_mixed-S": 0.0008868089998941286,
+   "sortedset_algebra-S": 0.00016022999989218079
+  },
+  "pypy": {
+   "sortedlist_mixed-S": 0.0003892779998295737,
+   "sorteddict_mixed-S": 0.0011269489998539939,
+   "sortedset_algebra-S": -0.0006426959998862003
+  },
+  "py-opt": {
+   "sortedlist_mixed-S": -0.00016970700016827323,
+   "sorteddict_mixed-S": 0.0003580600000532286,
+   "sortedset_algebra-S": 0.00038949000008869916
+  },
+  "rust": {
+   "sortedlist_mixed-S": 0.0003764840000712866,
+   "sorteddict_mixed-S": 0.00023547999990114477,
+   "sortedset_algebra-S": 0.00024012900007619464
+  },
+  "py-twin": {
+   "sortedlist_mixed-S": 0.0008278000000245811,
+   "sorteddict_mixed-S": 0.0008020330001272669,
+   "sortedset_algebra-S": 0.00024532900010854064
+  }
+ },
+ "import_seconds": {
+  "original": 0.0217,
+  "original-aa": 0.0217,
+  "pypy": 0.0463,
+  "py-opt": 0.0216,
+  "rust": 0.0219,
+  "py-twin": 0.0214
+ },
+ "problems": [],
+ "notes": [
+  "pypy sortedlist_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs",
+  "pypy sorteddict_mixed-S: the timed loop is much faster than a wall-clock run on fresh inputs"
+ ],
+ "files": {
+  "original-aa.facts.jsonl": "5f47964cf91a3e1f97d070dece990dd1584de99039977151e5621e23171a9599",
+  "original-aa.json": "d4d5f9542dd757ef12ad1bb182de1133aa1ed034d7fed9d5588622101a00b16d",
+  "original.facts.jsonl": "5f47964cf91a3e1f97d070dece990dd1584de99039977151e5621e23171a9599",
+  "original.json": "aea2de6d345f40503b8261c024b8ba670008c8b60090cc38dd2ddae3641d8155",
+  "py-opt.facts.jsonl": "5f47964cf91a3e1f97d070dece990dd1584de99039977151e5621e23171a9599",
+  "py-opt.json": "031c49eeeec44fe60a2083e7de76557693c01e081aca099a4389a36051660061",
+  "py-twin.facts.jsonl": "5f47964cf91a3e1f97d070dece990dd1584de99039977151e5621e23171a9599",
+  "py-twin.json": "013f32dd7332636843ebd5a8501adfe7f34113cea177017caf9192ed4612735d",
+  "pypy.facts.jsonl": "d6c3d24db89acab130f2439162283cc7ef473fe191fe6d7a64df831f48ba4c69",
+  "pypy.json": "d3231bc2d73a819ab12b37dbad9183d43076d15f8c98ba9776730b91bf5560d0",
+  "rust.facts.jsonl": "5f47964cf91a3e1f97d070dece990dd1584de99039977151e5621e23171a9599",
+  "rust.json": "071676337f9c296e48554e40a1ef359b9745fbabaa9d4e803b78b081c73bb3f1"
+ }
+}
