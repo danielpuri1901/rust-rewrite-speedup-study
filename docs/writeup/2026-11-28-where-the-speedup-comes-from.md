@@ -1,8 +1,8 @@
 # How much of a Rust rewrite's speedup is Rust?
 
-Draft of 2026-11-28. Private. Not published. Held for Daniel's review (`docs/HELD.md`).
-Every number below is copied from `docs/results/results.md`, which `scripts/analyze.py` writes from the raw benchmark files.
-All timings are from one Apple-silicon laptop, three runs per library. They are fallback numbers, not CI numbers.
+Draft of 2026-11-28, kept as written. The published version is https://danielpuri.com/posts/rust-rewrite-speedup.html.
+Every number below is from the laptop fallback: one Apple-silicon laptop, three runs per library.
+On 2026-11-30 the CI runs replaced them as the primary result: five GitHub Actions jobs per library, in `docs/results/results.md`. The published post carries the CI numbers. The story is the same; the typical factor moved by 7%, and the pilot's total fell from 14.9 to 7.5 because its URL parser's string search is 10 to 16 times faster on the x86 runners.
 
 ## Outcome
 

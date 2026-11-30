@@ -79,6 +79,7 @@ Never continue silently.
 - `scripts/referee.sh <library> <arm> <commit>` full verdict, orchestrator only. It clones the referee at the tag in `oracle.lock`, draws fresh seeds, and copies `verdict.json` to `runs/verdicts/`.
 - Cheats, mutants and the benchmark runner: see the `README.md` of the referee repository.
 - `scripts/bench-library.sh <library> [runs] [ref]` laptop benchmark for one library: stages the arms from git and runs the referee's `bench` command. Run it only on a quiet machine.
+- CI benchmark, the primary timing environment: `gh workflow run bench.yml -R danielpuri1901/rust-rewrite-referee --ref <referee tag> -f library=<library> -f study_ref=<study commit>`. Five jobs; download the artifacts into `bench/manifests/<library>/ci-<job>/` without `bench.log`.
 - `python3 scripts/analyze.py` writes `docs/results/results.md` and `results.json` from `bench/manifests/` and `runs/attempts.jsonl`.
 - Rust: `export PATH="/opt/homebrew/opt/rustup/bin:$PATH"` and `export CARGO_TARGET_DIR="$HOME/.cache/rust-rewrite-study/target/<library>"`.
 - Python environments: `uv venv --python 3.13` and `uv pip install`. Never the system Python for arm code.

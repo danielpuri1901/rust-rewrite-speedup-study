@@ -28,6 +28,6 @@ Task ids for arms follow `<library>-<arm>`, for example `sortedcontainers-rust`.
 | hyperframe-arms | M3 | oracle (helper running), then three arms | done |
 | jmespath-arms | M3 | oracle, then three arms | done |
 | bench-all | M3 | three quiet laptop benchmark runs per library with accepted arms | done |
-| followup-ci-bench | after review | rerun all benchmarks in GitHub Actions with five jobs per library; free since the referee repository went public on 2026-11-29 | todo |
+| followup-ci-bench | after review | rerun all benchmarks in GitHub Actions with five jobs per library; free since the referee repository went public on 2026-11-29 | done 2026-11-30 (`referee-v9` to `referee-v11`) |
 | followup-sweeps | after review | red-team sweep of `jmespath` and `mdurl` on declared types; widen `jmespath` for recursion depth | todo |
 | followup-scope | after review | Daniel decides: `str` subclasses in scope, the 50% hybrid rule, the source policy, `cachetools` | todo |

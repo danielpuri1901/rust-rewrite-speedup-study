@@ -14,7 +14,7 @@ PyPy cold is the original on PyPy against the original on CPython in one fresh p
 
 | library | role | environment | runs | total (original / rust) | design (original / py-twin) | language (py-twin / rust) | stay (original / py-opt) | runtime (original / PyPy, steady state) | PyPy cold | noise band |
 |---|---|---|---|---|---|---|---|---|---|---|
-| mdurl | pilot | laptop-fallback (fallback) | 3 | 14.94 [14.91, 15.10] | 0.54 [0.54, 0.54] | 30.37 [30.26, 30.55] | 4.00 [3.94, 4.08] | 0.71 [0.71, 0.71] | 0.66 [0.65, 0.66] | 0.99 to 1.01 |
+| mdurl | pilot | github-actions | 5 | 7.50 [7.31, 8.60] | 0.29 [0.25, 0.30] | 29.20 [28.09, 30.29] | 3.51 [3.06, 3.64] | 0.54 [0.30, 0.68] | 0.54 [0.30, 0.73] | 1.00 to 1.00 |
 | h11 | main | github-actions | 5 | 3.56 [3.27, 3.66] | 0.31 [0.29, 0.34] | 8.76 [8.57, 8.99] | 2.14 [2.08, 2.17] | 1.85 [1.69, 2.30] | 1.00 [0.96, 1.18] | 0.99 to 1.01 |
 | docstring-parser | main | github-actions | 5 | 3.60 [3.52, 3.97] | 0.60 [0.56, 0.61] | 6.05 [5.60, 6.37] | 2.74 [2.70, 2.82] | 2.04 [1.84, 2.38] | 0.83 [0.77, 0.97] | 0.99 to 1.01 |
 | sortedcontainers | main | github-actions | 5 | 1.20 [1.10, 1.24] | 0.28 [0.27, 0.29] | 3.92 [3.67, 4.20] | 1.04 [1.03, 1.06] | 1.73 [1.64, 1.81] | 1.27 [1.25, 1.32] | 0.97 to 1.03 |
@@ -39,7 +39,7 @@ The language term is measured on the Rust arm's design only.
 
 | library | log2 total | log2 design | log2 language | largest identity error | language share | share meaningful |
 |---|---|---|---|---|---|---|
-| mdurl | 3.90 | -0.89 | 4.92 | 2.2e-16 | 1.26 [1.26, 1.26] | no |
+| mdurl | 2.91 | -1.79 | 4.87 | 2.2e-16 | 1.68 [1.55, 1.68] | no |
 | h11 | 1.83 | -1.71 | 3.13 | 2.2e-16 | 1.73 [1.66, 1.84] | no |
 | docstring-parser | 1.85 | -0.73 | 2.60 | 2.2e-16 | 1.36 [1.34, 1.43] | no |
 | sortedcontainers | 0.26 | -1.85 | 1.97 | 2.2e-16 | 7.67 [6.44, 14.08] | no |
@@ -52,11 +52,11 @@ The language share is ln(language) / ln(total), as pre-registered. It is not mea
 
 | library | factor | S | M | L |
 |---|---|---|---|---|
-| mdurl | total | 12.07 | 15.17 | 19.60 |
-| mdurl | stay | 2.04 | 5.99 | 10.47 |
-| mdurl | design | 0.54 | 0.55 | 0.54 |
-| mdurl | language | 24.42 | 31.84 | 38.12 |
-| mdurl | runtime | 2.81 | 0.96 | 0.36 |
+| mdurl | total | 12.56 | 6.99 | 5.94 |
+| mdurl | stay | 2.08 | 4.17 | 6.73 |
+| mdurl | design | 0.60 | 0.35 | 0.17 |
+| mdurl | language | 24.35 | 28.62 | 37.25 |
+| mdurl | runtime | 3.90 | 1.05 | 0.23 |
 | h11 | total | 3.37 | 3.66 | 3.65 |
 | h11 | stay | 1.78 | 2.25 | 2.53 |
 | h11 | design | 0.34 | 0.30 | 0.29 |
@@ -87,15 +87,15 @@ The language share is ln(language) / ln(total), as pre-registered. It is not mea
 
 | library | benchmark | total | design | language | stay | runtime |
 |---|---|---|---|---|---|---|
-| mdurl | encode-S | 33.23 | 1.03 | 31.85 | 4.28 | 3.56 |
-| mdurl | encode-M | 53.25 | 1.14 | 46.70 | 10.90 | 3.01 |
-| mdurl | encode-L | 65.53 | 1.31 | 50.35 | 15.29 | 0.25 |
-| mdurl | decode-S | 20.53 | 0.89 | 23.37 | 1.55 | 1.82 |
-| mdurl | decode-M | 28.96 | 0.88 | 32.92 | 6.31 | 1.62 |
-| mdurl | decode-L | 28.06 | 0.88 | 32.09 | 8.81 | 1.34 |
-| mdurl | parse_format-S | 5.87 | 0.28 | 20.65 | 1.69 | 4.02 |
-| mdurl | parse_format-M | 6.96 | 0.29 | 23.81 | 3.98 | 0.48 |
-| mdurl | parse_format-L | 9.79 | 0.27 | 35.97 | 9.27 | 0.27 |
+| mdurl | encode-S | 32.08 | 1.07 | 29.89 | 3.84 | 4.54 |
+| mdurl | encode-M | 50.81 | 1.14 | 43.98 | 11.34 | 3.75 |
+| mdurl | encode-L | 59.70 | 1.18 | 50.90 | 15.16 | 0.24 |
+| mdurl | decode-S | 30.66 | 1.03 | 28.84 | 1.73 | 2.86 |
+| mdurl | decode-M | 31.72 | 0.95 | 34.75 | 7.57 | 2.12 |
+| mdurl | decode-L | 26.27 | 0.93 | 26.62 | 11.21 | 1.46 |
+| mdurl | parse_format-S | 5.86 | 0.32 | 18.74 | 1.68 | 4.76 |
+| mdurl | parse_format-M | 2.61 | 0.16 | 18.16 | 2.02 | 0.50 |
+| mdurl | parse_format-L | 2.18 | 0.06 | 37.57 | 3.47 | 0.14 |
 | h11 | request_headers-S | 3.57 | 0.28 | 12.83 | 2.04 | 2.21 |
 | h11 | request_headers-M | 4.86 | 0.19 | 24.54 | 2.96 | 1.27 |
 | h11 | request_headers-L | 4.99 | 0.18 | 26.80 | 3.85 | 0.82 |

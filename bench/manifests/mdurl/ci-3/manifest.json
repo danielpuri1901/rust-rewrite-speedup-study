@@ -1,0 +1,247 @@
+{
+ "library": "mdurl",
+ "seed": "8666453051665828629",
+ "fast": false,
+ "environment": "github-actions",
+ "source": {
+  "study_commit": "84d85416c0253aaf1a7c7053df01428597509ae9",
+  "arms": {
+   "original": {
+    "tree": "e05f69bd017224e9b81f3b6eb5a2780d38f63072"
+   },
+   "py-opt": {
+    "tree": "2901b231bec85db20809f354a1e26480ea69de68"
+   },
+   "rust": {
+    "tree": "0175eff780dc2094c02923a15a1816c0aef1b379"
+   },
+   "py-twin": {
+    "tree": "1924bb9d6f9bc9b6e51b0ebcf16dd78eff42ac9a"
+   }
+  }
+ },
+ "host": {},
+ "referee_commit": "13e78d05d8508b2675d74ed387fbc390a7e67f1f",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "versions": {
+  "original": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "original-aa": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "pypy": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)] | pyperf 2.11.0",
+  "py-opt": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "rust": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0",
+  "py-twin": "3.13.18 (main, Nov 24 2026, 16:58:49) [Clang 23.1.3 ] | pyperf 2.11.0"
+ },
+ "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+ "arms": [
+  "original",
+  "original-aa",
+  "pypy",
+  "py-opt",
+  "rust",
+  "py-twin"
+ ],
+ "benchmarks": [
+  "encode-S",
+  "encode-M",
+  "encode-L",
+  "decode-S",
+  "decode-M",
+  "decode-L",
+  "parse_format-S",
+  "parse_format-M",
+  "parse_format-L"
+ ],
+ "medians": {
+  "original": {
+   "encode-S": 5.224240615844811e-06,
+   "encode-M": 0.0001688410292968734,
+   "encode-L": 0.005483633390625187,
+   "decode-S": 5.324018371582161e-06,
+   "decode-M": 0.0001431243823242223,
+   "decode-L": 0.004532971093748728,
+   "parse_format-S": 6.578402008055456e-06,
+   "parse_format-M": 1.0560294494629807e-05,
+   "parse_format-L": 8.484806958006241e-05
+  },
+  "original-aa": {
+   "encode-S": 5.256695632934643e-06,
+   "encode-M": 0.00016834882763672177,
+   "encode-L": 0.005456446468750542,
+   "decode-S": 5.32304841613894e-06,
+   "decode-M": 0.000142887347167997,
+   "decode-L": 0.004540171406251403,
+   "parse_format-S": 6.568840057376291e-06,
+   "parse_format-M": 1.049572067260765e-05,
+   "parse_format-L": 8.471719921870902e-05
+  },
+  "pypy": {
+   "encode-S": 1.1157055816649183e-06,
+   "encode-M": 4.504478955077648e-05,
+   "encode-L": 0.023312441000001627,
+   "decode-S": 1.8617698669433358e-06,
+   "decode-M": 6.744476733397398e-05,
+   "decode-L": 0.0027864784999991343,
+   "parse_format-S": 1.226547557830679e-06,
+   "parse_format-M": 1.5276442260743484e-05,
+   "parse_format-L": 0.00046077161132829225
+  },
+  "py-opt": {
+   "encode-S": 1.387038417816175e-06,
+   "encode-M": 1.3692643371580882e-05,
+   "encode-L": 0.0003125712246094259,
+   "decode-S": 3.1617526397701746e-06,
+   "decode-M": 1.681351483154292e-05,
+   "decode-L": 0.00031597834082031095,
+   "parse_format-S": 3.854704238892212e-06,
+   "parse_format-M": 4.680567840576605e-06,
+   "parse_format-L": 5.644200048829373e-05
+  },
+  "rust": {
+   "encode-S": 1.6955902290343924e-07,
+   "encode-M": 3.3229765472406886e-06,
+   "encode-L": 9.258964721679808e-05,
+   "decode-S": 1.9330708694458064e-07,
+   "decode-M": 4.512218978883556e-06,
+   "decode-L": 0.0001336750561523048,
+   "parse_format-S": 1.1217499771118584e-06,
+   "parse_format-M": 3.1648973693853416e-06,
+   "parse_format-L": 3.7172831542989226e-05
+  },
+  "py-twin": {
+   "encode-S": 4.8673766479493535e-06,
+   "encode-M": 0.0001560136977539206,
+   "encode-L": 0.004968039578125527,
+   "decode-S": 5.46039741516121e-06,
+   "decode-M": 0.00015680048632804588,
+   "decode-L": 0.004968734140627262,
+   "parse_format-S": 2.1093936584469508e-05,
+   "parse_format-M": 6.375472827147011e-05,
+   "parse_format-L": 0.0013067583710935082
+  }
+ },
+ "wall_seconds_per_call": {
+  "original": {
+   "encode-S": 5.252160669999739e-06,
+   "encode-M": 0.00016935247749995597,
+   "encode-L": 0.005400375813334601,
+   "decode-S": 5.448307070003011e-06,
+   "decode-M": 0.0001423460352500001,
+   "decode-L": 0.004500744166666664,
+   "parse_format-S": 6.482621169998311e-06,
+   "parse_format-M": 1.2422009624998509e-05,
+   "parse_format-L": 0.00012253009549999662
+  },
+  "original-aa": {
+   "encode-S": 5.243025669999497e-06,
+   "encode-M": 0.00016837783450000644,
+   "encode-L": 0.005407984479999565,
+   "decode-S": 5.458902450000096e-06,
+   "decode-M": 0.0001429250774999673,
+   "decode-L": 0.004470114806666364,
+   "parse_format-S": 6.555136169997695e-06,
+   "parse_format-M": 1.2505753925000817e-05,
+   "parse_format-L": 0.00012488824549996026
+  },
+  "pypy": {
+   "encode-S": 1.8383228299990152e-06,
+   "encode-M": 5.6052586500015876e-05,
+   "encode-L": 0.02154038392000075,
+   "decode-S": 3.5028325599978414e-06,
+   "decode-M": 9.044344400001591e-05,
+   "decode-L": 0.002862746653334701,
+   "parse_format-S": 1.6585842200015577e-06,
+   "parse_format-M": 1.7118727950003175e-05,
+   "parse_format-L": 0.0005032212004999792
+  },
+  "py-opt": {
+   "encode-S": 1.4761608199978582e-06,
+   "encode-M": 1.4139816250008153e-05,
+   "encode-L": 0.00030972109999917544,
+   "decode-S": 3.432109650000257e-06,
+   "decode-M": 1.7004783749996477e-05,
+   "decode-L": 0.0003284964533334763,
+   "parse_format-S": 3.886397070002658e-06,
+   "parse_format-M": 5.110027050000099e-06,
+   "parse_format-L": 5.7077164000133965e-05
+  },
+  "rust": {
+   "encode-S": 2.4093562999723874e-07,
+   "encode-M": 3.652477999992243e-06,
+   "encode-L": 0.00010544711999955326,
+   "decode-S": 2.761672699989504e-07,
+   "decode-M": 4.834544249945339e-06,
+   "decode-L": 0.000140961446665339,
+   "parse_format-S": 1.1239865199991072e-06,
+   "parse_format-M": 3.30183627499423e-06,
+   "parse_format-L": 7.222749100003512e-05
+  },
+  "py-twin": {
+   "encode-S": 4.9093150399994554e-06,
+   "encode-M": 0.00015628897875001257,
+   "encode-L": 0.0050095184933328105,
+   "decode-S": 5.539209510000092e-06,
+   "decode-M": 0.00015695930474998932,
+   "decode-L": 0.004946858053332713,
+   "parse_format-S": 2.101015757999903e-05,
+   "parse_format-M": 6.22224979500004e-05,
+   "parse_format-L": 0.0013321626874999311
+  }
+ },
+ "cold_first_call_seconds": {
+  "original": {
+   "encode-S": 0.0006231189997834008,
+   "decode-S": 0.0006588870000996394,
+   "parse_format-S": 0.0003947310001422011
+  },
+  "original-aa": {
+   "encode-S": 0.0003112950000740966,
+   "decode-S": -0.0006194840000262047,
+   "parse_format-S": -0.0003803439999501279
+  },
+  "pypy": {
+   "encode-S": -0.00271107799994752,
+   "decode-S": 0.0024016459999529616,
+   "parse_format-S": -0.0004495030000271072
+  },
+  "py-opt": {
+   "encode-S": -0.0004102590000911732,
+   "decode-S": 0.0002510619999611663,
+   "parse_format-S": -0.00012974300011592277
+  },
+  "rust": {
+   "encode-S": 0.00028499599989117996,
+   "decode-S": -0.0004552550001335476,
+   "parse_format-S": -0.0003327439997065085
+  },
+  "py-twin": {
+   "encode-S": 0.000983055999768112,
+   "decode-S": -0.001323284000136482,
+   "parse_format-S": -0.0004989560000012716
+  }
+ },
+ "import_seconds": {
+  "original": 0.0293,
+  "original-aa": 0.0294,
+  "pypy": 0.0562,
+  "py-opt": 0.0295,
+  "rust": 0.0211,
+  "py-twin": 0.0208
+ },
+ "problems": [],
+ "notes": [],
+ "files": {
+  "original-aa.facts.jsonl": "10afa45482d73699c7f9845b0d38eb7a1631cce70cd7ab95e4cb4b46b70b0f71",
+  "original-aa.json": "1979dc61d2c19618503905872bfa6d67c4a7d729324b1ffa210c751556c87c05",
+  "original.facts.jsonl": "10afa45482d73699c7f9845b0d38eb7a1631cce70cd7ab95e4cb4b46b70b0f71",
+  "original.json": "46bcc42db643da2120394d31805e84dfb8afbf958fff95cf81d9ffa542ca04ad",
+  "py-opt.facts.jsonl": "10afa45482d73699c7f9845b0d38eb7a1631cce70cd7ab95e4cb4b46b70b0f71",
+  "py-opt.json": "16fdbcccad7c02e2182b33ae3b9c3be20a0b03a034bee85fd6049ef66d1ef528",
+  "py-twin.facts.jsonl": "10afa45482d73699c7f9845b0d38eb7a1631cce70cd7ab95e4cb4b46b70b0f71",
+  "py-twin.json": "8962efd9f20e8dfd9c90eee94b575b05c3d3881e4a99f654572c8c0a4d081e57",
+  "pypy.facts.jsonl": "76dc489194938944765b165bddc27e54862b9ed3447ac353377853ce3ccbb08f",
+  "pypy.json": "121a05934b7bf695ccd356ca3cb054d49d60b2be2d322c15fb1b0e68d1ccc8c2",
+  "rust.facts.jsonl": "10afa45482d73699c7f9845b0d38eb7a1631cce70cd7ab95e4cb4b46b70b0f71",
+  "rust.json": "0e12e738e1483ad0f6d9039667ea9e83989646e9acad53bb6fdd473451ac5a1d"
+ }
+}
